@@ -9,6 +9,18 @@ Exercism exercises in [BQN](https://mlochbaum.github.io/BQN/doc/index.html).
 To test the exercises, run `./bin/test`.
 This command will iterate over all exercises and check to see if their exemplar/example implementation passes all the tests.
 
+### Generating tests
+
+The test files are generated from the canonical data and a template, by a generator written in BQN:
+
+```shell
+$ bqn bin/test_generator.bqn leap
+```
+
+See [tools/generator/README.md](tools/generator/README.md).
+
+The state of the track, the list of exercises and concepts, and what is left to do are in [TODO.md](TODO.md).
+
 ### Track linting
 
 [`configlet`](https://exercism.org/docs/building/configlet) is an Exercism-wide tool for working with tracks. You can download it by running:
