@@ -1,0 +1,11 @@
+⟨Encode, Decode⟩ ← •Import "run_length_encoding.bqn"
+
+{% for t in tests %}
+{% if t.property≡"consistency" %}
+{= t.long =} ! {= Lit t.expected =} ≡ Decode Encode {= Lit t.In "string" =}
+{% else %}
+{= t.long =} ! {= Lit t.expected =} ≡ {= Name t.property =} {= Lit t.In "string" =}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

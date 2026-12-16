@@ -1,0 +1,7 @@
+⟨Valid⟩ ← •Import "luhn.bqn"
+
+{% for t in tests %}
+{= t.desc =} ! {= Lit t.expected =} ≡ Valid {= Lit t.In "value" =}
+{% end %}
+
+•Out "All tests passed"

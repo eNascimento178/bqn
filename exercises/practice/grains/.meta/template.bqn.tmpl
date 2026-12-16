@@ -1,0 +1,15 @@
+⟨Square, Total⟩ ← •Import "grains.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{= t.desc =} ! 0∘Square⎊1 {= Lit t.In "square" =}
+{% else %}
+{% if t.property≡"total" %}
+{= t.desc =} ! {= Lit t.expected =} ≡ Total @
+{% else %}
+{= t.desc =} ! {= Lit t.expected =} ≡ Square {= Lit t.In "square" =}
+{% end %}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

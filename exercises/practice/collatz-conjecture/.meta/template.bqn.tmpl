@@ -1,0 +1,11 @@
+⟨Steps⟩ ← •Import "collatz_conjecture.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{= t.desc =} ! 0∘Steps⎊1 {= Lit t.In "number" =}
+{% else %}
+{= t.desc =} ! {= Lit t.expected =} ≡ Steps {= Lit t.In "number" =}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

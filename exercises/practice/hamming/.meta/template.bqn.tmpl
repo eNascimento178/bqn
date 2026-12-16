@@ -1,0 +1,11 @@
+⟨Distance⟩ ← •Import "hamming.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{= t.desc =} ! {= Lit t.In "strand1" =} 0∘Distance⎊1 {= Lit t.In "strand2" =}
+{% else %}
+{= t.desc =} ! {= Lit t.expected =} ≡ {= Lit t.In "strand1" =} Distance {= Lit t.In "strand2" =}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

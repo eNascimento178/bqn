@@ -1,0 +1,7 @@
+⟨To_rna⟩ ← •Import "rna_transcription.bqn"
+
+{% for t in tests %}
+{= t.desc =} ! {= Lit t.expected =} ≡ To_rna {= Lit t.In "dna" =}
+{% end %}
+
+•Out "All tests passed"

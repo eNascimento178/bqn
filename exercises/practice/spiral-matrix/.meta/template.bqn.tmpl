@@ -1,0 +1,7 @@
+⟨Spiral_matrix⟩ ← •Import "spiral_matrix.bqn"
+
+{% for t in tests %}
+{= t.desc =} ! ({= Rows t.expected =}) ≡ Spiral_matrix {= Lit t.In "size" =}
+{% end %}
+
+•Out "All tests passed"

@@ -1,0 +1,18 @@
+⟨Is_isogram⟩ ← •Import "isogram.bqn"
+
+"empty string"                                                    ! 1 ≡ Is_isogram ""
+"isogram with only lower case characters"                         ! 1 ≡ Is_isogram "isogram"
+"word with one duplicated character"                              ! 0 ≡ Is_isogram "eleven"
+"word with one duplicated character from the end of the alphabet" ! 0 ≡ Is_isogram "zzyzx"
+"longest reported english isogram"                                ! 1 ≡ Is_isogram "subdermatoglyphic"
+"word with duplicated character in mixed case"                    ! 0 ≡ Is_isogram "Alphabet"
+"word with duplicated character in mixed case, lowercase first"   ! 0 ≡ Is_isogram "alphAbet"
+"hypothetical isogrammic word with hyphen"                        ! 1 ≡ Is_isogram "thumbscrew-japingly"
+"hypothetical word with duplicated character following hyphen"    ! 0 ≡ Is_isogram "thumbscrew-jappingly"
+"isogram with duplicated hyphen"                                  ! 1 ≡ Is_isogram "six-year-old"
+"made-up name that is an isogram"                                 ! 1 ≡ Is_isogram "Emily Jung Schwartzkopf"
+"duplicated character in the middle"                              ! 0 ≡ Is_isogram "accentor"
+"same first and last characters"                                  ! 0 ≡ Is_isogram "angola"
+"word with duplicated character and with two hyphens"             ! 0 ≡ Is_isogram "up-to-date"
+
+•Out "All tests passed"

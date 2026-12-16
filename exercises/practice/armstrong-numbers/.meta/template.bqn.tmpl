@@ -1,0 +1,7 @@
+⟨Is_armstrong_number⟩ ← •Import "armstrong_numbers.bqn"
+
+{% for t in tests %}
+{= t.desc =} ! {= Lit t.expected =} ≡ Is_armstrong_number {= Lit t.In "number" =}
+{% end %}
+
+•Out "All tests passed"

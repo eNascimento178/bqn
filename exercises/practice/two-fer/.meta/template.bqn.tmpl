@@ -1,0 +1,7 @@
+⟨Two_fer⟩ ← •Import "two_fer.bqn"
+
+{% for t in tests %}
+{= t.desc =} ! {= Lit t.expected =} ≡ Two_fer {= Lit t.In "name" =}
+{% end %}
+
+•Out "All tests passed"

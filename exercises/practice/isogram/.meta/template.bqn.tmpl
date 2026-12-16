@@ -1,0 +1,7 @@
+⟨Is_isogram⟩ ← •Import "isogram.bqn"
+
+{% for t in tests %}
+{= t.desc =} ! {= Lit t.expected =} ≡ Is_isogram {= Lit t.In "phrase" =}
+{% end %}
+
+•Out "All tests passed"

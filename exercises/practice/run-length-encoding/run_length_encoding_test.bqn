@@ -1,0 +1,17 @@
+⟨Encode, Decode⟩ ← •Import "run_length_encoding.bqn"
+
+"encode: empty string"                                         ! "" ≡ Encode ""
+"encode: single characters only are encoded without count"     ! "XYZ" ≡ Encode "XYZ"
+"encode: string with no single characters"                     ! "2A3B4C" ≡ Encode "AABBBCCCC"
+"encode: single characters mixed with repeated characters"     ! "12WB12W3B24WB" ≡ Encode "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB"
+"encode: multiple whitespace mixed in string"                  ! "2 hs2q q2w2 " ≡ Encode "  hsqq qww  "
+"encode: lowercase characters"                                 ! "2a3b4c" ≡ Encode "aabbbcccc"
+"decode: empty string"                                         ! "" ≡ Decode ""
+"decode: single characters only"                               ! "XYZ" ≡ Decode "XYZ"
+"decode: string with no single characters"                     ! "AABBBCCCC" ≡ Decode "2A3B4C"
+"decode: single characters with repeated characters"           ! "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB" ≡ Decode "12WB12W3B24WB"
+"decode: multiple whitespace mixed in string"                  ! "  hsqq qww  " ≡ Decode "2 hs2q q2w2 "
+"decode: lowercase string"                                     ! "aabbbcccc" ≡ Decode "2a3b4c"
+"consistency: encode followed by decode gives original string" ! "zzz ZZ  zZ" ≡ Decode Encode "zzz ZZ  zZ"
+
+•Out "All tests passed"
