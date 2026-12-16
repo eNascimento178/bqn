@@ -96,7 +96,7 @@ Differences from the J generator:
 - [ ] Names that follow the property literally are sometimes poor (`Convert`, `Valid`, `Score`). Keep the rule, or choose better names?
 - [ ] `nucleotide-count` returns four numbers instead of the `key‿value` pairs of the mapping table below.
 - [ ] Long boards make long lines in `game-of-life`. The "one test per line" rule is kept for the test runner.
-- [ ] `authors`: empty in the new exercises. The concepts list `eNascimento178`, as in the J track, because `configlet lint` requires an author.
+- [x] `authors`: `eNascimento178` stays in the concepts, because this branch won't be merged into the final track.
 - [ ] Concept exercises: none were written. They are needed before the concepts can unlock anything.
 
 ## Where things stand
