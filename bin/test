@@ -1,35 +1,106 @@
 #!/usr/bin/env bash
 
 # Synopsis:
-# Test the track's exercises.
-# 
-# At a minimum, this file must check if the example/exemplar solution of each 
-# Practice/Concept Exercise passes the exercise's tests.
+# Check that the example (practice) or exemplar (concept) solution of every
+# exercise passes the exercise's tests.
 #
-# To check this, you usually have to (temporarily) replace the exercise's solution files
-# with its exemplar/example files.
+# Each exercise is copied to a temporary folder, its solution files are
+# replaced with the example/exemplar files listed in .meta/config.json, and
+# each test file is run with `bqn`. A test file fails when bqn exits non-zero.
 #
-# If your track uses skipped tests, make sure to (temporarily) enable these tests
-# before running the tests.
+# Requires: bqn (CBQN) and jq on the PATH.
 #
-# The path to the solution/example/exemplar files can be found in the exercise's
-# .meta/config.json file, or possibly inferred from the exercise's directory name.
-
 # Example:
-# ./bin/test
+# ./bin/test           # all exercises
+# ./bin/test leap      # only the exercises named
 
-# Verify the Concept Exercises
-for concept_exercise_dir in ./exercises/concept/*/; do
-    if [ -d $concept_exercise_dir ]; then
-        echo "Checking $(basename "${concept_exercise_dir}") exercise..."
-        # TODO: run command to verify that the exemplar solution passes the tests
+set -uo pipefail
+
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+tmp_dir="$(mktemp -d)"
+trap 'rm -rf "${tmp_dir}"' EXIT
+
+for tool in bqn jq; do
+    if ! command -v "${tool}" > /dev/null; then
+        echo "error: ${tool} is not on the PATH" >&2
+        exit 2
     fi
 done
 
-# Verify the Practice Exercises
-for practice_exercise_dir in ./exercises/practice/*/; do
-    if [ -d $practice_exercise_dir ]; then
-        echo "Checking $(basename "${practice_exercise_dir}") exercise..."
-        # TODO: run command to verify that the example solution passes the tests
+failed=()
+checked=0
+
+# $1: exercise dir, $2: jq key holding the reference solution (example or exemplar)
+check_exercise() {
+    local exercise_dir="$1" key="$2"
+    local slug config work_dir
+    slug="$(basename "${exercise_dir}")"
+    config="${exercise_dir}/.meta/config.json"
+    work_dir="${tmp_dir}/${slug}"
+
+    echo "Checking ${slug} exercise..."
+    cp -r "${exercise_dir}" "${work_dir}"
+
+    local solutions references
+    mapfile -t solutions < <(jq -r '.files.solution[]' "${config}")
+    mapfile -t references < <(jq -r ".files.${key}[]" "${config}")
+
+    if [[ ${#solutions[@]} -ne ${#references[@]} ]]; then
+        echo "  ${slug}: ${#solutions[@]} solution file(s) but ${#references[@]} ${key} file(s)" >&2
+        failed+=("${slug}")
+        return
     fi
+
+    local i
+    for i in "${!solutions[@]}"; do
+        cp "${exercise_dir}/${references[$i]}" "${work_dir}/${solutions[$i]}"
+    done
+
+    local test_file
+    while IFS= read -r test_file; do
+        if ! (cd "${work_dir}" && bqn "${test_file}"); then
+            failed+=("${slug}")
+            return
+        fi
+    done < <(jq -r '.files.test[]' "${config}")
+
+    checked=$((checked + 1))
+}
+
+# $1: slug; true when no names were given or the slug is one of them
+selected() {
+    [[ ${#only[@]} -eq 0 ]] && return 0
+    local slug="$1" name
+    for name in "${only[@]}"; do
+        [[ "${name}" == "${slug}" ]] && return 0
+    done
+    return 1
+}
+
+only=("$@")
+
+for exercise_dir in "${repo_dir}"/exercises/concept/*/; do
+    [[ -d "${exercise_dir}" ]] || continue
+    exercise_dir="${exercise_dir%/}"
+    selected "$(basename "${exercise_dir}")" || continue
+    check_exercise "${exercise_dir}" exemplar
 done
+
+for exercise_dir in "${repo_dir}"/exercises/practice/*/; do
+    [[ -d "${exercise_dir}" ]] || continue
+    exercise_dir="${exercise_dir%/}"
+    selected "$(basename "${exercise_dir}")" || continue
+    check_exercise "${exercise_dir}" example
+done
+
+if [[ ${#only[@]} -gt 0 && $((checked + ${#failed[@]})) -eq 0 ]]; then
+    echo "error: no exercise named ${only[*]}" >&2
+    exit 2
+fi
+
+echo
+if [[ ${#failed[@]} -gt 0 ]]; then
+    echo "${#failed[@]} exercise(s) failed: ${failed[*]}"
+    exit 1
+fi
+echo "All ${checked} exercise(s) passed"

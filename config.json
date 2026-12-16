@@ -16,8 +16,8 @@
     "highlightjs_language": "bqn"
   },
   "files": {
-    "solution": ["%{pascal_slug}.bqn"],
-    "test": ["%{pascal_slug}_test.bqn"],
+    "solution": ["%{snake_slug}.bqn"],
+    "test": ["%{snake_slug}_test.bqn"],
     "example": [".meta/example.bqn"],
     "exemplar": [".meta/exemplar.bqn"]
   },
@@ -28,6 +28,14 @@
         "slug": "hello-world",
         "name": "Hello World",
         "uuid": "f458c48a-4a05-4809-9168-8edd55179349",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "leap",
+        "name": "Leap",
+        "uuid": "285ede8f-433c-4f7f-a70d-2e6a33da4c96",
         "practices": [],
         "prerequisites": [],
         "difficulty": 1

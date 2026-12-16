@@ -1,3 +1,5 @@
 ⟨Hello_world⟩ ← •Import "hello_world.bqn"
 
-! "Hello, World!" ≡ Hello_world@
+"Say Hi!" ! "Hello, World!" ≡ Hello_world @
+
+•Out "All tests passed"
