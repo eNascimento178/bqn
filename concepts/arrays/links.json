@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://mlochbaum.github.io/BQN/doc/array.html",
+    "description": "BQN documentation: array"
+  },
+  {
+    "url": "https://mlochbaum.github.io/BQN/doc/arrayrepr.html",
+    "description": "BQN documentation: arrayrepr"
+  },
+  {
+    "url": "https://mlochbaum.github.io/BQN/doc/shape.html",
+    "description": "BQN documentation: shape"
+  },
+  {
+    "url": "https://mlochbaum.github.io/BQN/doc/take.html",
+    "description": "BQN documentation: take"
+  },
+  {
+    "url": "https://mlochbaum.github.io/BQN/doc/join.html",
+    "description": "BQN documentation: join"
+  }
+]

@@ -16,15 +16,23 @@
     "highlightjs_language": "bqn"
   },
   "files": {
-    "solution": ["%{snake_slug}.bqn"],
-    "test": ["%{snake_slug}_test.bqn"],
-    "example": [".meta/example.bqn"],
-    "exemplar": [".meta/exemplar.bqn"]
+    "solution": [
+      "%{snake_slug}.bqn"
+    ],
+    "test": [
+      "%{snake_slug}_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ]
   },
   "exercises": {
     "concept": [],
     "practice": [
-        {
+      {
         "slug": "hello-world",
         "name": "Hello World",
         "uuid": "f458c48a-4a05-4809-9168-8edd55179349",
@@ -33,23 +41,312 @@
         "difficulty": 1
       },
       {
+        "slug": "difference-of-squares",
+        "name": "Difference of Squares",
+        "uuid": "1369bd7d-1772-40e3-8a71-e3b06d767114",
+        "practices": [
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
         "slug": "leap",
         "name": "Leap",
         "uuid": "285ede8f-433c-4f7f-a70d-2e6a33da4c96",
-        "practices": [],
+        "practices": [
+          "numbers",
+          "booleans"
+        ],
         "prerequisites": [],
         "difficulty": 1
+      },
+      {
+        "slug": "rna-transcription",
+        "name": "RNA Transcription",
+        "uuid": "a25b0493-1de3-4f75-9098-6e906db1d3af",
+        "practices": [
+          "searching"
+        ],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "reverse-string",
+        "name": "Reverse String",
+        "uuid": "be64b146-7848-43a0-b3a9-9676238175be",
+        "practices": [
+          "arrays"
+        ],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "two-fer",
+        "name": "Two-Fer",
+        "uuid": "b016ec9e-5351-4be3-b37f-5b7ba9344543",
+        "practices": [
+          "characters",
+          "blocks"
+        ],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "darts",
+        "name": "Darts",
+        "uuid": "e821bee4-bd38-4b78-9b42-adf5a5c149ea",
+        "practices": [
+          "booleans"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "grains",
+        "name": "Grains",
+        "uuid": "8fef1ddd-4753-4588-996a-5b7032f13bd9",
+        "practices": [
+          "numbers",
+          "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "hamming",
+        "name": "Hamming",
+        "uuid": "f97eb413-4ef1-406b-bbc8-e91caf4fce38",
+        "practices": [
+          "booleans",
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "isogram",
+        "name": "Isogram",
+        "uuid": "61cebdca-245c-4622-9c7a-5458fe4e7530",
+        "practices": [
+          "searching",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "nucleotide-count",
+        "name": "Nucleotide Count",
+        "uuid": "024283d8-20fd-4467-8236-8a18451c1aab",
+        "practices": [
+          "cells",
+          "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "pangram",
+        "name": "Pangram",
+        "uuid": "0b1c9a0f-2e37-4b0c-91d9-2ff6146fa32f",
+        "practices": [
+          "searching"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "raindrops",
+        "name": "Raindrops",
+        "uuid": "628eb418-45d6-41bf-b837-4e0277b4e696",
+        "practices": [
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "triangle",
+        "name": "Triangle",
+        "uuid": "b5c9e8ab-969b-4399-9837-142d9ed853fb",
+        "practices": [
+          "trains"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "armstrong-numbers",
+        "name": "Armstrong Numbers",
+        "uuid": "0348bb75-5b4f-4396-b170-dd178246298f",
+        "practices": [
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "collatz-conjecture",
+        "name": "Collatz Conjecture",
+        "uuid": "aeeb1b66-70c0-4cd6-83d2-289064463436",
+        "practices": [
+          "conditionals",
+          "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "scrabble-score",
+        "name": "Scrabble Score",
+        "uuid": "115bd38d-baf1-4886-b489-3dcfb15fe987",
+        "practices": [
+          "searching",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "luhn",
+        "name": "Luhn",
+        "uuid": "3e5678f0-2424-458a-a7d0-556cb81c4c72",
+        "practices": [
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "pascals-triangle",
+        "name": "Pascal's Triangle",
+        "uuid": "16db1f70-5050-4941-af2d-0797ee7dbdd7",
+        "practices": [
+          "trains"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "game-of-life",
+        "name": "Conway's Game of Life",
+        "uuid": "c235fb91-ca33-4787-a15d-4d7e00279335",
+        "practices": [
+          "cells"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "run-length-encoding",
+        "name": "Run-Length Encoding",
+        "uuid": "26681895-b581-479a-9ca5-2ad7555e105c",
+        "practices": [
+          "grouping"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "spiral-matrix",
+        "name": "Spiral Matrix",
+        "uuid": "67f9bc76-88e0-49cd-9f95-afbe2e102291",
+        "practices": [
+          "folds",
+          "grouping"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
       }
     ]
   },
-  "concepts": [],
+  "concepts": [
+    {
+      "uuid": "23820db8-2171-456a-9110-58eccfa389db",
+      "slug": "basics",
+      "name": "Basics"
+    },
+    {
+      "uuid": "3eac7d0e-c9dc-4b1c-80b8-46e8700c176b",
+      "slug": "numbers",
+      "name": "Numbers"
+    },
+    {
+      "uuid": "21a1bc90-87a1-44f0-a51c-fa6cab901452",
+      "slug": "booleans",
+      "name": "Booleans"
+    },
+    {
+      "uuid": "90e33647-de75-4511-be04-74fb15032341",
+      "slug": "arrays",
+      "name": "Arrays"
+    },
+    {
+      "uuid": "54c9644b-32d1-460a-b546-22f03c298d7b",
+      "slug": "characters",
+      "name": "Characters and strings"
+    },
+    {
+      "uuid": "4cf917b7-843e-42aa-81d8-a6ae8031570e",
+      "slug": "blocks",
+      "name": "Blocks"
+    },
+    {
+      "uuid": "a2136d97-c4c4-4674-884b-ddf42b09a36b",
+      "slug": "folds",
+      "name": "Folds and scans"
+    },
+    {
+      "uuid": "530c5cf9-560c-44bc-828d-4c4e8feb6b60",
+      "slug": "mapping",
+      "name": "Mapping"
+    },
+    {
+      "uuid": "2c2ebc4d-fc07-4f48-8ee5-fff07a1d43c6",
+      "slug": "selection",
+      "name": "Selection"
+    },
+    {
+      "uuid": "72cbb534-588c-42ae-9b1f-353ed65a36c0",
+      "slug": "searching",
+      "name": "Searching"
+    },
+    {
+      "uuid": "362d2a8a-3e2d-4582-9b37-3a2f8980f4ad",
+      "slug": "conditionals",
+      "name": "Conditionals"
+    },
+    {
+      "uuid": "57555be2-6e05-4b72-aa7f-32fb26599fe2",
+      "slug": "errors",
+      "name": "Errors"
+    },
+    {
+      "uuid": "1afdb08a-3b31-435d-a40d-48a552063290",
+      "slug": "trains",
+      "name": "Trains"
+    },
+    {
+      "uuid": "483f7c15-1ee5-4cc7-817f-cc89b927e1ea",
+      "slug": "grouping",
+      "name": "Grouping"
+    },
+    {
+      "uuid": "82a73b7c-8485-4275-b6cc-ceee3cdd6149",
+      "slug": "cells",
+      "name": "Cells and windows"
+    }
+  ],
   "key_features": [],
   "tags": [
-    "typing/dynamic",
     "execution_mode/interpreted",
+    "paradigm/functional",
+    "paradigm/imperative",
+    "paradigm/procedural",
+    "platform/web",
     "runtime/language_specific",
-    "platform/web", 
-    "paradigm/functional", "paradigm/imperative", "paradigm/procedural",
-    "used_for/scripts" 
+    "typing/dynamic",
+    "used_for/scripts"
   ]
 }
