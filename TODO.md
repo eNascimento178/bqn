@@ -57,22 +57,23 @@ Each one has a stub, an example solution, a template, the generated tests and an
 
 ### Concepts
 
-In the suggested order. `introduction.md` is the first part of `about.md`, as in the J track.
+In the suggested order; [`SYLLABUS.md`](SYLLABUS.md) has a diagram of how they depend on each other, and the reasons.
+`introduction.md` is the first part of `about.md`, as in the J track.
 The output after each example was written by CBQN, not by hand.
 
 | Concept | About |
 |---|---|
 | [Basics](concepts/basics/about.md) | BQN programs apply functions to values, and evaluation runs from right to left. |
-| [Numbers](concepts/numbers/about.md) | Every BQN number is a double-precision float, and arithmetic works on whole arrays. |
-| [Booleans](concepts/booleans/about.md) | Comparisons give 1 and 0, which are ordinary numbers that can be counted and added. |
 | [Arrays](concepts/arrays/about.md) | Arrays hold any values, and have a shape that gives the length of each axis. |
+| [Numbers](concepts/numbers/about.md) | Every BQN number is a double-precision float, and arithmetic works on whole arrays. |
 | [Characters and strings](concepts/characters/about.md) | A string is a list of characters, and characters support a little arithmetic. |
-| [Blocks](concepts/blocks/about.md) | A block between braces is a function when it mentions an argument, and a header can name its arguments. |
 | [Folds and scans](concepts/folds/about.md) | Fold combines all the elements into one value, and scan keeps every step. |
+| [Booleans](concepts/booleans/about.md) | Comparisons give 1 and 0, which are ordinary numbers that can be counted and added. |
+| [Blocks](concepts/blocks/about.md) | A block between braces is a function when it mentions an argument, and a header can name its arguments. |
 | [Mapping](concepts/mapping/about.md) | Modifiers such as each and table apply a function to the elements of an array. |
 | [Selection](concepts/selection/about.md) | Pick, select and replicate take elements from an array by index or by condition. |
-| [Searching](concepts/searching/about.md) | Member, index-of and classify find values in an array. |
 | [Conditionals](concepts/conditionals/about.md) | Predicates, choose and repeat select what to do without an if statement. |
+| [Searching](concepts/searching/about.md) | Member, index-of and classify find values in an array. |
 | [Errors](concepts/errors/about.md) | Assert stops the program with a message, and catch handles the failure. |
 | [Trains](concepts/trains/about.md) | Functions written side by side form a new function, without naming the arguments. |
 | [Grouping](concepts/grouping/about.md) | Group and grade collect and order elements by a key. |

@@ -18,6 +18,7 @@ If it gives `0`, BQN goes on to the next body, after `;`.
 
 `◶` picks one function from a list.
 Its left operand gives the index, so a condition picks the function at index 0 when it is false and 1 when it is true.
+Here `2⊸|` is the function `|` with 2 as its left argument, and `÷⟜2` is `÷` with 2 as its right one.
 
 ```bqn
    Half ← 2⊸| ◶ ⟨÷⟜2, "odd"⟩

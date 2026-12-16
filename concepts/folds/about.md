@@ -20,7 +20,7 @@ The modifier `´`, called _fold_, puts a function between the elements of a list
 ⟨ 1 3 6 10 ⟩
    ⌈` 3‿1‿4‿1‿5
 ⟨ 3 3 4 4 5 ⟩
-   ∨` 0‿0‿1‿0‿1
+   ⌈` 0‿0‿1‿0‿1
 ⟨ 0 0 1 1 1 ⟩
 ```
 

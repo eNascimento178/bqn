@@ -268,19 +268,14 @@
       "name": "Basics"
     },
     {
-      "uuid": "3eac7d0e-c9dc-4b1c-80b8-46e8700c176b",
-      "slug": "numbers",
-      "name": "Numbers"
-    },
-    {
-      "uuid": "21a1bc90-87a1-44f0-a51c-fa6cab901452",
-      "slug": "booleans",
-      "name": "Booleans"
-    },
-    {
       "uuid": "90e33647-de75-4511-be04-74fb15032341",
       "slug": "arrays",
       "name": "Arrays"
+    },
+    {
+      "uuid": "3eac7d0e-c9dc-4b1c-80b8-46e8700c176b",
+      "slug": "numbers",
+      "name": "Numbers"
     },
     {
       "uuid": "54c9644b-32d1-460a-b546-22f03c298d7b",
@@ -288,14 +283,19 @@
       "name": "Characters and strings"
     },
     {
-      "uuid": "4cf917b7-843e-42aa-81d8-a6ae8031570e",
-      "slug": "blocks",
-      "name": "Blocks"
-    },
-    {
       "uuid": "a2136d97-c4c4-4674-884b-ddf42b09a36b",
       "slug": "folds",
       "name": "Folds and scans"
+    },
+    {
+      "uuid": "21a1bc90-87a1-44f0-a51c-fa6cab901452",
+      "slug": "booleans",
+      "name": "Booleans"
+    },
+    {
+      "uuid": "4cf917b7-843e-42aa-81d8-a6ae8031570e",
+      "slug": "blocks",
+      "name": "Blocks"
     },
     {
       "uuid": "530c5cf9-560c-44bc-828d-4c4e8feb6b60",
@@ -308,14 +308,14 @@
       "name": "Selection"
     },
     {
-      "uuid": "72cbb534-588c-42ae-9b1f-353ed65a36c0",
-      "slug": "searching",
-      "name": "Searching"
-    },
-    {
       "uuid": "362d2a8a-3e2d-4582-9b37-3a2f8980f4ad",
       "slug": "conditionals",
       "name": "Conditionals"
+    },
+    {
+      "uuid": "72cbb534-588c-42ae-9b1f-353ed65a36c0",
+      "slug": "searching",
+      "name": "Searching"
     },
     {
       "uuid": "57555be2-6e05-4b72-aa7f-32fb26599fe2",
