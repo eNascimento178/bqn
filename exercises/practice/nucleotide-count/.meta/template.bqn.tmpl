@@ -2,9 +2,9 @@
 
 {% for t in tests %}
 {% if t.error %}
-{= t.desc =} ! 0∘Nucleotide_counts⎊1 {= Lit t.In "strand" =}
+{{ t.desc }} ! 0∘Nucleotide_counts⎊1 {{ Lit t.In "strand" }}
 {% else %}
-{= t.desc =} ! {= Lit t.Out¨"A"‿"C"‿"G"‿"T" =} ≡ Nucleotide_counts {= Lit t.In "strand" =}
+{{ t.desc }} ! {{ Lit t.Out¨"A"‿"C"‿"G"‿"T" }} ≡ Nucleotide_counts {{ Lit t.In "strand" }}
 {% end %}
 {% end %}
 

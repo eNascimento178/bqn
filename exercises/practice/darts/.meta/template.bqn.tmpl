@@ -1,7 +1,7 @@
 ⟨Score⟩ ← •Import "darts.bqn"
 
 {% for t in tests %}
-{= t.desc =} ! {= Lit t.expected =} ≡ {= Lit t.In "x" =} Score {= Lit t.In "y" =}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "x" }} Score {{ Lit t.In "y" }}
 {% end %}
 
 •Out "All tests passed"

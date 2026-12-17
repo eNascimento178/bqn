@@ -28,7 +28,7 @@ The template of an exercise is `.meta/template.bqn.tmpl`. This is the one of `le
 ⟨Leap_year⟩ ← •Import "leap.bqn"
 
 {% for t in tests %}
-{= t.desc =} ! {= Lit t.expected =} ≡ Leap_year {= Lit t.In "year" =}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Leap_year {{ Lit t.In "year" }}
 {% end %}
 
 •Out "All tests passed"
@@ -38,11 +38,19 @@ The template of an exercise is `.meta/template.bqn.tmpl`. This is the one of `le
 |---|---|
 | `{% for t in e %}` … `{% end %}` | repeats the block for each element of the list `e`; `t` can also be a pattern, such as `i‿x` |
 | `{% if e %}` … `{% else %}` … `{% end %}` | keeps one of the blocks; `e` must be 1 or 0, and `else` is optional |
-| `{= e =}` | writes the value of a BQN expression: a string as it is, a number as BQN writes it |
+| `{{ e }}` | writes the value of a BQN expression: a string as it is, a number as BQN writes it |
 | `{# text #}` | a comment |
+| `{% raw %}` … `{% endraw %}` | keeps what is between them as text, tags included |
 
 A line that holds only a `{% %}` or `{# #}` tag leaves no line in the output.
-A closing mark, such as `=}`, cannot appear inside its own tag.
+
+### Escaping
+
+As in Jinja:
+
+- A single `{` or `}` in the text needs no escape: `F ← {𝕩+1}` stays as it is.
+- To write an opening mark, put it in a string, `{{ "{{" }}`, or use `{% raw %}{{𝕩}𝕩}{% endraw %}`. Write `{% endraw %}` exactly like this, with one space on each side.
+- Inside `{{ }}` and `{% %}`, marks in strings and characters are ignored, and inside `{{ }}` nested blocks may touch the end: `{{ {{𝕩+1}𝕩}n}}`.
 
 ### Names in a template
 

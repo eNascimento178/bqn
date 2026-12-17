@@ -1,7 +1,7 @@
 ⟨Score⟩ ← •Import "scrabble_score.bqn"
 
 {% for t in tests %}
-{= t.desc =} ! {= Lit t.expected =} ≡ Score {= Lit t.In "word" =}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Score {{ Lit t.In "word" }}
 {% end %}
 
 •Out "All tests passed"

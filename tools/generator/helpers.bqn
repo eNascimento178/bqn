@@ -4,7 +4,7 @@
 IsStr ← {1=•Type 𝕩 ? 0 ; 1≠=𝕩 ? 0 ; ∧´2=•Type¨1⊸↑⎊⋈⍟(0=≠)𝕩}⎊0
 Join ← {1↓∾𝕨⊸∾¨𝕩}
 
-# What {= =} writes: a string as it is, a number as BQN writes it
+# What {{ }} writes: a string as it is, a number as BQN writes it
 Str ← {IsStr 𝕩 ? 𝕩 ; •Repr 𝕩}
 
 # "it""s": a string as a literal

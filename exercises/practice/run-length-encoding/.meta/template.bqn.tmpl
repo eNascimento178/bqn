@@ -2,9 +2,9 @@
 
 {% for t in tests %}
 {% if t.property≡"consistency" %}
-{= t.long =} ! {= Lit t.expected =} ≡ Decode Encode {= Lit t.In "string" =}
+{{ t.long }} ! {{ Lit t.expected }} ≡ Decode Encode {{ Lit t.In "string" }}
 {% else %}
-{= t.long =} ! {= Lit t.expected =} ≡ {= Name t.property =} {= Lit t.In "string" =}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} {{ Lit t.In "string" }}
 {% end %}
 {% end %}
 

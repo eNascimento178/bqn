@@ -1,7 +1,7 @@
 ⟨Is_pangram⟩ ← •Import "pangram.bqn"
 
 {% for t in tests %}
-{= t.desc =} ! {= Lit t.expected =} ≡ Is_pangram {= Lit t.In "sentence" =}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Is_pangram {{ Lit t.In "sentence" }}
 {% end %}
 
 •Out "All tests passed"

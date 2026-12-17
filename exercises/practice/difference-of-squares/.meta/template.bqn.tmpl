@@ -1,7 +1,7 @@
 ⟨Square_of_sum, Sum_of_squares, Difference_of_squares⟩ ← •Import "difference_of_squares.bqn"
 
 {% for t in tests %}
-{= t.desc =} ! {= Lit t.expected =} ≡ {= Name t.property =} {= Lit t.In "number" =}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} {{ Lit t.In "number" }}
 {% end %}
 
 •Out "All tests passed"

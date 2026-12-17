@@ -1,7 +1,7 @@
 ⟨Tick⟩ ← •Import "game_of_life.bqn"
 
 {% for t in tests %}
-{= t.desc =} ! ({= Rows t.expected =}) ≡ Tick {= Rows t.In "matrix" =}
+{{ t.desc }} ! ({{ Rows t.expected }}) ≡ Tick {{ Rows t.In "matrix" }}
 {% end %}
 
 •Out "All tests passed"

@@ -1,7 +1,7 @@
 ⟨Rows⟩ ← •Import "pascals_triangle.bqn"
 
 {% for t in tests %}
-{= t.desc =} ! {= Lit t.expected =} ≡ Rows {= Lit t.In "count" =}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Rows {{ Lit t.In "count" }}
 {% end %}
 
 •Out "All tests passed"
