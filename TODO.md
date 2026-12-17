@@ -178,6 +178,28 @@ Plain `!` lines, no helper library. Each test is one line, `"description" ! expe
 - **The actual value isn't shown** on failure. Students can paste the call into the REPL. The runner adds it by rewriting the test file (see "Show the actual value" under the test runner).
 - **One ` ≡ ` per test line, with spaces around it**, so the runner can split expected from call.
 
+### Stopping at the first failure in other tracks
+
+Checked in December 2026: the `leap` test and docs of about 90 tracks, and the test runners of D, Haskell and Uiua.
+Only two tracks stop the run at the first failure:
+
+| Track | On the student's machine | Online |
+|---|---|---|
+| [D](https://github.com/exercism/d) | Stops: plain `assert`s in one `unittest` block | Stops too; version 1, one message |
+| [Haskell](https://github.com/exercism/haskell) | Stops: `configFailFast = True` in each test file | Runs every test; version 2 |
+
+Similar, but not the same:
+
+- **Uiua** has one assertion per line, as we do, but `uiua test` runs them all and counts the failures. Its runner is version 1.
+- **Go**'s docs say that tests "will often stop at the first error", but in `leap` `t.Fatalf` only ends its own subtest.
+- **Python and Raku** document it as an option for the student.
+- **J, 8th, Factor, Ballerina, Haxe** and others skip all the tests but the first, and the student enables them one by one.
+
+Not checked: tracks with a well-known framework (JUnit, pytest) were assumed to run every test, and Ada, Coq, Forth, Io and Solidity have no `leap`.
+
+**Recommended, as in Haskell:** keep the plain `!` lines, which stop at the first failure locally, and let the runner run every test line under `⎊`. "One test per line" makes this possible without changing the test files.
+Stopping is enough for version 1. Its cost is that the student can't see how many tests pass.
+
 ## Test framework
 
 Neither existing library is usable as it stands:
@@ -208,7 +230,7 @@ Neither existing library is usable as it stands:
   - `•args` gives the runner's arguments (slug, input dir, output dir).
   - `results.json` can be written with bqn-libs `json.bqn` (see Libraries).
 - [ ] **Add solutions to the golden tests.** Each `tests/*/` folder has only `expected_results.json`.
-- [ ] Version 1 output (one pass or fail for the whole run) is enough to launch; Uiua does that. Per-test (version 2) results need the harness above.
+- [ ] Version 1 output (one pass or fail for the whole run) is enough to launch; Uiua does that. Per-test (version 2) results need each test line run under `⎊`, by the runner (see "Show the actual value" below) or by the harness above.
 - [ ] **Show the actual value** by rewriting the test file before running it. The student's file keeps plain lines. A sed prototype was tried on leap with CBQN:
   - Put the definition in front of line 1, joined with `⋄`, so CBQN's line numbers still match the student's file:
     `Check ← {desc‿exp 𝕊 got: (desc∾": expected "∾(•Fmt exp)∾", got "∾•Fmt got) ! exp ≡ got} ⋄ `
