@@ -1,16 +1,17 @@
+⟨assert, RunTests⟩ ← •Import "../../unittest.bqn"
 ⟨Two_fer⟩ ← •Import "two_fer.bqn"
 
-⟨
+•args RunTests ⟨
   {
     description ⇐ "no name given"
-    Test ⇐ {𝕊 t: "One for you, one for me." t.Equal Two_fer @}
+    Test ⇐ {𝕊 ·: "One for you, one for me." assert.ShouldEqual Two_fer @}
   }
   {
     description ⇐ "a name given"
-    Test ⇐ {𝕊 t: "One for Alice, one for me." t.Equal Two_fer "Alice"}
+    Test ⇐ {𝕊 ·: "One for Alice, one for me." assert.ShouldEqual Two_fer "Alice"}
   }
   {
     description ⇐ "another name given"
-    Test ⇐ {𝕊 t: "One for Bob, one for me." t.Equal Two_fer "Bob"}
+    Test ⇐ {𝕊 ·: "One for Bob, one for me." assert.ShouldEqual Two_fer "Bob"}
   }
 ⟩

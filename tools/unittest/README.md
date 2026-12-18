@@ -24,20 +24,22 @@ an error in the solution ... Error
 
 ## A test file
 
-A test file ends with a list of namespaces, one for each test. It exports nothing and does not import the framework.
+A test file ends with `RunTests` and a list of namespaces, one for each test. It exports nothing.
+Its first line imports the framework from `unittest.bqn`. An exercise has its own copy of that file in its folder;
+the samples here share one, so their path is `"../../unittest.bqn"`.
 
 ```
+⟨assert, RunTests⟩ ← •Import "unittest.bqn"
 ⟨Distance⟩ ← •Import "hamming.bqn"
 
-⟨
+•args RunTests ⟨
   {
     description ⇐ "empty strands"
-    Test ⇐ {𝕊 t: 0 t.Equal "" Distance ""}
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual "" Distance ""}
   }
   {
     description ⇐ "disallow first strand longer"
-    error ⇐ 1
-    Test ⇐ {𝕊 t: "AATG" Distance "AAA"}
+    Throws ⇐ {𝕊 ·: "AATG" Distance "AAA"}
   }
 ⟩
 ```
@@ -45,44 +47,75 @@ A test file ends with a list of namespaces, one for each test. It exports nothin
 | Field | Contains |
 |---|---|
 | `description` | a string, shown in the report |
-| `Test` | a function that makes the check; its argument `t` has the functions below |
+| `Test` | a function that makes the checks; `𝕊 ·:` delays them until the framework calls it |
+| `Throws` | instead of `Test`: a function that has to give an error, such as `{𝕊 ·: Square ¯1}` |
 | `ignore` | optional: `1` skips the test; change it to `0` to run it |
-| `error` | optional: `1` if the test has to give an error |
 
-| In `Test` | Does |
+The checks are in `assert`. In the first group, the expected value is on the left:
+
+| Check | Passes if |
 |---|---|
-| `expected t.Equal call` | fails with `expected …, got …` if the two do not match |
+| `expected assert.ShouldEqual F x` | they match; `ShouldBe` is the same |
+| `other assert.ShouldNotEqual F x` | they do not match |
+| `expected tolerance assert._shouldEqualWithin F x` | the numbers differ by `tolerance` at most: `3.14 0.01 assert._shouldEqualWithin F x` |
+| `assert.ShouldBeTrue F x`, `ShouldBeFalse` | the result is `1`, `0` |
+| `assert.ShouldBeEmpty F x`, `ShouldNotBeEmpty` | the result has no elements, has some |
+| `{𝕊 ·: F x} assert._shouldError @` | `F x` gives an error; for a test that also has other checks |
 
-Write the values directly in `Test`. When they are too long for that, name them first: a namespace can have any other names.
+The others read as a sentence, so the result is on the left, in parentheses:
+
+| Check | Passes if |
+|---|---|
+| `(F x) assert.ShouldContain 3`, `ShouldNotContain` | `3` is an element, is not an element |
+| `(F x) assert.ShouldHaveLength 3` | the length is `3` |
+| `(F x) assert.ShouldBeGreaterThan 3`, `ShouldBeLessThan` | the result is more, less than `3` |
+| `(F x) assert.ShouldBeAtLeast 3`, `ShouldBeAtMost` | the same, but `3` passes too |
+
+The names come from F#'s [FsUnit](https://fsprojects.github.io/FsUnit/). An error outside `Throws` and `_shouldError` is never expected: the test gets the status `error`.
+
+Write the values directly in `Test` or `Throws`. When they are too long for that, name them first: a namespace can have any other names.
 Use `args` for the arguments, and `expected` for a long expected value:
 
 ```
   {
     description ⇐ "long different strands"
     args ⇐ {strand1 ⇐ "GGACGGATTCTG", strand2 ⇐ "AGGACGGATTCT"}
-    Test ⇐ {𝕊 t: 9 t.Equal args.strand1 Distance args.strand2}
+    Test ⇐ {𝕊 ·: 9 assert.ShouldEqual args.strand1 Distance args.strand2}
   }
 ```
 
-Call the solution only inside `Test`. The rest of the namespace runs while the file loads, so an error there stops the whole file.
+Call the solution only inside `Test` or `Throws`. The rest of the namespace runs while the file loads, so an error there stops the whole file.
+
+`bqn hamming_test.bqn` runs the tests of the file, and `bqn hamming_test.bqn --all` the ignored ones too.
+`RunTests` needs `•args` to see `--all`, and to know when `run.bqn` is asking for the list of tests.
 
 ## Results
 
 | Status | Means |
 |---|---|
-| `pass` | the test passed, or gave the error that it had to give |
-| `fail` | a `t.Equal` did not match, or the expected error did not happen |
+| `pass` | every check passed |
+| `fail` | a check did not pass |
 | `error` | the test gave an unexpected error, or the file could not be loaded |
 | `ignored` | the test was skipped |
 
-`RunFile` returns a list of `status‿description‿message`, which is close to what a version 2 `results.json` needs.
+`RunFile` returns a list of `description‿outcome`. An outcome is a list that starts with its status, and there are only five:
+
+| Outcome | Status |
+|---|---|
+| `⟨"pass"⟩` | `pass` |
+| `"fail"‿expected‿got` | `fail`: a `ShouldEqual` did not match |
+| `"fail"‿message` | `fail`: another check failed |
+| `"error"‿message` | `error` |
+| `⟨"ignored"⟩` | `ignored` |
+
+`Report` and `Ok` give an error on anything else, such as an unknown status or a missing field.
 
 ## Files
 
 | File | Role |
 |---|---|
-| `unittest.bqn` | the framework: `RunFile`, `RunSuite`, `Report`, `Ok` |
-| `run.bqn` | the command line |
+| `unittest.bqn` | the framework: `assert` and `RunTests` for the test files, the rest for `run.bqn` |
+| `run.bqn` | runs many test files at once |
 | `unittest_test.bqn` | tests of the framework |
 | `tests/` | sample exercises: `leap`, `hamming`, `grains`, `two-fer`, each with a solution |
 | `demo/` | one test for each outcome |
@@ -91,6 +124,4 @@ Call the solution only inside `Test`. The rest of the namespace runs while the f
 
 - Because other names are allowed, a misspelled flag, such as `ignroe ⇐ 1`, is not noticed.
 - A plain `!` inside `Test` works, but counts as `error`, because it looks the same as an error in the solution.
-- `bqn leap_test.bqn` alone runs nothing. Students would need the framework next to the exercise, or installed.
 - An infinite loop or a crash of the interpreter stops the whole run.
-- There is no comparison with a tolerance yet, for exercises with floats.
