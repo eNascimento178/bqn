@@ -8,11 +8,10 @@
 ⟨assert, RunTests⟩⇐                      # for the test files
 ⟨RunFile, RunSuite, Report, Ok⟩⇐         # for run.bqn
 
-# The outcome of a test is one of these five. Describe refuses anything else
+# The outcome of a test is one of these, or "fail"‿message, from Miss. Describe refuses anything else
 pass    ← ⟨"pass"⟩
 ignored ← ⟨"ignored"⟩
-noError ← "fail"‿"expected an error"   # a _shouldError that got a result
-Fail    ← {expected 𝕊 got: "fail"‿expected‿got}     # the other checks give "fail"‿message
+Fail    ← {expected 𝕊 got: "fail"‿expected‿got}
 Error   ← {𝕊 message: "error"‿message}
 
 # A value as a string. •Repr gives an error on functions and namespaces
@@ -34,6 +33,19 @@ Miss ← {what 𝕊 got: "fail"‿(∾⟨"expected ",what,", got ",Repr got⟩) 
 
 # 1 if an error was thrown by a check: only a check throws a list with "fail"
 FromCheck ← {"fail"≡⊑⎊@ 𝕩}
+
+# 𝕨 Compare _holds 𝕩: the result of a comparison, which has to be 1 or 0
+_holds ← {
+  result ← ⊑⍟(0==) 𝕨 𝔽 𝕩                  # ∊ gives a 1 or 0 that is enclosed
+  "the function of _should has to give 1 or 0" ! ∨´(<result)≡¨1‿0
+  result
+}
+
+# A comparison as text: "3 > 5", or "F 5" with one argument
+_asText ← {
+  F _𝕣 x: (•Fmt f)∾" "∾Repr x ;
+  w F _𝕣 x: ∾⟨Repr w," ",•Fmt f," ",Repr x⟩
+}
 
 # The checks. Each gives 1, or throws the outcome of the test.
 # In the first group the expected value is on the left. The others read as a sentence: (F x) ShouldContain 3
@@ -59,10 +71,14 @@ assert ← {
   ShouldBeAtLeast     ⇐ {1≡𝕨≥𝕩 ? 1 ; ("at least "∾Repr 𝕩) Miss 𝕨}
   ShouldBeAtMost      ⇐ {1≡𝕨≤𝕩 ? 1 ; ("at most "∾Repr 𝕩) Miss 𝕨}
 
+  # Any comparison: 3 < _should F x, or Function _should F x. _shouldNot is the opposite
+  _should    ⇐ {𝕨 𝔽 _holds 𝕩 ? 1 ; ("fail"‿("expected "∾𝕨 𝔽 _asText 𝕩)) ! 0}
+  _shouldNot ⇐ {¬𝕨 𝔽 _holds 𝕩 ? 1 ; ("fail"‿("did not expect "∾𝕨 𝔽 _asText 𝕩)) ! 0}
+
   # {𝕊 ·: call} _shouldError @. A check that fails inside the call is not the expected error
   _shouldError ⇐ {
-    ok‿thrown ← 𝕨 (1‿@˙𝔽)⎊{𝕩 ⋄ 0‿(•CurrentError @)} 𝕩
-    {ok ? noError ! 0 ; FromCheck thrown ? thrown ! 0 ; 1}
+    ok‿result ← 𝕨 (1⋈𝔽)⎊{𝕩 ⋄ 0‿(•CurrentError @)} 𝕩          # the result of the call, or its error
+    {ok ? "an error" Miss result ; FromCheck result ? result ! 0 ; 1}
   }
 }
 

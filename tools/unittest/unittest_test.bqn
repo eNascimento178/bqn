@@ -11,7 +11,7 @@ good ← {description ⇐ "a" ⋄ Test ⇐ {𝕊 ·: 1 assert.ShouldEqual 1}}
 "outcomes" ! ⟨"pass","fail","error","pass","fail","fail","ignored","pass","fail"⟩ ≡ Tags demo
 "the values of assert.ShouldEqual"   ! "fail"‿3‿2 ≡ 1⊑1⊑demo
 "message of the solution"     ! "error"‿"not an even number" ≡ 1⊑2⊑demo
-"a missing error"             ! ⟨"fail","expected an error"⟩ ≡ 1⊑4⊑demo
+"a missing error"             ! ⟨"fail","expected an error, got 2"⟩ ≡ 1⊑4⊑demo
 "a check before the error"    ! "fail"‿3‿2 ≡ 1⊑5⊑demo
 "the second check fails"      ! "fail"‿4‿3 ≡ 1⊑8⊑demo
 "an ignored description"      ! "an ignored test" ≡ ⊑6⊑demo
@@ -21,6 +21,7 @@ good ← {description ⇐ "a" ⋄ Test ⇐ {𝕊 ·: 1 assert.ShouldEqual 1}}
 "_shouldError"                ! "pass"‿"fail" ≡ Tags 0 RunSuite {𝕊 x: {description ⇐ "a" ⋄ Test ⇐ {𝕊 ·: {𝕊 ·: 1‿2+x} assert._shouldError @}}}¨⟨1‿2‿3,3‿4⟩
 "Throws"                      ! "pass"‿"fail" ≡ Tags 0 RunSuite {𝕊 x: {description ⇐ "a" ⋄ Throws ⇐ {𝕊 ·: 1‿2+x}}}¨⟨1‿2‿3,3‿4⟩
 "a wrong value in Throws"     ! ("fail"‿3‿2) ≡ 1⊑⊑0 RunSuite ⟨{description ⇐ "a" ⋄ Throws ⇐ {𝕊 ·: 3 assert.ShouldEqual 2}}⟩
+"Throws, got a function"      ! ("fail"‿"expected an error, got (function block)") ≡ 1⊑⊑0 RunSuite ⟨{description ⇐ "a" ⋄ Throws ⇐ {𝕊 ·: ⊑⟨{𝕩}⟩}}⟩
 "both Test and Throws"        ! ⟨"error"⟩ ≡ Tags 0 RunSuite ⟨{description ⇐ "a" ⋄ Test ⇐ {𝕊 ·: 1} ⋄ Throws ⇐ {𝕊 ·: !0}}⟩
 "an ignored Throws"           ! ⟨"ignored"⟩ ≡ Tags 0 RunSuite ⟨{description ⇐ "a" ⋄ ignore ⇐ 1 ⋄ Throws ⇐ {𝕊 ·: 1}}⟩
 "a failure is not ok"         ! ¬Ok demo
@@ -80,6 +81,17 @@ _says ← {F _𝕣 message: ("fail"‿message) ≡ 1⊑⊑0 RunSuite ⟨{descrip
 "at least"         ! {𝕊·: 2 assert.ShouldBeAtLeast 3} _says "expected at least 3, got 2"
 "at most"          ! {𝕊·: 3 assert.ShouldBeAtMost 3} _passes @
 "at most"          ! {𝕊·: 4 assert.ShouldBeAtMost 3} _says "expected at most 3, got 4"
+
+"_should"          ! {𝕊·: 1‿2 ≡assert._should 1‿2} _passes @
+"_should"          ! {𝕊·: 3 >assert._should 5} _says "expected 3 > 5"
+"_should, 1 arg"   ! {𝕊·: {𝕩>3}assert._should 5} _passes @
+"_should, 1 arg"   ! {𝕊·: {𝕩>3}assert._should 2} _says "expected (function block) 2"
+"_should, train"   ! {𝕊·: "ab" ≡○≠assert._should "c"} _says "expected ""ab"" ≡○≠ ""c"""
+"_shouldNot"       ! {𝕊·: 3 >assert._shouldNot 5} _passes @
+"_shouldNot"       ! {𝕊·: 1 ≡assert._shouldNot 1} _says "did not expect 1 ≡ 1"
+"_should, member"  ! {𝕊·: 'a' ∊assert._should "abc"} _passes @
+"_shouldNot, member" ! {𝕊·: 'a' ∊assert._shouldNot "abc"} _says "did not expect 'a' ∊ ""abc"""
+"_should, a list"  ! ("error"‿"the function of _should has to give 1 or 0") ≡ 1⊑⊑0 RunSuite ⟨{description ⇐ "a" ⋄ Test ⇐ {𝕊·: 1‿2 =assert._shouldNot 1‿2}}⟩
 
 # Report and Ok refuse what is not an outcome: an unknown tag, a missing field, no list
 bad ← ⟨⟨"fial",1,2⟩, "fail"‿1, "pass", ⟨"pass",""⟩, 5⟩

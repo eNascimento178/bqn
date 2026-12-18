@@ -71,6 +71,16 @@ The others read as a sentence, so the result is on the left, in parentheses:
 | `(F x) assert.ShouldBeGreaterThan 3`, `ShouldBeLessThan` | the result is more, less than `3` |
 | `(F x) assert.ShouldBeAtLeast 3`, `ShouldBeAtMost` | the same, but `3` passes too |
 
+For any other comparison, give the function to `_should` or `_shouldNot`. It has to give `1` or `0`:
+
+| Check | Passes if | Message |
+|---|---|---|
+| `3 <assert._should F x` | `3 < F x` | `expected 3 < 2` |
+| `'a' ∊assert._shouldNot F x` | `'a'` is not an element of `F x` | `did not expect …` |
+| `{𝕩>3} assert._should F x` | the function gives `1` on the result | `expected (function block) 2` |
+
+`≡assert._should` checks the same as `assert.ShouldEqual`, but the named checks have clearer messages.
+
 The names come from F#'s [FsUnit](https://fsprojects.github.io/FsUnit/). An error outside `Throws` and `_shouldError` is never expected: the test gets the status `error`.
 
 Write the values directly in `Test` or `Throws`. When they are too long for that, name them first: a namespace can have any other names.
@@ -107,6 +117,16 @@ Call the solution only inside `Test` or `Throws`. The rest of the namespace runs
 | `"fail"‿message` | `fail`: another check failed |
 | `"error"‿message` | `error` |
 | `⟨"ignored"⟩` | `ignored` |
+
+To get the results without printing them, for example in the REPL:
+
+```
+⟨RunFile, RunSuite⟩ ← •Import "unittest.bqn"
+0 RunFile "grains_test.bqn"      # the results of a file
+0 RunSuite suite                 # the results of a list of tests: RunTest on each of them
+```
+
+The left argument is `1` to run the ignored tests too.
 
 `Report` and `Ok` give an error on anything else, such as an unknown status or a missing field.
 
