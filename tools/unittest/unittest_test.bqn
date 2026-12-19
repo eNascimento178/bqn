@@ -53,6 +53,22 @@ _run ← {F _𝕣 x: Report 0 RunSuite ⟨{description ⇐ "a" ⋄ Test ⇐ {�
 _passes ← {F _𝕣 x: ⟨"pass"⟩ ≡ 1⊑⊑0 RunSuite ⟨{description ⇐ "a" ⋄ Test ⇐ {𝕊 ·: F x}}⟩}
 _says ← {F _𝕣 message: ("fail"‿message) ≡ 1⊑⊑0 RunSuite ⟨{description ⇐ "a" ⋄ Test ⇐ {𝕊 ·: F @}}⟩}
 "ShouldBe"         ! {𝕊·: 1‿2 assert.ShouldBe 1‿2} _passes @
+"be, rounding"     ! {𝕊·: 0.3 assert.ShouldBe 0.1+0.2} _passes @
+"be, mixed"        ! {𝕊·: ⟨"a",0.3⟩ assert.ShouldBe ⟨"a",0.1+0.2⟩} _passes @
+"be, enclosed"     ! {𝕊·: 5 assert.ShouldBe <5} _passes @
+"be, enclosed in"  ! {𝕊·: 1‿2 assert.ShouldBe ⟨1,<2⟩} _passes @
+"be, member"       ! {𝕊·: 1 assert.ShouldBe 'a'∊"abc"} _passes @
+"be, empty"        ! {𝕊·: "" assert.ShouldBe ""} _passes @
+_differ ← {F _𝕣 ·: "fail" ≡ ⊑1⊑⊑0 RunSuite ⟨{description ⇐ "a" ⋄ Test ⇐ {𝕊 ·: F @}}⟩}
+"be, list of one"  ! {𝕊·: 5 assert.ShouldBe ⟨5⟩} _differ @
+"be, shape"        ! {𝕊·: 1‿2 assert.ShouldBe 2‿1⥊1‿2} _differ @
+"be, whole"        ! {𝕊·: 1000000000 assert.ShouldBe 1000000001} _differ @
+"be, value"        ! {𝕊·: 0.3 assert.ShouldBe 0.31} _differ @
+"be, infinity"     ! {𝕊·: ∞ assert.ShouldBe 0.5} _differ @
+"be, text"         ! {𝕊·: "ab" assert.ShouldBe "ac"} _differ @
+"be, function"     ! {𝕊·: 1 assert.ShouldBe ⊑⟨{𝕩}⟩} _differ @
+"equal, rounding"  ! {𝕊·: 0.3 assert.ShouldEqual 0.1+0.2} _differ @
+"equal, enclosed"  ! {𝕊·: 5 assert.ShouldEqual <5} _differ @
 "ShouldNotEqual"   ! {𝕊·: 1 assert.ShouldNotEqual 2} _passes @
 "ShouldNotEqual"   ! {𝕊·: "a" assert.ShouldNotEqual "a"} _says "expected anything but ""a"", got ""a"""
 "ShouldBeTrue"     ! {𝕊·: assert.ShouldBeTrue 1} _passes @
@@ -92,6 +108,27 @@ _says ← {F _𝕣 message: ("fail"‿message) ≡ 1⊑⊑0 RunSuite ⟨{descrip
 "_should, member"  ! {𝕊·: 'a' ∊assert._should "abc"} _passes @
 "_shouldNot, member" ! {𝕊·: 'a' ∊assert._shouldNot "abc"} _says "did not expect 'a' ∊ ""abc"""
 "_should, a list"  ! ("error"‿"the function of _should has to give 1 or 0") ≡ 1⊑⊑0 RunSuite ⟨{description ⇐ "a" ⋄ Test ⇐ {𝕊·: 1‿2 =assert._shouldNot 1‿2}}⟩
+
+# The hints of ShouldEqual: the third line of the report
+_hints ← {expected‿got _𝕣 hint:
+  (∾⟨"a ... Fail",lf,"  expected ",•Repr expected,", got ",•Repr got,lf,{0=≠hint ? "" ; ∾⟨"  ",hint,lf⟩},"0 pass, 1 fail, 0 error, 0 ignored",lf⟩)
+  ≡ Report ⟨"a"‿⟨"fail",expected,got⟩⟩
+}
+"a column"          ! ⟨1‿2, 2‿1⥊1‿2⟩ _hints "same values, but the shape is 2‿1, not ⟨2⟩"
+"a list of one"     ! ⟨5, ⟨5⟩⟩ _hints "same values, but the shape is ⟨1⟩, not ⟨⟩"
+"string, character" ! ⟨"a", 'a'⟩ _hints "same values, but the shape is ⟨⟩, not ⟨1⟩"
+"enclosed"          ! ⟨5, <5⟩ _hints "same value, but one of them is enclosed"
+"table, rows"       ! ⟨2‿2⥊↕4, ⟨0‿1,2‿3⟩⟩ _hints "same values, but nested differently"
+"joined strings"    ! ⟨"ab"‿"c", "abc"⟩ _hints "same values, but nested differently"
+"rounding"          ! ⟨0.3, 0.1+0.2⟩ _hints "equal, except for rounding"
+"rounding, nested"  ! ⟨⟨1,2‿0.3⟩, ⟨1,2‿(0.1+0.2)⟩⟩ _hints "equal, except for rounding"
+"rounding, mixed"   ! ⟨⟨"a",0.3⟩, ⟨"a",0.1+0.2⟩⟩ _hints "equal, except for rounding"
+"whole numbers"     ! ⟨1000000000, 1000000001⟩ _hints ""
+"mixed numbers"     ! ⟨1000000000‿0.5, 1000000001‿0.5⟩ _hints ""
+"not close"         ! ⟨0.3, 0.31⟩ _hints ""
+"other order"       ! ⟨1‿2, 2‿1⟩ _hints ""
+"other types"       ! ⟨1‿'a', 0.5‿'b'⟩ _hints ""
+"infinity"          ! ⟨∞, 0.5⟩ _hints ""
 
 # Report and Ok refuse what is not an outcome: an unknown tag, a missing field, no list
 bad ← ⟨⟨"fial",1,2⟩, "fail"‿1, "pass", ⟨"pass",""⟩, 5⟩

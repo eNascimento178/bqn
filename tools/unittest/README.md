@@ -55,7 +55,8 @@ The checks are in `assert`. In the first group, the expected value is on the lef
 
 | Check | Passes if |
 |---|---|
-| `expected assert.ShouldEqual F x` | they match; `ShouldBe` is the same |
+| `expected assert.ShouldEqual F x` | they match exactly (`≡`) |
+| `expected assert.ShouldBe F x` | they match, or differ only by rounding, or by an enclosed value, such as `<5` for `5` |
 | `other assert.ShouldNotEqual F x` | they do not match |
 | `expected tolerance assert._shouldEqualWithin F x` | the numbers differ by `tolerance` at most: `3.14 0.01 assert._shouldEqualWithin F x` |
 | `assert.ShouldBeTrue F x`, `ShouldBeFalse` | the result is `1`, `0` |
@@ -70,6 +71,17 @@ The others read as a sentence, so the result is on the left, in parentheses:
 | `(F x) assert.ShouldHaveLength 3` | the length is `3` |
 | `(F x) assert.ShouldBeGreaterThan 3`, `ShouldBeLessThan` | the result is more, less than `3` |
 | `(F x) assert.ShouldBeAtLeast 3`, `ShouldBeAtMost` | the same, but `3` passes too |
+
+When `ShouldEqual` or `ShouldBe` fails because of the form of the result, and not its values, the report has a hint. The test still fails:
+
+```
+a column, not a list ... Fail
+  expected 1‿2‿3, got (3‿1⥊1‿2‿3)
+  same values, but the shape is 3‿1, not ⟨3⟩
+```
+
+The other hints are `same value, but one of them is enclosed`, `same values, but nested differently`, and `equal, except for rounding`;
+`ShouldBe` accepts the first and the last of these. Two different whole numbers never pass, however close they are.
 
 For any other comparison, give the function to `_should` or `_shouldNot`. It has to give `1` or `0`:
 
