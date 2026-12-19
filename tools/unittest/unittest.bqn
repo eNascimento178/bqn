@@ -19,8 +19,6 @@ Repr ← •Repr⎊•Fmt
 
 IsString ← {1≠=𝕩 ? 0 ; ∧´2=•Type¨𝕩}
 
-lf ← @+10
-
 # All the atoms of a value, in a list
 Atoms ← {0<≡𝕩 ? ∾⟨⟩∾Atoms¨⥊𝕩 ; ⋈𝕩}
 
@@ -39,25 +37,12 @@ Close ← {(0˙⚇0 𝕨) ≢ 0˙⚇0 𝕩 ? 0 ; ∧´𝕨 Near¨○Atoms 𝕩}
 # A value without the arrays that only enclose another value, such as <5
 Open ← {0=≡𝕩 ? 𝕩 ; 0==𝕩 ? Open ⊑𝕩 ; Open¨𝕩}
 
-# What is probably wrong, for two values that do not match. "" if there is nothing to say
-Hint ← {expected 𝕊 got:
-  {
-    (expected≢○≢got)∧expected≡○⥊got ? ∾⟨"same values, but the shape is ",Repr≢got,", not ",Repr≢expected⟩ ;
-    expected≡○⥊got    ? "same value, but one of them is enclosed" ;
-    expected≡○Atoms got ? "same values, but nested differently" ;
-    expected Close got ? "equal, except for rounding" ;
-    ""
-  }
-}
-
 # Outcome → status‿message, where status is "pass", "fail", "error" or "ignored"
 Describe ← {
   𝕊 ⟨"pass"⟩: "pass"‿"" ;
   𝕊 ⟨"ignored"⟩: "ignored"‿"" ;
   𝕊 "fail"‿message: IsString message ? "fail"‿message ;
-  𝕊 "fail"‿expected‿got: 
-    hint ← expected Hint⎊"" got
-    "fail"‿(∾⟨"expected ",Repr expected,", got ",Repr got,{0=≠hint ? "" ; ∾⟨lf,"  ",hint⟩}⟩) ;
+  𝕊 "fail"‿expected‿got: "fail"‿(∾⟨"expected ",Repr expected,", got ",Repr got⟩) ;
   𝕊 "error"‿message: IsString message ? "error"‿message
 }
 
@@ -161,6 +146,7 @@ Ok ← {∧´{𝕊 description‿outcome: ∨´(⊑Describe outcome)⊸≡¨"pas
 
 # Results → text, one line for each test and one for each message
 Report ← {𝕊 results:
+  lf ← @+10
   width ← 3+⌈´≠∘⊑¨results
   Word ← {(⊑"pass"‿"fail"‿"ignored"⊐<𝕩)⊑⟨"OK","Fail","Ignored","Error"⟩}
   lines ← {𝕊 description‿outcome:

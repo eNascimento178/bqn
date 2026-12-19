@@ -1,7 +1,7 @@
 ⟨assert, RunTests⟩ ← •Import "../../unittest.bqn"
 ⟨Distance⟩ ← •Import "hamming.bqn"
 
-•args RunTests ⟨
+RunTests ⟨
   {
     description ⇐ "empty strands"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual "" Distance ""}

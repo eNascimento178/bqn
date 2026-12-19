@@ -3,10 +3,14 @@
 A small framework inspired by J's [general/unittest](https://github.com/jsoftware/general_unittest), which the J track uses.
 It is an experiment: the exercises of the track do not use it, they use plain `!` lines.
 
+There are two versions:
+
+- this one, with everything;
+- a smaller one for the exercises, with hints for the students, in [exercism/](exercism/README.md).
+
 ## Usage
 
 ```
-bqn tools/unittest/run.bqn tools/unittest/tests/*/*_test.bqn   # the sample exercises
 bqn tools/unittest/run.bqn tools/unittest/demo/demo_test.bqn   # every possible outcome; fails on purpose
 bqn tools/unittest/run.bqn --all file...                       # runs the ignored tests too
 bqn tools/unittest/unittest_test.bqn                           # tests of the framework
@@ -25,8 +29,7 @@ an error in the solution ... Error
 ## A test file
 
 A test file ends with `RunTests` and a list of namespaces, one for each test. It exports nothing.
-Its first line imports the framework from `unittest.bqn`. An exercise has its own copy of that file in its folder;
-the samples here share one, so their path is `"../../unittest.bqn"`.
+Its first line imports the framework from `unittest.bqn`.
 
 ```
 ⟨assert, RunTests⟩ ← •Import "unittest.bqn"
@@ -72,16 +75,7 @@ The others read as a sentence, so the result is on the left, in parentheses:
 | `(F x) assert.ShouldBeGreaterThan 3`, `ShouldBeLessThan` | the result is more, less than `3` |
 | `(F x) assert.ShouldBeAtLeast 3`, `ShouldBeAtMost` | the same, but `3` passes too |
 
-When `ShouldEqual` or `ShouldBe` fails because of the form of the result, and not its values, the report has a hint. The test still fails:
-
-```
-a column, not a list ... Fail
-  expected 1‿2‿3, got (3‿1⥊1‿2‿3)
-  same values, but the shape is 3‿1, not ⟨3⟩
-```
-
-The other hints are `same value, but one of them is enclosed`, `same values, but nested differently`, and `equal, except for rounding`;
-`ShouldBe` accepts the first and the last of these. Two different whole numbers never pass, however close they are.
+For `ShouldBe`, two different whole numbers never match, however close they are.
 
 For any other comparison, give the function to `_should` or `_shouldNot`. It has to give `1` or `0`:
 
@@ -149,7 +143,8 @@ The left argument is `1` to run the ignored tests too.
 | `unittest.bqn` | the framework: `assert` and `RunTests` for the test files, the rest for `run.bqn` |
 | `run.bqn` | runs many test files at once |
 | `unittest_test.bqn` | tests of the framework |
-| `tests/` | sample exercises: `leap`, `hamming`, `grains`, `two-fer`, each with a solution |
+| `shared_test.bqn` | tests of what the two versions have in common |
+| `exercism/` | the version for the exercises, and the sample exercises |
 | `demo/` | one test for each outcome |
 
 ## Limits
