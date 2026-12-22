@@ -1,0 +1,15 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "alphametics.bqn"
+    ],
+    "test": [
+      "alphametics_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ]
+  },
+  "blurb": "Given an alphametics puzzle, find the correct solution."
+}

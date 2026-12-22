@@ -1268,6 +1268,17 @@
         ],
         "prerequisites": [],
         "difficulty": 7
+      },
+      {
+        "slug": "alphametics",
+        "name": "Alphametics",
+        "uuid": "d69801e1-bbd0-4080-b61a-08594a367425",
+        "practices": [
+          "searching",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 8
       }
     ]
   },

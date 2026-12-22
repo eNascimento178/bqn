@@ -1,0 +1,7 @@
+⟨Solve⟩ ← •Import "alphametics.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit {(<"null")≡𝕩 ? ⟨⟩ ; (⍋⊏𝕩)⊏⎉1 𝕩} t.expected }} ≡ Solve {{ Lit t.In "puzzle" }}
+{% end %}
+
+•Out "All tests passed"
