@@ -1,0 +1,11 @@
+⟨Find⟩ ← •Import "binary_search.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! {{ Lit t.In "array" }} 0∘Find⎊1 {{ Lit t.In "value" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "array" }} Find {{ Lit t.In "value" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

@@ -1,0 +1,7 @@
+⟨Encode, Decode⟩ ← •Import "atbash_cipher.bqn"
+
+{% for t in tests %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} {{ Lit t.In "phrase" }}
+{% end %}
+
+•Out "All tests passed"

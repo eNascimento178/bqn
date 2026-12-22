@@ -1,0 +1,7 @@
+⟨Response⟩ ← •Import "bob.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Response {{ Lit t.In "heyBob" }}
+{% end %}
+
+•Out "All tests passed"

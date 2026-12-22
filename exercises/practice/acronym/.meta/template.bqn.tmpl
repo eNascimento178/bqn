@@ -1,0 +1,7 @@
+⟨Abbreviate⟩ ← •Import "acronym.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Abbreviate {{ Lit t.In "phrase" }}
+{% end %}
+
+•Out "All tests passed"

@@ -177,6 +177,17 @@
         "difficulty": 2
       },
       {
+        "slug": "acronym",
+        "name": "Acronym",
+        "uuid": "c2244943-0d63-4550-b611-87cac53796a5",
+        "practices": [
+          "searching",
+          "booleans"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
         "slug": "armstrong-numbers",
         "name": "Armstrong Numbers",
         "uuid": "0348bb75-5b4f-4396-b170-dd178246298f",
@@ -209,6 +220,61 @@
         "difficulty": 3
       },
       {
+        "slug": "allergies",
+        "name": "Allergies",
+        "uuid": "347c5c17-9671-474e-8dd4-2607a423391c",
+        "practices": [
+          "booleans",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "anagram",
+        "name": "Anagram",
+        "uuid": "658a5ad2-9964-4de0-ae1a-3f9ebeea0b12",
+        "practices": [
+          "grouping",
+          "mapping"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "atbash-cipher",
+        "name": "Atbash Cipher",
+        "uuid": "f0bbec8d-aecf-4c05-9cde-991b0ca65411",
+        "practices": [
+          "characters",
+          "grouping"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "binary-search",
+        "name": "Binary Search",
+        "uuid": "b18e23c0-b714-4edb-bd99-8d29d1a5f6be",
+        "practices": [
+          "blocks",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "bob",
+        "name": "Bob",
+        "uuid": "30b684e7-1d92-42e4-88d3-55c72301547b",
+        "practices": [
+          "conditionals",
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
         "slug": "luhn",
         "name": "Luhn",
         "uuid": "3e5678f0-2424-458a-a7d0-556cb81c4c72",
@@ -224,6 +290,28 @@
         "uuid": "16db1f70-5050-4941-af2d-0797ee7dbdd7",
         "practices": [
           "trains"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "affine-cipher",
+        "name": "Affine Cipher",
+        "uuid": "0faf0298-c5c9-49d8-9ab7-0f372ff0c994",
+        "practices": [
+          "numbers",
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "all-your-base",
+        "name": "All Your Base",
+        "uuid": "932c8db8-a6df-4187-8848-f9826c14fc79",
+        "practices": [
+          "numbers",
+          "errors"
         ],
         "prerequisites": [],
         "difficulty": 4

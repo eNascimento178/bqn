@@ -1,0 +1,11 @@
+⟨Encode, Decode⟩ ← •Import "affine_cipher.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.long }} ! {{ Lit 1⊏t.In "key" }} 0∘{{ Name t.property }}⎊1 {{ Lit t.In "phrase" }}
+{% else %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit 1⊏t.In "key" }} {{ Name t.property }} {{ Lit t.In "phrase" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

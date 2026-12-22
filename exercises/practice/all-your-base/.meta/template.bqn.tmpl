@@ -1,0 +1,11 @@
+⟨Rebase⟩ ← •Import "all_your_base.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! 0∘Rebase⎊1 ⟨{{ Lit t.In "inputBase" }}, {{ Lit t.In "digits" }}, {{ Lit t.In "outputBase" }}⟩
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Rebase ⟨{{ Lit t.In "inputBase" }}, {{ Lit t.In "digits" }}, {{ Lit t.In "outputBase" }}⟩
+{% end %}
+{% end %}
+
+•Out "All tests passed"

@@ -1,0 +1,11 @@
+⟨Allergic_to, List⟩ ← •Import "allergies.bqn"
+
+{% for t in tests %}
+{% if t.property≡"list" %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ List {{ Lit t.In "score" }}
+{% else %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "score" }} Allergic_to {{ Lit t.In "item" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"
