@@ -79,7 +79,7 @@ As in Jinja:
 |---|---|---|
 | `Lit` | the literal of a value | `Lit -3` writes `¯3`; `true` becomes `1`, `null` becomes `@` |
 | `Rows` | the literal of a list of rows, as a table | `>⟨1‿2, 4‿3⟩`, or `0‿0⥊0` when it is empty |
-| `Quote` | a string as a literal | `"say ""hi"""` |
+| `Quote` | a string as a literal; control characters, such as tab and newline, become `@+n`, so a test stays on one line | `"say ""hi"""`, `("a"∾(@+⟨10⟩)∾"b")` |
 | `Name` | a property as a function name | `isPangram` becomes `Is_pangram` |
 | `True` | 1 if a value is JSON's `true` | `{% if True t.expected %}` |
 

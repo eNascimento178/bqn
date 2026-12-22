@@ -8,7 +8,15 @@ Join ← {1↓∾𝕨⊸∾¨𝕩}
 Str ← {IsStr 𝕩 ? 𝕩 ; •Repr 𝕩}
 
 # "it""s": a string as a literal
-Quote ← {∾⟨"""",(1+𝕩='"')/𝕩,""""⟩}
+# Control characters, such as tab and newline, are written as @+n, so that a test stays on one line:
+# ("a"∾(@+⟨10⟩)∾"b")
+Plain ← {∾⟨"""",(1+𝕩='"')/𝕩,""""⟩}
+Codes ← {1=≠𝕩 ? ∾⟨"(@+⟨",•Repr⊑𝕩,"⟩)"⟩ ; ∾⟨"(@+",1↓∾'‿'⊸∾¨•Repr¨𝕩,")"⟩}
+Parts ← {{(∧´𝕩<' ')◶⟨Plain,Codes∘-⟜@⟩𝕩}¨ (¯1++`1⌾⊑c≠»c←𝕩<' ')⊔𝕩}
+Quote ← {
+  ∧´𝕩≥' ' ? Plain 𝕩 ;
+  {1=≠𝕩 ? ⊑𝕩 ; ∾⟨"(",1↓∾"∾"⊸∾¨𝕩,")"⟩} Parts 𝕩
+}
 
 # JSON constants: true and false are 1 and 0, null is @
 Const ← {"true"‿"false"‿"null" (⊑⊐⟜<)◶⟨"1","0","@"⟩ 𝕩}
