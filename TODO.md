@@ -4,11 +4,11 @@ Review from December 2026. The findings first came from reading the code against
 
 ## What the `experiments-20-exercises` branch adds
 
-Made by Claude Code on 15 December 2026, for review. Everything below was run with CBQN in WSL.
+Made by Claude Code on 15 December 2026, for review, and extended on 22 December 2026 with 93 more practice exercises: every one in problem-specifications that fits BQN (see "Exercises left out" for the others). Everything below was run with CBQN in WSL.
 
 | Part | State |
 |---|---|
-| 20 practice exercises | every example solution passes its tests, and every stub fails them |
+| 113 practice exercises | every example solution passes its tests, and every stub fails them |
 | 15 concepts | documents only, as in the J track: there are no concept exercises |
 | Test generator | writes all the test files; `leap` comes out identical to the hand-written one |
 
@@ -33,27 +33,155 @@ Each one has a stub, an example solution, a template, the generated tests and an
 | Exercise | Difficulty | Calls | Practices | Would need first | Notes |
 |---|---|---|---|---|---|
 | [Difference of Squares](exercises/practice/difference-of-squares) | 1 | `Square_of_sum n`, `Sum_of_squares n`, `Difference_of_squares n` | folds | numbers, arrays | The third one is a train of the first two. |
-| [RNA Transcription](exercises/practice/rna-transcription) | 1 | `To_rna dna` | searching | characters, selection | Index-of followed by select. |
+| [Eliud's Eggs](exercises/practice/eliuds-eggs) | 1 | `Egg_count number` | numbers, folds |  |  |
+| [High Scores](exercises/practice/high-scores) | 1 | `Scores scores`, `Latest scores`, `Personal_best scores`, `Personal_top_three scores` | folds, grouping |  | The four cases that change the scores after a call are left out: BQN values can't change. |
+| [Micro Blog](exercises/practice/micro-blog) | 1 | `Truncate phrase` | characters |  |  |
+| [Resistor Color](exercises/practice/resistor-color) | 1 | `Color_code color`, `Colors @` | searching |  | `Colors` ignores its argument. |
+| [Resistor Color Duo](exercises/practice/resistor-color-duo) | 1 | `Value colors` | searching | numbers |  |
 | [Reverse String](exercises/practice/reverse-string) | 1 | `Reverse value` | arrays | basics, characters | The example is just `⌽`. The two grapheme-cluster cases are left out: a BQN string is a list of code points. |
+| [RNA Transcription](exercises/practice/rna-transcription) | 1 | `To_rna dna` | searching | characters, selection | Index-of followed by select. |
 | [Two-Fer](exercises/practice/two-fer) | 1 | `Two_fer name` | characters, blocks | basics, arrays | No name is `@`; the example uses a case header. |
+| [Acronym](exercises/practice/acronym) | 2 | `Abbreviate phrase` | searching, booleans |  |  |
 | [Darts](exercises/practice/darts) | 2 | `x Score y` | booleans | numbers, folds |  |
+| [ETL](exercises/practice/etl) | 2 | `Transform legacy` | mapping | characters | No maps: both formats are lists of pairs, and the result is sorted by letter. |
 | [Grains](exercises/practice/grains) | 2 | `Square n`, `Total @` | numbers, errors | folds | Error cases. The total is rounded to 2⋆64, because numbers are doubles. |
 | [Hamming](exercises/practice/hamming) | 2 | `strand1 Distance strand2` | booleans, folds | characters | Error cases. No check is needed: `≠` fails on different lengths. |
 | [Isogram](exercises/practice/isogram) | 2 | `Is_isogram phrase` | searching, selection | characters, folds | Monadic `∊`. |
+| [Line Up](exercises/practice/line-up) | 2 | `name Format number` | characters | numbers |  |
 | [Nucleotide Count](exercises/practice/nucleotide-count) | 2 | `Nucleotide_counts strand` | cells, errors | characters, mapping | Returns the four counts as a list in the order A, C, G, T, not a map. Error case. |
 | [Pangram](exercises/practice/pangram) | 2 | `Is_pangram sentence` | searching | characters, folds |  |
+| [Proverb](exercises/practice/proverb) | 2 | `Recite strings` | cells | characters |  |
 | [Raindrops](exercises/practice/raindrops) | 2 | `Convert n` | selection | numbers, characters | Replicate with booleans, then choose between two values. |
+| [Resistor Color Trio](exercises/practice/resistor-color-trio) | 2 | `Label colors` | searching | numbers |  |
+| [Rotational Cipher](exercises/practice/rotational-cipher) | 2 | `text Rotate shiftKey` | characters | numbers |  |
+| [Space Age](exercises/practice/space-age) | 2 | `planet Age seconds` | numbers, errors |  | Error case for an unknown planet. |
+| [Square Root](exercises/practice/square-root) | 2 | `Square_root radicand` | numbers, conditionals |  | Without `√` or `⋆`. |
+| [Sum of Multiples](exercises/practice/sum-of-multiples) | 2 | `factors Sum limit` | numbers | searching |  |
 | [Triangle](exercises/practice/triangle) | 2 | `Equilateral sides`, `Isosceles sides`, `Scalene sides` | trains | booleans, folds | Descriptions repeat between the three, so the tests show `property: description`. |
+| [Allergies](exercises/practice/allergies) | 3 | `score Allergic_to item`, `List score` | booleans, selection |  |  |
+| [Anagram](exercises/practice/anagram) | 3 | `subject Find_anagrams candidates` | grouping, mapping |  | The Greek case is left out: BQN has no case mapping outside ASCII. |
 | [Armstrong Numbers](exercises/practice/armstrong-numbers) | 3 | `Is_armstrong_number n` | folds | numbers, characters | The two cases above 2⋆53 are left out. |
+| [Atbash Cipher](exercises/practice/atbash-cipher) | 3 | `Encode phrase`, `Decode phrase` | characters | grouping |  |
+| [Binary Search](exercises/practice/binary-search) | 3 | `array Find value` | blocks, conditionals |  | Error cases. |
+| [Bob](exercises/practice/bob) | 3 | `Response heyBob` | conditionals | characters |  |
+| [Bottle Song](exercises/practice/bottle-song) | 3 | `startBottles Recite takeDown` | characters, mapping |  |  |
+| [Clock](exercises/practice/clock) | 3 | `Create hour‿minute`, `hour‿minute Add value`, `hour‿minute Subtract value`, `clock1 Equal clock2` | numbers | characters | No objects: a clock is `hour‿minute`. |
 | [Collatz Conjecture](exercises/practice/collatz-conjecture) | 3 | `Steps n` | conditionals, errors | blocks | Recursion with a case header. Error cases. |
+| [Custom Set](exercises/practice/custom-set) | 3 | `Empty set`, `set Contains element`, `set1 Subset set2`, `set1 Disjoint set2`, `set1 Equal set2`, `set Add element`, `set1 Intersection set2`, `set1 Difference set2`, `set1 Union set2` | searching, trains |  | A set is a list; the results that are sets are compared sorted. |
+| [D&D Character](exercises/practice/dnd-character) | 3 | `Modifier score`, `Ability @`, `Character @` | numbers | folds | Random results are checked by their properties. Two cases are left out: BQN values can't change. |
+| [Diamond](exercises/practice/diamond) | 3 | `Rows letter` | mapping | characters |  |
+| [Flatten Array](exercises/practice/flatten-array) | 3 | `Flatten array` | blocks, arrays |  | A null value is `@`. |
+| [Grade School](exercises/practice/grade-school) | 3 | `Add students`, `Roster students`, `students Grade desiredGrade` | grouping | searching | No school object: each function takes all the `name‿grade` pairs added, in order. One case is left out: its expected value is neither the roster nor a grade. |
+| [House](exercises/practice/house) | 3 | `startVerse Recite endVerse` | characters, arrays |  |  |
+| [ISBN Verifier](exercises/practice/isbn-verifier) | 3 | `Is_valid isbn` | characters | folds |  |
+| [Kindergarten Garden](exercises/practice/kindergarten-garden) | 3 | `diagram Plants student` | searching, selection |  |  |
+| [Largest Series Product](exercises/practice/largest-series-product) | 3 | `digits Largest_product span` | cells, errors |  | Error cases. |
+| [Matching Brackets](exercises/practice/matching-brackets) | 3 | `Is_paired value` | folds, conditionals |  |  |
+| [Matrix](exercises/practice/matrix) | 3 | `string Row index`, `string Column index` | characters | cells |  |
+| [Nth Prime](exercises/practice/nth-prime) | 3 | `Prime number` | booleans, selection |  | Error case. |
+| [Perfect Numbers](exercises/practice/perfect-numbers) | 3 | `Classify number` | numbers, selection |  | Error cases. |
+| [Phone Number](exercises/practice/phone-number) | 3 | `Clean phrase` | errors | characters | Error cases. |
+| [Prime Factors](exercises/practice/prime-factors) | 3 | `Factors value` | numbers, conditionals |  |  |
+| [Protein Translation](exercises/practice/protein-translation) | 3 | `Proteins strand` | errors | searching | Error cases. |
+| [Queen Attack](exercises/practice/queen-attack) | 3 | `Create row‿column`, `white Can_attack black` | errors, booleans |  | Error cases. |
+| [Roman Numerals](exercises/practice/roman-numerals) | 3 | `Roman number` | blocks | searching |  |
 | [Scrabble Score](exercises/practice/scrabble-score) | 3 | `Score word` | searching, selection | characters, folds |  |
+| [Secret Handshake](exercises/practice/secret-handshake) | 3 | `Commands number` | selection | numbers |  |
+| [Series](exercises/practice/series) | 3 | `series Slices sliceLength` | cells, errors |  | Error cases. |
+| [Sieve](exercises/practice/sieve) | 3 | `Primes limit` | booleans, selection |  |  |
+| [Strain](exercises/practice/strain) | 3 | `Predicate _keep list`, `Predicate _discard list` | blocks | selection | 1-modifiers: `Predicate _keep list`. |
+| [Sublist](exercises/practice/sublist) | 3 | `listOne Sublist listTwo` |  | searching, conditionals | Returns a string, such as `"sublist"`. |
+| [Twelve Days](exercises/practice/twelve-days) | 3 | `startVerse Recite endVerse` | characters, arrays |  |  |
+| [Affine Cipher](exercises/practice/affine-cipher) | 4 | `a‿b Encode phrase`, `a‿b Decode phrase` |  | numbers, characters | Error case: `a` and 26 must be coprime. |
+| [All Your Base](exercises/practice/all-your-base) | 4 | `Rebase inputBase‿digits‿outputBase` |  | numbers, errors | The three inputs are one list. Error cases. |
+| [Baffling Birthdays](exercises/practice/baffling-birthdays) | 4 | `Shared_birthday birthdates`, `Random_birthdates groupSize`, `Estimated_probability_of_shared_birthday groupSize` |  | searching, numbers | The random cases are checked by their properties, and the probability within one percentage point. |
+| [Binary Search Tree](exercises/practice/binary-search-tree) | 4 | `Data treeData`, `Sorted_data treeData` | blocks | conditionals | A tree is `data‿left‿right`, or `⟨⟩` when empty. |
+| [Complex Numbers](exercises/practice/complex-numbers) | 4 | `Real z`, `Imaginary z`, `z1 Add z2`, `z1 Sub z2`, `z1 Mul z2`, `z1 Div z2`, `Abs z`, `Conjugate z`, `Exp z` | trains | numbers | A complex number is `real‿imag`; results are compared with a tolerance. |
+| [Crypto Square](exercises/practice/crypto-square) | 4 | `Ciphertext plaintext` | arrays | cells |  |
+| [Flower Field](exercises/practice/flower-field) | 4 | `Annotate garden` | cells | characters |  |
+| [Food Chain](exercises/practice/food-chain) | 4 | `startVerse Recite endVerse` |  | characters, conditionals |  |
+| [Hangman](exercises/practice/hangman) | 4 | `word Guess guesses` | folds | conditionals | No game object: `Guess` gets all the guesses at once. Error cases. |
+| [Intergalactic Transmission](exercises/practice/intergalactic-transmission) | 4 | `Transmit_sequence message`, `Decode_message message` |  | numbers, grouping | Hex bytes become numbers from 0 to 255. Error case. |
+| [Killer Sudoku Helper](exercises/practice/killer-sudoku-helper) | 4 | `Combinations sum‿size‿exclude` | selection, mapping |  |  |
+| [List Ops](exercises/practice/list-ops) | 4 | `list1 Append list2`, `Concat lists`, `Function _filter list`, `Length list`, `Function _map list`, `initial Function _foldl list`, `initial Function _foldr list`, `Reverse list` | blocks | folds | `_filter`, `_map`, `_foldl` and `_foldr` are 1-modifiers. The example can't use the primitives it reimplements. |
 | [Luhn](exercises/practice/luhn) | 4 | `Valid value` | conditionals | characters, selection, folds |  |
 | [Pascal's Triangle](exercises/practice/pascals-triangle) | 4 | `Rows count` | trains | arrays, conditionals | Returns a list of lists. `⍟` with a list gives every step. |
+| [Pig Latin](exercises/practice/pig-latin) | 4 | `Translate phrase` |  | searching, characters |  |
+| [Pythagorean Triplet](exercises/practice/pythagorean-triplet) | 4 | `Triplets_with_sum n` |  | numbers, selection |  |
+| [Rail Fence Cipher](exercises/practice/rail-fence-cipher) | 4 | `msg Encode rails`, `msg Decode rails` | grouping | selection |  |
+| [Rational Numbers](exercises/practice/rational-numbers) | 4 | `r1 Add r2`, `r1 Sub r2`, `r1 Mul r2`, `r1 Div r2`, `Abs r`, `r Exprational n`, `x Expreal r`, `Reduce r` |  | numbers, blocks | A rational number is `num‿den`. |
+| [Robot Simulator](exercises/practice/robot-simulator) | 4 | `Create position‿direction`, `robot Move instructions` | folds | conditionals | No objects: a robot is `position‿direction`. |
+| [Saddle Points](exercises/practice/saddle-points) | 4 | `Saddle_points matrix` | cells | folds |  |
+| [Simple Cipher](exercises/practice/simple-cipher) | 4 | `Key @`, `key Encode plaintext`, `key Decode ciphertext` |  | characters, numbers | The random key is checked by its properties. |
+| [Word Count](exercises/practice/word-count) | 4 | `Count_words sentence` | grouping | characters | No maps: a list of `word‿count` pairs, sorted by word. |
+| [Yacht](exercises/practice/yacht) | 4 | `dice Score category` | conditionals | grouping |  |
+| [Book Store](exercises/practice/book-store) | 5 | `Total basket` | grouping | folds |  |
+| [Change](exercises/practice/change) | 5 | `coins Find_fewest_coins target` | blocks | folds | Error cases. |
 | [Conway's Game of Life](exercises/practice/game-of-life) | 5 | `Tick matrix` | cells | arrays, booleans, folds | Tables in and out; windows of 3‿3 over a padded board. |
+| [Knapsack](exercises/practice/knapsack) | 5 | `maximumWeight Maximum_value items` | folds, arrays |  | An item is `weight‿value`. |
+| [OCR Numbers](exercises/practice/ocr-numbers) | 5 | `Convert rows` | cells | searching | Error cases. |
+| [Relative Distance](exercises/practice/relative-distance) | 5 | `familyTree Degree_of_separation personA‿personB` | booleans | conditionals | No maps: the family tree is a list of `parent‿children` pairs. `@` when not related. |
 | [Run-Length Encoding](exercises/practice/run-length-encoding) | 5 | `Encode string`, `Decode string` | grouping | characters, mapping, conditionals | The consistency case tests `Decode Encode`. |
+| [Say](exercises/practice/say) | 5 | `Say number` |  | characters, conditionals | Error cases. |
 | [Spiral Matrix](exercises/practice/spiral-matrix) | 5 | `Spiral_matrix size` | folds, grouping | arrays, selection | Returns a table, and `0‿0⥊0` for size 0. |
+| [State of Tic-Tac-Toe](exercises/practice/state-of-tic-tac-toe) | 5 | `Gamestate board` | booleans | errors | Error cases for impossible boards. |
+| [Tournament](exercises/practice/tournament) | 5 | `Tally rows` | grouping | characters |  |
+| [Transpose](exercises/practice/transpose) | 5 | `Transpose lines` | arrays | cells |  |
+| [Variable Length Quantity](exercises/practice/variable-length-quantity) | 5 | `Encode integers`, `Decode integers` |  | numbers, grouping | Error cases. |
+| [Wordy](exercises/practice/wordy) | 5 | `Answer question` | errors | folds | Error cases. |
+| [Bowling](exercises/practice/bowling) | 6 | `previousRolls Roll pins`, `Score rolls` | conditionals | errors | No game object: the game is the list of rolls, and `Roll` returns it with the new roll. Error cases. |
+| [Camicia](exercises/practice/camicia) | 6 | `playerA Simulate_game playerB` | conditionals | blocks | Returns `status‿cards‿tricks`. |
+| [Connect](exercises/practice/connect) | 6 | `Winner board` | cells | booleans | The board is a list of strings, as in problem-specifications. |
+| [Dominoes](exercises/practice/dominoes) | 6 | `Can_chain dominoes` | blocks | conditionals | A search with backtracking. |
+| [Go Counting](exercises/practice/go-counting) | 6 | `x‿y Territory board`, `Territories board` | cells | booleans | A point is `x‿y`; `Territories` returns three lists of points. Error cases. |
+| [Palindrome Products](exercises/practice/palindrome-products) | 6 | `min Smallest max`, `min Largest max` |  | numbers, conditionals | Returns `value‿factors`, or `⟨@, ⟨⟩⟩` when there is none. Error cases. |
+| [Prism](exercises/practice/prism) | 6 | `start Find_sequence prisms` |  | numbers, conditionals | Results are compared with a tolerance. |
+| [Rectangles](exercises/practice/rectangles) | 6 | `Rectangles strings` | mapping | booleans |  |
+| [Satellite](exercises/practice/satellite) | 6 | `preorder Tree_from_traversals inorder` | blocks | searching | A tree is `value‿left‿right`, or `⟨⟩` when empty. Error cases. |
+| [Two Bucket](exercises/practice/two-bucket) | 6 | `Measure bucketOne‿bucketTwo‿goal‿startBucket` |  | blocks, searching | The four inputs are one list; returns `moves‿goalBucket‿otherBucket`. Error cases. |
+| [Word Search](exercises/practice/word-search) | 6 | `grid Search wordsToSearchFor` | mapping | selection | Positions are `row‿column` from 1; `⟨⟩` when a word is not found. |
+| [Forth](exercises/practice/forth) | 7 | `Evaluate instructions` |  | blocks, errors | User-defined words are kept in a list of pairs while the program runs. Error cases. |
+| [Poker](exercises/practice/poker) | 7 | `Best_hands hands` | grouping, trains |  |  |
+| [POV](exercises/practice/pov) | 7 | `tree From_pov from`, `tree Path_to from‿to` |  | blocks, conditionals | A tree is `label‿children`. The tests sort the children, so their order doesn't matter. Error cases. |
+| [Zebra Puzzle](exercises/practice/zebra-puzzle) | 7 | `Drinks_water @`, `Owns_zebra @` | mapping | selection | Both functions ignore their argument; the answer must be searched, not written by hand. |
+| [Alphametics](exercises/practice/alphametics) | 8 | `Solve puzzle` |  | searching, conditionals | No maps: a list of `letter‿digit` pairs sorted by letter, or `⟨⟩` when there is no solution. |
 
 `config.json` has the "practices" column. The "would need first" column is only here: `configlet lint` warns about prerequisites that no concept exercise teaches.
+`configlet lint` also warns when a concept is in more than 10 `practices` arrays, so for the 93 exercises added later "would need first" also holds the concepts they practise that didn't fit under that limit; some of them practise none in `config.json`.
+
+Where problem-specifications uses objects or maps, the exercises use lists: pairs instead of maps, and plain values instead of objects whose state changes (the game is the list of rolls in `bowling`, for example).
+Test cases are left out only where BQN can't express them; `tests.toml` has `include = false` and a comment for each.
+
+### Exercises left out
+
+These are the problem-specifications exercises that are not deprecated and are not in the track.
+The 12 deprecated ones were skipped too.
+
+| Exercise | Why it doesn't fit |
+|---|---|
+| bank-account | An account whose balance changes across calls, opened and closed; BQN values can't change. |
+| circular-buffer | A buffer that is read and written in place across calls. |
+| dot-dsl | A builder DSL whose result is nested maps of attributes. |
+| error-handling | No canonical data: it is about each language's own error mechanisms. |
+| gigasecond | Needs dates and times, and BQN has no date library. |
+| grep | Reads files and takes command-line flags. |
+| ledger | A refactoring exercise (it needs a messy working stub), with locale, currency and date formatting. |
+| lens-person | No canonical data: it is about lens libraries for records. |
+| linked-list | A doubly linked list changed in place. |
+| markdown | A refactoring exercise: it needs a messy working stub to refactor. |
+| meetup | Needs dates and weekdays, and BQN has no date library. |
+| paasio | No canonical data: it wraps I/O objects to count reads and writes. |
+| parallel-letter-frequency | It is about concurrency, which BQN doesn't have. |
+| piecing-it-together | Records with optional fields in and out; without maps, every test would need its own encoding. |
+| react | Reactive cells with callbacks that fire when values change. |
+| rest-api | A JSON API over a database of users that changes. |
+| robot-name | No canonical data: random names that must be unique across robots and resets. |
+| sgf-parsing | The result is a tree of property maps; without maps it becomes hard to read. |
+| simple-linked-list | A linked list object; in BQN it would just be a list. |
+| split-second-stopwatch | A stopwatch object whose state changes across calls. |
+| swift-scheduling | Needs dates and times, and BQN has no date library. |
+| tree-building | A refactoring exercise: it needs a messy working stub to refactor. |
+| zipper | Moves a focus around a tree and edits it, through about a dozen operations; without objects every call returns the whole zipper. |
 
 ### Concepts
 
@@ -90,6 +218,7 @@ Differences from the J generator:
 - It can write all exercises at once, and `--check` can be used in CI.
 - Error cases become `0∘F⎊1` lines, as described under "Test files".
 - The JSON parser is a copy of bqn-libs' `json.bqn`.
+- `Quote` writes control characters as `@+n` (`("a"∾(@+⟨10⟩)∾"b")`), so that every test stays on one line.
 
 ### To decide
 
@@ -102,7 +231,7 @@ Differences from the J generator:
 ## Where things stand
 
 - **Track repo:** the setup is from Sept 2022, and the last real change was in Jan 2023 (razetime). Since then only bots and Exercism staff have committed.
-- **Exercises:** `hello-world` (fixed), `leap` and the 20 listed above, all in the format below.
+- **Exercises:** `hello-world` (fixed), `leap` and the 113 listed above, all in the format below.
 - **Test runner** ([exercism/bqn-test-runner](https://github.com/exercism/bqn-test-runner)): still the template, apart from a Dockerfile. In Sept 2026 Exercism turned off its automated dependency updates because the repo is inactive.
 - **Contributions are paused** (`pause-community-contributions.yml`). Talk to Exercism on the forum before starting work.
 
@@ -119,7 +248,7 @@ Differences from the J generator:
 - [ ] **Fill in [`.github/workflows/test.yml`](.github/workflows/test.yml).** It still has `<image-name>` and `<track>` placeholders, and the README's test badge points to a workflow that doesn't exist.
 - [ ] **`config.json` tags:** add `paradigm/array` and `platform/linux`, `platform/mac` and `platform/windows`. Fill in `key_features`.
 - [ ] **Docs:** write ABOUT, INSTALLATION and TESTS, and `exercises/shared/.docs/help.md` and `tests.md`; all are TODOs. INSTALLATION should cover typing glyphs (the `\` prefix keymap and editor plugins). Check how Exercism's online editor handles BQN glyph input.
-- [ ] **Exercises:** Exercism expects 20+ practice exercises besides `hello-world`. `leap` and 20 more are done.
+- [x] **Exercises:** Exercism expects 20+ practice exercises besides `hello-world`. `leap` and 113 more are done.
 
 ## Exercise and test format
 
