@@ -9,6 +9,9 @@
     ],
     "example": [
       ".meta/example.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
     ]
   },
   "blurb": "Calculate the path of a laser through refractive prisms.",

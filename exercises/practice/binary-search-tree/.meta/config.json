@@ -9,6 +9,9 @@
     ],
     "example": [
       ".meta/example.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
     ]
   },
   "blurb": "Insert and search for numbers in a binary tree.",

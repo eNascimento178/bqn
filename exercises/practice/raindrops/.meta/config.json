@@ -9,6 +9,9 @@
     ],
     "example": [
       ".meta/example.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
     ]
   },
   "blurb": "Convert a number into its corresponding raindrop sounds - Pling, Plang and Plong.",

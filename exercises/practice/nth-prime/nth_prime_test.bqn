@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Prime⟩ ← •Import "nth_prime.bqn"
 
 suite ⇐ ⟨

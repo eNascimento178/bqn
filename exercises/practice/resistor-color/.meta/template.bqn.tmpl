@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Color_code, Colors⟩ ← •Import "resistor_color.bqn"
 
 suite ⇐ ⟨

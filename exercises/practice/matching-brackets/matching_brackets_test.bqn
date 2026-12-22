@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Is_paired⟩ ← •Import "matching_brackets.bqn"
 
 suite ⇐ ⟨

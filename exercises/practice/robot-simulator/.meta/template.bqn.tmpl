@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Create, Move⟩ ← •Import "robot_simulator.bqn"
 
 suite ⇐ ⟨

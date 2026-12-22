@@ -9,6 +9,9 @@
     ],
     "example": [
       ".meta/example.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
     ]
   },
   "blurb": "Mark all the flowers in a garden."

@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Gamestate⟩ ← •Import "state_of_tic_tac_toe.bqn"
 
 suite ⇐ ⟨

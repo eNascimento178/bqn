@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Transmit_sequence, Decode_message⟩ ← •Import "intergalactic_transmission.bqn"
 
 suite ⇐ ⟨

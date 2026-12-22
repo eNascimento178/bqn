@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨From_pov, Path_to⟩ ← •Import "pov.bqn"
 
 # Trees are equal when they are equal with their children sorted

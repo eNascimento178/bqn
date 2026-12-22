@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Convert⟩ ← •Import "ocr_numbers.bqn"
 
 suite ⇐ ⟨

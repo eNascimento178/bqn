@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Find_fewest_coins⟩ ← •Import "change.bqn"
 
 suite ⇐ ⟨

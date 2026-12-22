@@ -9,6 +9,9 @@
     ],
     "example": [
       ".meta/example.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
     ]
   },
   "blurb": "Convert color codes, as used on resistors, to a human-readable label.",

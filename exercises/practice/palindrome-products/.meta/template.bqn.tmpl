@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Smallest, Largest⟩ ← •Import "palindrome_products.bqn"
 
 suite ⇐ ⟨

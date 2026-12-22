@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Flatten⟩ ← •Import "flatten_array.bqn"
 
 suite ⇐ ⟨

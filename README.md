@@ -9,13 +9,17 @@ Exercism exercises in [BQN](https://mlochbaum.github.io/BQN/doc/index.html).
 To test the exercises, run `./bin/test` (it needs `bqn` and `jq`).
 This command will iterate over all exercises and check that the stub fails every test and that the exemplar/example implementation passes all the tests.
 
-The tests use the test framework [`exercises/unittest.bqn`](exercises/unittest.bqn), an unchanged copy of the [test runner](https://github.com/exercism/bqn-test-runner)'s `bin/unittest.bqn`, from [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) at commit `8c9b760`.
-A test file imports it as `"../../unittest.bqn"`, so one exercise's tests run with:
+The tests use the test framework `unittest.bqn` from [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism), the one the [test runner](https://github.com/exercism/bqn-test-runner) uses.
+Every exercise has its own copy, listed in `files.editor` of its `.meta/config.json`, so students get it with the exercise. The test file imports it as `"unittest.bqn"`, so one exercise's tests run with:
 
 ```shell
 $ cd exercises/practice/leap
-$ bqn ../../unittest.bqn leap_test.bqn
+$ bqn unittest.bqn leap_test.bqn
 ```
+
+All the copies are the same: `./bin/test` checks it.
+To change them all to another version of BQN-unittest, run `./bin/update-unittest <branch, tag or commit>`, or the workflow "BQN / Update unittest.bqn" from the Actions tab, which also runs the tests and opens a pull request.
+Run `./bin/update-unittest` after adding an exercise, to give it its copy.
 
 See [docs/TESTS.md](docs/TESTS.md) for the format.
 

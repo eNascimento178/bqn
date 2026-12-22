@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Shared_birthday, Random_birthdates, Estimated_probability_of_shared_birthday⟩ ← •Import "baffling_birthdays.bqn"
 
 suite ⇐ ⟨

@@ -21,7 +21,7 @@ The first commit of the branch is a copy of the uncommitted work that was on `ma
 ```
 ./bin/test                                  # all exercises: stubs fail every test, example solutions pass them all
 ./bin/test luhn                             # one exercise
-cd exercises/practice/luhn && bqn ../../unittest.bqn luhn_test.bqn   # the stub, as a student sees it
+cd exercises/practice/luhn && bqn unittest.bqn luhn_test.bqn   # the stub, as a student sees it
 bqn bin/test_generator.bqn --check          # are the test files what the generator writes?
 bqn tools/generator/template_test.bqn       # the template engine
 ```
@@ -289,12 +289,15 @@ exercises/practice/<slug>/
 
 ### Test files
 
-The tests use [`exercises/unittest.bqn`](exercises/unittest.bqn), an unchanged copy of the test runner's `bin/unittest.bqn`, itself an unchanged copy of [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) at commit `8c9b760`.
-A test file imports it as `"../../unittest.bqn"`: from `exercises/practice/<slug>/` that is `exercises/unittest.bqn`, and the test runner puts its copy two folders above the solution in the same way.
+The tests use `unittest.bqn` from [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism), now at commit `8c9b760`, the same file as the test runner's `bin/unittest.bqn`.
+As in the REXX track, every exercise has its own copy, next to the test file and listed in `files.editor`, so the CLI downloads it and the test runner gets it with the solution. A test file imports it as `"unittest.bqn"`.
+`bin/test` checks that every copy is the same as the one of `hello-world`, and is in `files.editor`.
+`bin/update-unittest <ref>` copies a version of BQN-unittest into every exercise (or `--file <path>` a local one), and adds it to `files.editor` where it is missing; run it after adding an exercise.
+The workflow "BQN / Update unittest.bqn" (`.github/workflows/update-unittest.yml`, run by hand with a branch, tag or commit) does the same, builds CBQN, runs `bin/test` and opens a pull request.
 It exports its tests as `suite ⇐ ⟨…⟩`, one namespace for each test:
 
 ```bqn
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Distance⟩ ← •Import "hamming.bqn"
 
 suite ⇐ ⟨
@@ -309,7 +312,7 @@ suite ⇐ ⟨
 ⟩
 ```
 
-Run it from the exercise's folder with `bqn ../../unittest.bqn hamming_test.bqn`: it runs every test, prints a report and exits with 1 if one fails or gives an error.
+Run it from the exercise's folder with `bqn unittest.bqn hamming_test.bqn`: it runs every test, prints a report and exits with 1 if one fails or gives an error.
 
 - **Layout:** each test is between a line `  {` and a line `  }`, with exactly two spaces, and its fields have four. The test runner takes each test's `test_code` from the text between them, because BQN can't show the source of a function. The generator checks this layout for every file it writes.
 - **Description:** from the canonical data, as listed in `tests.toml`. Leave out cases with `include = false`.
@@ -319,8 +322,10 @@ Run it from the exercise's folder with `bqn ../../unittest.bqn hamming_test.bqn`
 - **Random results and properties:** `1 assert.ShouldEqual <property>`, as in `dnd-character` and `simple-cipher`.
 - **Long values:** a test can have more fields than `description` and `Test`, such as the boards of `game-of-life` (`cells ⇐ [ … ]`, one row per line) or `args ⇐ {…}` in `hamming`. A `Test` can also take several lines, ending with `    }`.
 - **Immediate blocks:** a block with no `𝕩`, `𝕨` or `𝕊` runs at once, so `Test` has the header `𝕊 ·:`.
-- **Students** need `unittest.bqn` two folders above the exercise, which is the Exercism workspace for the CLI. [docs/TESTS.md](docs/TESTS.md) and `exercises/shared/.docs/tests.md` say how to get it.
-- [ ] Decide whether students should download `unittest.bqn` by hand (the docs link to the BQN-unittest commit), or whether the CLI can provide it. `files.editor` puts files next to the solution, not two folders above.
+- **Students** get `unittest.bqn` with each exercise, so they only need CBQN.
+- [x] Decide how students get `unittest.bqn`: a copy in each exercise, in `files.editor`.
+- [ ] Change the test runner to match: its README and golden tests still import `"../../unittest.bqn"`. Its `run.sh` still works with the new test files, because it copies the whole solution folder, `unittest.bqn` included; its own copy two folders above is then unused, but `run.bqn` still runs the suite with its own `bin/unittest.bqn`, so it should stay the same version as the track's.
+- [ ] Fill in `.github/workflows/test.yml`, which is still the template: the CBQN step of `update-unittest.yml` can be reused.
 
 The earlier format, before December 22, 2026, was one `"description" ! expected ≡ call` line for each test, stopping at the first failure. The notes below about stopping and about the runner were written for it.
 
@@ -355,7 +360,7 @@ Neither existing library is usable as it stands:
 | [razetime/bqn-unit](https://github.com/razetime/bqn-unit) (Jan 2023) | A sketch that can't load. `assert←0` and `Assert←{…}` are the same name, because names ignore case and underscores. `Assert` is missing a `;` between its cases. `_describe_` never pops its stack. It has no reporting and no exit code. |
 | [codereport/bqn-test](https://github.com/codereport/bqn-test) (Feb 2025) | Works for its author, but rewrites source text line by line by looking for `UnitTest`. It has no `⎊`, so one error aborts the file. It always exits with code 0, prints colour codes, and writes `_temp` into the working directory. |
 
-- [x] Use [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) (`exercises/unittest.bqn`), which the test runner uses too. The plan was:
+- [x] Use [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) (a copy in each exercise), which the test runner uses too. The plan was:
   a small harness of about 40 lines in bqn-libs' style (bare `!`, `_fails ← {0∘𝔽⎊1}`):
   - a list of `name‿test` pairs, each run under `⎊` with `•CurrentError`;
   - print the actual value on failure (borrowed from bqn-test's "currently:");

@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Triplets_with_sum⟩ ← •Import "pythagorean_triplet.bqn"
 
 suite ⇐ ⟨

@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Real, Imaginary, Add, Sub, Mul, Div, Abs, Conjugate, Exp⟩ ← •Import "complex_numbers.bqn"
 
 suite ⇐ ⟨

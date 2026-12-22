@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨To_rna⟩ ← •Import "rna_transcription.bqn"
 
 suite ⇐ ⟨

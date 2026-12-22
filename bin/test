@@ -5,12 +5,14 @@
 # - the stub (practice) must fail all its tests: none passes;
 # - the example (practice) or exemplar (concept) solution must pass them all.
 #
-# Each exercise is copied to a temporary folder, laid out like the track and
-# the test runner: the test files import "../../unittest.bqn", so the copy is
-# two folders below a copy of exercises/unittest.bqn. The tests run with
-# `bqn ../../unittest.bqn --all <test file>`, which prints a report and exits
-# with 1 if a test fails or gives an error. For the solution, its files are
-# replaced with the example/exemplar files listed in .meta/config.json.
+# - its unittest.bqn must be the same as the one of hello-world, and be listed
+#   in files.editor of .meta/config.json. bin/update-unittest changes them all.
+#
+# Each exercise is copied to a temporary folder, and its tests run there with
+# its own copy of the framework: `bqn unittest.bqn --all <test file>` prints a
+# report and exits with 1 if a test fails or gives an error. For the solution,
+# its files are replaced with the example/exemplar files listed in
+# .meta/config.json.
 #
 # Requires: bqn (CBQN) and jq on the PATH.
 #
@@ -34,17 +36,30 @@ done
 failed=()
 checked=0
 
+# Every exercise has the same copy of the test framework
+framework="${repo_dir}/exercises/practice/hello-world/unittest.bqn"
+
 # $1: exercise dir, $2: jq key holding the reference solution (example or exemplar)
 check_exercise() {
     local exercise_dir="$1" key="$2"
     local slug config work_dir
     slug="$(basename "${exercise_dir}")"
     config="${exercise_dir}/.meta/config.json"
-    work_dir="${tmp_dir}/${slug}/exercises/${slug}"
+    work_dir="${tmp_dir}/${slug}"
 
     echo "Checking ${slug} exercise..."
-    mkdir -p "${tmp_dir}/${slug}/exercises"
-    cp "${repo_dir}/exercises/unittest.bqn" "${tmp_dir}/${slug}/unittest.bqn"
+
+    if ! cmp -s "${exercise_dir}/unittest.bqn" "${framework}"; then
+        echo "  ${slug}: unittest.bqn is missing, or not the one of hello-world" >&2
+        failed+=("${slug}")
+        return
+    fi
+    if ! jq -e '.files.editor | index("unittest.bqn")' "${config}" > /dev/null; then
+        echo "  ${slug}: unittest.bqn is not in files.editor of .meta/config.json" >&2
+        failed+=("${slug}")
+        return
+    fi
+
     cp -r "${exercise_dir}" "${work_dir}"
 
     local solutions references tests
@@ -61,7 +76,7 @@ check_exercise() {
     local test_file output
     # The stub: no test may pass
     for test_file in "${tests[@]}"; do
-        output="$(cd "${work_dir}" && bqn ../../unittest.bqn --all "${test_file}" 2>&1)"
+        output="$(cd "${work_dir}" && bqn unittest.bqn --all "${test_file}" 2>&1)"
         if ! grep -q '^0 pass, ' <<< "${output}"; then
             echo "${output}"
             echo "  ${slug}: the stub has to fail every test of ${test_file}" >&2
@@ -77,7 +92,7 @@ check_exercise() {
 
     # The solution: every test must pass
     for test_file in "${tests[@]}"; do
-        if ! output="$(cd "${work_dir}" && bqn ../../unittest.bqn --all "${test_file}" 2>&1)"; then
+        if ! output="$(cd "${work_dir}" && bqn unittest.bqn --all "${test_file}" 2>&1)"; then
             echo "${output}"
             echo "  ${slug}: the ${key} solution fails ${test_file}" >&2
             failed+=("${slug}")

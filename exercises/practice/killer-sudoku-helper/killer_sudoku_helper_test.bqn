@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Combinations⟩ ← •Import "killer_sudoku_helper.bqn"
 
 suite ⇐ ⟨

@@ -25,7 +25,7 @@ Only the cases listed in the exercise's `.meta/tests.toml` are used, without tho
 The template of an exercise is `.meta/template.bqn.tmpl`. This is the one of `leap`:
 
 ```
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Leap_year⟩ ← •Import "leap.bqn"
 
 suite ⇐ ⟨
@@ -38,7 +38,7 @@ suite ⇐ ⟨
 ⟩
 ```
 
-The test file is a suite of [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) (`exercises/unittest.bqn`), as the test runner runs it.
+The test file is a suite of [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) (each exercise has a copy of `unittest.bqn`, see `bin/update-unittest`), as the test runner runs it.
 Error cases use `w F assert._shouldFailWith_ {{ t.message }} x`, and floats `expected tolerance assert._shouldEqualWithin F x`.
 
 ### Layout

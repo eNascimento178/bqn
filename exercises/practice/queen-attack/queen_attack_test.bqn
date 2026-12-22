@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Create, Can_attack⟩ ← •Import "queen_attack.bqn"
 
 suite ⇐ ⟨

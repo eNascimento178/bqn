@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Rotate⟩ ← •Import "rotational_cipher.bqn"
 
 suite ⇐ ⟨

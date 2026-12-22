@@ -3,31 +3,22 @@
 The tests use a small test framework, `unittest.bqn`, from [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism).
 You need [CBQN](https://github.com/dzaima/CBQN) to run them: see [Installation](/docs/tracks/bqn/installation).
 
-## Get the framework once
+## The framework comes with each exercise
 
-The test file of each exercise starts with
+Each exercise has its own `unittest.bqn`, next to the test file, which starts with
 
 ```bqn
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ```
 
-so the framework has to be two folders above the exercise.
-The Exercism CLI puts an exercise in `<workspace>/bqn/<exercise>`, so `unittest.bqn` goes in the workspace itself, the folder that has a folder for each track.
-`exercism workspace` prints where it is.
-
-Download [`unittest.bqn`](https://raw.githubusercontent.com/eNascimento178/BQN-unittest/8c9b7603914d368082cf3d99dc18d2886058026a/unittest.bqn) there, once for all the exercises:
-
-```sh
-cd "$(exercism workspace)"
-curl -O https://raw.githubusercontent.com/eNascimento178/BQN-unittest/8c9b7603914d368082cf3d99dc18d2886058026a/unittest.bqn
-```
+The Exercism CLI downloads it with the exercise, so there is nothing to install besides CBQN.
 
 ## Run the tests
 
 In the folder of the exercise, for example `hamming`:
 
 ```sh
-bqn ../../unittest.bqn hamming_test.bqn
+bqn unittest.bqn hamming_test.bqn
 ```
 
 It prints one line for each test, with a message for each test that does not pass, and the totals.

@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Degree_of_separation⟩ ← •Import "relative_distance.bqn"
 
 suite ⇐ ⟨

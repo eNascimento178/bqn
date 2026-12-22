@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+
+# Synopsis:
+# Put the same unittest.bqn in every exercise, and list it in files.editor of
+# each .meta/config.json. The tests import the framework from their own folder,
+# so the students and the test runner get it with the exercise.
+#
+# The framework comes from BQN-unittest
+# (https://github.com/eNascimento178/BQN-unittest), at a branch, tag or commit,
+# or from a local file.
+#
+# Requires: curl (unless --file is given) and jq on the PATH.
+#
+# Example:
+# ./bin/update-unittest                  # the latest commit of the exercism branch
+# ./bin/update-unittest 8c9b760          # a commit, branch or tag
+# ./bin/update-unittest --file ../BQN-unittest/unittest.bqn
+#
+# Then run ./bin/test to check that the exercises still pass.
+
+set -euo pipefail
+
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source_repo="eNascimento178/BQN-unittest"
+
+for tool in jq; do
+    if ! command -v "${tool}" > /dev/null; then
+        echo "error: ${tool} is not on the PATH" >&2
+        exit 2
+    fi
+done
+
+tmp_dir="$(mktemp -d)"
+trap 'rm -rf "${tmp_dir}"' EXIT
+framework="${tmp_dir}/unittest.bqn"
+
+if [[ "${1:-}" == "--file" ]]; then
+    [[ -f "${2:-}" ]] || { echo "error: no file ${2:-}" >&2; exit 2; }
+    cp "$2" "${framework}"
+    origin="$2"
+else
+    ref="${1:-exercism}"
+    url="https://raw.githubusercontent.com/${source_repo}/${ref}/unittest.bqn"
+    curl --fail --silent --show-error --location "${url}" --output "${framework}"
+    origin="${source_repo}@${ref}"
+fi
+
+# A test file exports a suite that RunSuite runs: refuse anything else
+grep -q 'RunSuite' "${framework}" ||
+    { echo "error: ${origin} does not look like BQN-unittest" >&2; exit 1; }
+
+changed=0
+count=0
+for exercise_dir in "${repo_dir}"/exercises/{concept,practice}/*/; do
+    [[ -d "${exercise_dir}" ]] || continue
+    exercise_dir="${exercise_dir%/}"
+    config="${exercise_dir}/.meta/config.json"
+    count=$((count + 1))
+
+    if ! cmp -s "${framework}" "${exercise_dir}/unittest.bqn"; then
+        cp "${framework}" "${exercise_dir}/unittest.bqn"
+        changed=$((changed + 1))
+    fi
+
+    if ! jq -e '.files.editor // [] | index("unittest.bqn")' "${config}" > /dev/null; then
+        jq --indent 2 '.files.editor = ((.files.editor // []) + ["unittest.bqn"])' \
+            "${config}" > "${tmp_dir}/config.json"
+        mv "${tmp_dir}/config.json" "${config}"
+    fi
+done
+
+echo "unittest.bqn from ${origin}: ${changed} of ${count} exercise(s) changed"

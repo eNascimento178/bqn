@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Create, Add, Subtract, Equal⟩ ← •Import "clock.bqn"
 
 suite ⇐ ⟨

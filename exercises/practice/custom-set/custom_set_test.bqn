@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Empty, Contains, Subset, Disjoint, Equal, Add, Intersection, Difference, Union⟩ ← •Import "custom_set.bqn"
 
 suite ⇐ ⟨

@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Scores, Latest, Personal_best, Personal_top_three⟩ ← •Import "high_scores.bqn"
 
 suite ⇐ ⟨

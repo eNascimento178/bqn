@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Steps⟩ ← •Import "collatz_conjecture.bqn"
 
 suite ⇐ ⟨

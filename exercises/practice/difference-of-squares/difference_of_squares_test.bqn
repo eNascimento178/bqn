@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Square_of_sum, Sum_of_squares, Difference_of_squares⟩ ← •Import "difference_of_squares.bqn"
 
 suite ⇐ ⟨

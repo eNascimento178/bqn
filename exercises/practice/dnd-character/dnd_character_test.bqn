@@ -1,4 +1,4 @@
-⟨assert⟩ ← •Import "../../unittest.bqn"
+⟨assert⟩ ← •Import "unittest.bqn"
 ⟨Modifier, Ability, Character⟩ ← •Import "dnd_character.bqn"
 
 IsScore ← {(3≤𝕩)∧𝕩≤18}
