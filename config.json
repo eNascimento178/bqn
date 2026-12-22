@@ -1255,6 +1255,61 @@
       "uuid": "82a73b7c-8485-4275-b6cc-ceee3cdd6149",
       "slug": "cells",
       "name": "Cells and windows"
+    },
+    {
+      "uuid": "4298d5e0-18ff-49d9-a3ab-ba9e1e4603a7",
+      "slug": "under",
+      "name": "Under"
+    },
+    {
+      "uuid": "30d7a4a3-4ccd-4487-b68e-28f334577e4a",
+      "slug": "sorting",
+      "name": "Sorting"
+    },
+    {
+      "uuid": "b7ffea8d-ab48-49d5-b24e-3f3be2d94c22",
+      "slug": "sets",
+      "name": "Sets"
+    },
+    {
+      "uuid": "9bf68a51-1d16-44f7-a4e9-547a32742f32",
+      "slug": "bases",
+      "name": "Number bases"
+    },
+    {
+      "uuid": "95cc8b28-a4c3-4726-a6d7-f4dba56efe23",
+      "slug": "formatting",
+      "name": "Formatting and parsing"
+    },
+    {
+      "uuid": "5de1cf45-888d-4262-bdf1-2d220aeb8380",
+      "slug": "random",
+      "name": "Random numbers"
+    },
+    {
+      "uuid": "e148846e-7737-453d-bbbd-b1333321da86",
+      "slug": "recursion",
+      "name": "Recursion"
+    },
+    {
+      "uuid": "51461373-116d-4837-b2b7-66468f653d7f",
+      "slug": "loops",
+      "name": "Loops"
+    },
+    {
+      "uuid": "2b57cf95-971a-41be-a39a-3363380bd7df",
+      "slug": "modifiers",
+      "name": "Modifiers"
+    },
+    {
+      "uuid": "b8879644-b4e1-4bd3-8b4c-a7da36cc41a0",
+      "slug": "text",
+      "name": "Text"
+    },
+    {
+      "uuid": "995d1ab2-f1e8-44d6-8b62-e997d7842591",
+      "slug": "tables",
+      "name": "Tables"
     }
   ],
   "key_features": [],

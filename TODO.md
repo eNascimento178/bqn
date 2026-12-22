@@ -9,7 +9,7 @@ Made by Claude Code on 15 December 2026, for review, and extended on 22 December
 | Part | State |
 |---|---|
 | 113 practice exercises | every example solution passes its tests, and every stub fails them |
-| 15 concepts | documents only, as in the J track: there are no concept exercises |
+| 26 concepts | documents only, as in the J track: there are no concept exercises |
 | Test generator | writes all the test files; `leap` comes out identical to the hand-written one |
 | Test format | the suites of [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism), as the [test runner](https://github.com/exercism/bqn-test-runner) expects them (see "Test files") |
 
@@ -207,6 +207,20 @@ The output after each example was written by CBQN, not by hand.
 | [Trains](concepts/trains/about.md) | Functions written side by side form a new function, without naming the arguments. |
 | [Grouping](concepts/grouping/about.md) | Group and grade collect and order elements by a key. |
 | [Cells and windows](concepts/cells/about.md) | Rank applies a function to the rows of a table, and windows give every part of a certain length. |
+| [Under](concepts/under/about.md) | Under applies a function to one part of an array, and puts the result back in its place. |
+| [Sorting](concepts/sorting/about.md) | Sort and grade put elements in order, and grade can order one list by the keys in another. |
+| [Sets](concepts/sets/about.md) | A list can be a set: deduplicate, member of and find answer the usual questions about sets. |
+| [Number bases](concepts/bases/about.md) | Whole division and remainder split a number into digits or bits, and a fold puts them back together. |
+| [Formatting and parsing](concepts/formatting/about.md) | `•Fmt` turns values into text, `•ParseFloat` reads numbers back, and take pads text into columns. |
+| [Random numbers](concepts/random/about.md) | `•rand` gives random numbers, and random results are checked by their properties. |
+| [Recursion](concepts/recursion/about.md) | A function calls itself on a smaller problem, and a case header or a predicate ends the recursion. |
+| [Loops](concepts/loops/about.md) | `•_while_` repeats a step while a condition holds, and `↩` changes the names that the step works on. |
+| [Modifiers](concepts/modifiers/about.md) | Modifiers take functions as operands: some combine two functions, and blocks with `𝔽` or `𝔾` are new modifiers. |
+| [Text](concepts/text/about.md) | Strings are split into words and lines, and put together again from templates. |
+| [Tables](concepts/tables/about.md) | Merge, reshape and transpose build tables, and the positions and neighbours of their elements are arrays too. |
+
+The last 11 were added so that every exercise can practise a concept within the limit of 10 exercises per concept that `configlet lint` checks, and because the exercises use these topics a lot.
+Some go deeper into something an earlier concept shows briefly: `⌾` is in Selection, `∧` and `⍋` in Booleans and Grouping, `⍷` and `∊` in Searching, `𝕊` in Blocks and `⊸` and `⟜` in Trains.
 
 ### Test generator
 

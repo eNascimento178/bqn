@@ -1,0 +1,6 @@
+{
+  "authors": [
+    "eNascimento178"
+  ],
+  "blurb": "A function calls itself on a smaller problem, and a case header or a predicate ends the recursion."
+}
