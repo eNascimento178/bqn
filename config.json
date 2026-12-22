@@ -139,8 +139,7 @@
         "name": "Resistor Color Duo",
         "uuid": "4922bb7d-1c3f-498b-8d72-54365f63b3a5",
         "practices": [
-          "searching",
-          "numbers"
+          "searching"
         ],
         "prerequisites": [],
         "difficulty": 1
@@ -245,8 +244,7 @@
         "name": "ETL",
         "uuid": "2c0f4d70-1216-4193-aa35-249ef5483a18",
         "practices": [
-          "mapping",
-          "characters"
+          "mapping"
         ],
         "prerequisites": [],
         "difficulty": 2
@@ -256,8 +254,7 @@
         "name": "Line Up",
         "uuid": "5e2b91db-d4a9-4879-9b23-8f70c31c78db",
         "practices": [
-          "characters",
-          "numbers"
+          "characters"
         ],
         "prerequisites": [],
         "difficulty": 2
@@ -267,8 +264,7 @@
         "name": "Proverb",
         "uuid": "48776aec-34bc-442f-8fcf-1783dcffcc1d",
         "practices": [
-          "cells",
-          "characters"
+          "cells"
         ],
         "prerequisites": [],
         "difficulty": 2
@@ -278,8 +274,7 @@
         "name": "Resistor Color Trio",
         "uuid": "919565b1-de8c-4216-bd56-f4a6afe6f613",
         "practices": [
-          "searching",
-          "numbers"
+          "searching"
         ],
         "prerequisites": [],
         "difficulty": 2
@@ -289,8 +284,7 @@
         "name": "Rotational Cipher",
         "uuid": "96257051-91d5-4ef8-926c-e4c2173cb961",
         "practices": [
-          "characters",
-          "numbers"
+          "characters"
         ],
         "prerequisites": [],
         "difficulty": 2
@@ -322,8 +316,7 @@
         "name": "Sum of Multiples",
         "uuid": "5e8b2b8d-ee03-4699-bfe0-3cb6354e6f87",
         "practices": [
-          "numbers",
-          "searching"
+          "numbers"
         ],
         "prerequisites": [],
         "difficulty": 2
@@ -387,8 +380,7 @@
         "name": "Atbash Cipher",
         "uuid": "f0bbec8d-aecf-4c05-9cde-991b0ca65411",
         "practices": [
-          "characters",
-          "grouping"
+          "characters"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -409,8 +401,7 @@
         "name": "Bob",
         "uuid": "30b684e7-1d92-42e4-88d3-55c72301547b",
         "practices": [
-          "conditionals",
-          "characters"
+          "conditionals"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -431,8 +422,7 @@
         "name": "Clock",
         "uuid": "442adbdc-e524-4b21-ad5c-810c888b0fd0",
         "practices": [
-          "numbers",
-          "characters"
+          "numbers"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -453,8 +443,7 @@
         "name": "Diamond",
         "uuid": "27cc4325-e408-49ba-94f6-d947b95e9b6a",
         "practices": [
-          "mapping",
-          "characters"
+          "mapping"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -464,8 +453,7 @@
         "name": "D&D Character",
         "uuid": "9ffc21db-8a67-4210-ab79-caad4b1a37c1",
         "practices": [
-          "numbers",
-          "folds"
+          "numbers"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -486,8 +474,7 @@
         "name": "Grade School",
         "uuid": "bc0c1010-d027-4fd3-87c8-8b278e594784",
         "practices": [
-          "grouping",
-          "searching"
+          "grouping"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -508,8 +495,7 @@
         "name": "ISBN Verifier",
         "uuid": "a3cfe873-ebe2-4f1c-9c9f-f2c0da4c3aa8",
         "practices": [
-          "characters",
-          "folds"
+          "characters"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -552,8 +538,7 @@
         "name": "Matrix",
         "uuid": "481f806c-9895-4cd1-9290-1367f060c8d8",
         "practices": [
-          "characters",
-          "cells"
+          "characters"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -585,8 +570,7 @@
         "name": "Phone Number",
         "uuid": "76dabd37-5cc7-40c8-b4f9-805441797b8c",
         "practices": [
-          "errors",
-          "characters"
+          "errors"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -607,7 +591,6 @@
         "name": "Protein Translation",
         "uuid": "17d2b7e5-1805-456b-9535-8a6bba848ad3",
         "practices": [
-          "searching",
           "errors"
         ],
         "prerequisites": [],
@@ -629,8 +612,7 @@
         "name": "Roman Numerals",
         "uuid": "cdd5a33d-ab67-4685-ac01-80c62054164d",
         "practices": [
-          "blocks",
-          "searching"
+          "blocks"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -640,8 +622,7 @@
         "name": "Secret Handshake",
         "uuid": "1ab51caf-895c-4284-bb4d-dbba9a8d9f1c",
         "practices": [
-          "selection",
-          "numbers"
+          "selection"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -673,8 +654,7 @@
         "name": "Strain",
         "uuid": "1d2be9d2-1142-4eaa-9d4f-1d5e13101a9b",
         "practices": [
-          "blocks",
-          "selection"
+          "blocks"
         ],
         "prerequisites": [],
         "difficulty": 3
@@ -683,10 +663,7 @@
         "slug": "sublist",
         "name": "Sublist",
         "uuid": "192836b7-5fc1-4a9a-acf3-552484cfb434",
-        "practices": [
-          "searching",
-          "conditionals"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 3
       },
@@ -725,10 +702,7 @@
         "slug": "affine-cipher",
         "name": "Affine Cipher",
         "uuid": "0faf0298-c5c9-49d8-9ab7-0f372ff0c994",
-        "practices": [
-          "numbers",
-          "characters"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 4
       },
@@ -736,10 +710,7 @@
         "slug": "all-your-base",
         "name": "All Your Base",
         "uuid": "932c8db8-a6df-4187-8848-f9826c14fc79",
-        "practices": [
-          "numbers",
-          "errors"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 4
       },
@@ -748,8 +719,7 @@
         "name": "Binary Search Tree",
         "uuid": "1bb40077-0ee2-4dd7-89f8-7932ce1864b6",
         "practices": [
-          "blocks",
-          "conditionals"
+          "blocks"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -759,7 +729,6 @@
         "name": "Complex Numbers",
         "uuid": "16939826-90d9-4c83-9e94-e540808a4aaa",
         "practices": [
-          "numbers",
           "trains"
         ],
         "prerequisites": [],
@@ -770,8 +739,7 @@
         "name": "Crypto Square",
         "uuid": "49a5cd98-d102-43bd-abf0-7b4f46c4ce39",
         "practices": [
-          "arrays",
-          "cells"
+          "arrays"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -781,8 +749,7 @@
         "name": "Flower Field",
         "uuid": "4f4c9e47-72fe-4bc1-b4dc-9c3b339a81a1",
         "practices": [
-          "cells",
-          "characters"
+          "cells"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -791,10 +758,7 @@
         "slug": "food-chain",
         "name": "Food Chain",
         "uuid": "7869f090-bacf-461c-93fe-cf52eb3a2e6d",
-        "practices": [
-          "characters",
-          "conditionals"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 4
       },
@@ -803,8 +767,7 @@
         "name": "Hangman",
         "uuid": "3ab423b8-5667-4ded-8fa2-f5cec9cb9e33",
         "practices": [
-          "folds",
-          "conditionals"
+          "folds"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -813,10 +776,7 @@
         "slug": "intergalactic-transmission",
         "name": "Intergalactic Transmission",
         "uuid": "2b7bad0b-cc82-48bd-92c8-6c5ac9c17887",
-        "practices": [
-          "numbers",
-          "grouping"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 4
       },
@@ -836,8 +796,7 @@
         "name": "List Ops",
         "uuid": "c7cbd75f-081c-4de4-8e46-2ff956f5cd4b",
         "practices": [
-          "blocks",
-          "folds"
+          "blocks"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -846,10 +805,7 @@
         "slug": "pig-latin",
         "name": "Pig Latin",
         "uuid": "e6829e15-fa56-4a9f-b10d-0ee63413bd79",
-        "practices": [
-          "searching",
-          "characters"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 4
       },
@@ -857,10 +813,7 @@
         "slug": "pythagorean-triplet",
         "name": "Pythagorean Triplet",
         "uuid": "bd28d7d3-97b3-484c-81ce-ab7eeb71c6ad",
-        "practices": [
-          "numbers",
-          "selection"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 4
       },
@@ -869,8 +822,7 @@
         "name": "Rail Fence Cipher",
         "uuid": "6ec0a1f4-6f30-422a-9555-1429313b0c28",
         "practices": [
-          "grouping",
-          "selection"
+          "grouping"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -879,10 +831,7 @@
         "slug": "rational-numbers",
         "name": "Rational Numbers",
         "uuid": "f77a3dee-4b5b-49ff-8fc2-6e53fe838f6f",
-        "practices": [
-          "numbers",
-          "blocks"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 4
       },
@@ -891,8 +840,7 @@
         "name": "Robot Simulator",
         "uuid": "197a86f5-4639-421d-b4da-d4ec40695d7a",
         "practices": [
-          "folds",
-          "conditionals"
+          "folds"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -902,8 +850,7 @@
         "name": "Saddle Points",
         "uuid": "873160ce-31f8-4245-8fc1-fed1d0b8af2a",
         "practices": [
-          "cells",
-          "folds"
+          "cells"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -912,10 +859,7 @@
         "slug": "simple-cipher",
         "name": "Simple Cipher",
         "uuid": "0675137f-4de9-4eaf-abb3-6704796c4db5",
-        "practices": [
-          "characters",
-          "numbers"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 4
       },
@@ -924,8 +868,7 @@
         "name": "Word Count",
         "uuid": "b1365b9f-0d1a-4233-8eee-6b04180572f0",
         "practices": [
-          "grouping",
-          "characters"
+          "grouping"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -935,8 +878,7 @@
         "name": "Yacht",
         "uuid": "5099f3f4-130a-4213-a0ee-0a98ca4ccf7d",
         "practices": [
-          "conditionals",
-          "grouping"
+          "conditionals"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -945,10 +887,7 @@
         "slug": "baffling-birthdays",
         "name": "Baffling Birthdays",
         "uuid": "fbc0b61e-f878-4ef2-b2a0-922be26992ee",
-        "practices": [
-          "searching",
-          "numbers"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 4
       },
@@ -988,8 +927,7 @@
         "name": "Book Store",
         "uuid": "71e5081e-7ff1-4403-8188-59df5d92f316",
         "practices": [
-          "grouping",
-          "folds"
+          "grouping"
         ],
         "prerequisites": [],
         "difficulty": 5
@@ -999,8 +937,7 @@
         "name": "Change",
         "uuid": "29f801f2-bf5c-4251-a2c5-665ebb05d683",
         "practices": [
-          "blocks",
-          "folds"
+          "blocks"
         ],
         "prerequisites": [],
         "difficulty": 5
@@ -1021,8 +958,7 @@
         "name": "OCR Numbers",
         "uuid": "5f87a924-0859-46fd-b9cb-3caeadab892e",
         "practices": [
-          "cells",
-          "searching"
+          "cells"
         ],
         "prerequisites": [],
         "difficulty": 5
@@ -1032,8 +968,7 @@
         "name": "Relative Distance",
         "uuid": "4b3846e3-f5eb-42b6-b5a4-245b4d373ea9",
         "practices": [
-          "booleans",
-          "conditionals"
+          "booleans"
         ],
         "prerequisites": [],
         "difficulty": 5
@@ -1042,10 +977,7 @@
         "slug": "say",
         "name": "Say",
         "uuid": "b4588be4-878d-441f-9ac6-05793f7ff6af",
-        "practices": [
-          "characters",
-          "conditionals"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 5
       },
@@ -1054,8 +986,7 @@
         "name": "State of Tic-Tac-Toe",
         "uuid": "0ab553bd-011e-4a9e-866c-030dc3cec1a9",
         "practices": [
-          "booleans",
-          "errors"
+          "booleans"
         ],
         "prerequisites": [],
         "difficulty": 5
@@ -1065,8 +996,7 @@
         "name": "Tournament",
         "uuid": "25bb32b1-5df0-474a-837a-506fc29a0a4d",
         "practices": [
-          "grouping",
-          "characters"
+          "grouping"
         ],
         "prerequisites": [],
         "difficulty": 5
@@ -1076,8 +1006,7 @@
         "name": "Transpose",
         "uuid": "37b43046-9ab9-4308-8e4d-6ffb682ed868",
         "practices": [
-          "arrays",
-          "cells"
+          "arrays"
         ],
         "prerequisites": [],
         "difficulty": 5
@@ -1086,10 +1015,7 @@
         "slug": "variable-length-quantity",
         "name": "Variable Length Quantity",
         "uuid": "9e26591f-a06f-43ee-a16e-152b7c42bdf9",
-        "practices": [
-          "numbers",
-          "grouping"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 5
       },
@@ -1098,8 +1024,7 @@
         "name": "Wordy",
         "uuid": "a672a6b8-cf52-425f-9151-8d281eef3585",
         "practices": [
-          "errors",
-          "folds"
+          "errors"
         ],
         "prerequisites": [],
         "difficulty": 5
@@ -1109,8 +1034,7 @@
         "name": "Bowling",
         "uuid": "3027e1b3-74fc-4e28-8349-dc488bf90411",
         "practices": [
-          "conditionals",
-          "errors"
+          "conditionals"
         ],
         "prerequisites": [],
         "difficulty": 6
@@ -1120,8 +1044,7 @@
         "name": "Camicia",
         "uuid": "30a76800-7261-4a29-a905-9940e81ff4a7",
         "practices": [
-          "conditionals",
-          "blocks"
+          "conditionals"
         ],
         "prerequisites": [],
         "difficulty": 6
@@ -1131,8 +1054,7 @@
         "name": "Connect",
         "uuid": "6f1f203f-c601-4b13-af00-1c2ad47b11ac",
         "practices": [
-          "cells",
-          "booleans"
+          "cells"
         ],
         "prerequisites": [],
         "difficulty": 6
@@ -1142,8 +1064,7 @@
         "name": "Dominoes",
         "uuid": "9f14312c-c0f3-41ec-9782-3aacdd8e09be",
         "practices": [
-          "blocks",
-          "conditionals"
+          "blocks"
         ],
         "prerequisites": [],
         "difficulty": 6
@@ -1153,8 +1074,7 @@
         "name": "Go Counting",
         "uuid": "3a1100ed-657e-495e-995b-10478e9dd1e1",
         "practices": [
-          "cells",
-          "booleans"
+          "cells"
         ],
         "prerequisites": [],
         "difficulty": 6
@@ -1163,10 +1083,7 @@
         "slug": "palindrome-products",
         "name": "Palindrome Products",
         "uuid": "693e0936-7008-43f0-9de9-a0e8bbfb54fd",
-        "practices": [
-          "numbers",
-          "conditionals"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 6
       },
@@ -1174,10 +1091,7 @@
         "slug": "prism",
         "name": "Prism",
         "uuid": "b5c78681-c985-45fe-8000-463b88b439af",
-        "practices": [
-          "numbers",
-          "conditionals"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 6
       },
@@ -1186,8 +1100,7 @@
         "name": "Rectangles",
         "uuid": "19ec1b4a-0538-4397-991b-4395f08605c2",
         "practices": [
-          "mapping",
-          "booleans"
+          "mapping"
         ],
         "prerequisites": [],
         "difficulty": 6
@@ -1197,8 +1110,7 @@
         "name": "Satellite",
         "uuid": "af11c728-fd3d-4f34-bf75-87f4844ba436",
         "practices": [
-          "blocks",
-          "searching"
+          "blocks"
         ],
         "prerequisites": [],
         "difficulty": 6
@@ -1207,10 +1119,7 @@
         "slug": "two-bucket",
         "name": "Two Bucket",
         "uuid": "c51fbcc4-882a-4884-850e-d62972f457e1",
-        "practices": [
-          "blocks",
-          "searching"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 6
       },
@@ -1219,8 +1128,7 @@
         "name": "Word Search",
         "uuid": "e96d59b1-ceb6-40c8-9ee5-b5ad6072d2b7",
         "practices": [
-          "mapping",
-          "selection"
+          "mapping"
         ],
         "prerequisites": [],
         "difficulty": 6
@@ -1229,10 +1137,7 @@
         "slug": "forth",
         "name": "Forth",
         "uuid": "8d3f1c9d-4793-42b7-bb79-8103840eeada",
-        "practices": [
-          "blocks",
-          "errors"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 7
       },
@@ -1251,10 +1156,7 @@
         "slug": "pov",
         "name": "POV",
         "uuid": "603754df-90ce-4268-bdd1-6504993cde68",
-        "practices": [
-          "blocks",
-          "conditionals"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 7
       },
@@ -1263,8 +1165,7 @@
         "name": "Zebra Puzzle",
         "uuid": "878339b7-31b1-43d6-8ad7-cf3115a95bbb",
         "practices": [
-          "mapping",
-          "selection"
+          "mapping"
         ],
         "prerequisites": [],
         "difficulty": 7
@@ -1273,10 +1174,7 @@
         "slug": "alphametics",
         "name": "Alphametics",
         "uuid": "d69801e1-bbd0-4080-b61a-08594a367425",
-        "practices": [
-          "searching",
-          "conditionals"
-        ],
+        "practices": [],
         "prerequisites": [],
         "difficulty": 8
       }
