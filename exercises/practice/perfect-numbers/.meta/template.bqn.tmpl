@@ -1,0 +1,11 @@
+⟨Classify⟩ ← •Import "perfect_numbers.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! 0∘Classify⎊1 {{ Lit t.In "number" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Classify {{ Lit t.In "number" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

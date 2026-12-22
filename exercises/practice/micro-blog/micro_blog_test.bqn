@@ -1,0 +1,16 @@
+⟨Truncate⟩ ← •Import "micro_blog.bqn"
+
+"English language short"                      ! "Hi" ≡ Truncate "Hi"
+"English language long"                       ! "Hello" ≡ Truncate "Hello there"
+"German language short (broth)"               ! "brühe" ≡ Truncate "brühe"
+"German language long (bear carpet → beards)" ! "Bärte" ≡ Truncate "Bärteppich"
+"Bulgarian language short (good)"             ! "Добър" ≡ Truncate "Добър"
+"Greek language short (health)"               ! "υγειά" ≡ Truncate "υγειά"
+"Maths short"                                 ! "a=πr²" ≡ Truncate "a=πr²"
+"Maths long"                                  ! "∅⊊ℕ⊊ℤ" ≡ Truncate "∅⊊ℕ⊊ℤ⊊ℚ⊊ℝ⊊ℂ"
+"English and emoji short"                     ! "Fly 🛫" ≡ Truncate "Fly 🛫"
+"Emoji short"                                 ! "💇" ≡ Truncate "💇"
+"Emoji long"                                  ! "❄🌡🤧🤒🏥" ≡ Truncate "❄🌡🤧🤒🏥🕰😀"
+"Royal Flush?"                                ! "🃎🂸🃅🃋🃍" ≡ Truncate "🃎🂸🃅🃋🃍🃁🃊"
+
+•Out "All tests passed"

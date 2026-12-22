@@ -115,6 +115,16 @@
         "difficulty": 1
       },
       {
+        "slug": "micro-blog",
+        "name": "Micro Blog",
+        "uuid": "8302dc7a-3801-4ab2-b7f2-58ea20a979d9",
+        "practices": [
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
         "slug": "darts",
         "name": "Darts",
         "uuid": "e821bee4-bd38-4b78-9b42-adf5a5c149ea",
@@ -462,6 +472,50 @@
         "difficulty": 3
       },
       {
+        "slug": "nth-prime",
+        "name": "Nth Prime",
+        "uuid": "44daa52f-1014-4d66-8751-18253cad3e62",
+        "practices": [
+          "booleans",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "perfect-numbers",
+        "name": "Perfect Numbers",
+        "uuid": "9311c773-57a7-4274-b4c1-2307dfd87438",
+        "practices": [
+          "numbers",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "phone-number",
+        "name": "Phone Number",
+        "uuid": "76dabd37-5cc7-40c8-b4f9-805441797b8c",
+        "practices": [
+          "errors",
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "prime-factors",
+        "name": "Prime Factors",
+        "uuid": "fa9a51d0-3b01-43fe-b324-618c1be37871",
+        "practices": [
+          "numbers",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
         "slug": "luhn",
         "name": "Luhn",
         "uuid": "3e5678f0-2424-458a-a7d0-556cb81c4c72",
@@ -603,6 +657,17 @@
         "difficulty": 4
       },
       {
+        "slug": "pig-latin",
+        "name": "Pig Latin",
+        "uuid": "e6829e15-fa56-4a9f-b10d-0ee63413bd79",
+        "practices": [
+          "searching",
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
         "slug": "game-of-life",
         "name": "Conway's Game of Life",
         "uuid": "c235fb91-ca33-4787-a15d-4d7e00279335",
@@ -667,6 +732,17 @@
         "difficulty": 5
       },
       {
+        "slug": "ocr-numbers",
+        "name": "OCR Numbers",
+        "uuid": "5f87a924-0859-46fd-b9cb-3caeadab892e",
+        "practices": [
+          "cells",
+          "searching"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
         "slug": "bowling",
         "name": "Bowling",
         "uuid": "3027e1b3-74fc-4e28-8349-dc488bf90411",
@@ -722,12 +798,56 @@
         "difficulty": 6
       },
       {
+        "slug": "palindrome-products",
+        "name": "Palindrome Products",
+        "uuid": "693e0936-7008-43f0-9de9-a0e8bbfb54fd",
+        "practices": [
+          "numbers",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "prism",
+        "name": "Prism",
+        "uuid": "b5c78681-c985-45fe-8000-463b88b439af",
+        "practices": [
+          "numbers",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
         "slug": "forth",
         "name": "Forth",
         "uuid": "8d3f1c9d-4793-42b7-bb79-8103840eeada",
         "practices": [
           "blocks",
           "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "poker",
+        "name": "Poker",
+        "uuid": "7a218be3-6ece-449c-86b2-13db99cd1149",
+        "practices": [
+          "grouping",
+          "trains"
+        ],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "pov",
+        "name": "POV",
+        "uuid": "603754df-90ce-4268-bdd1-6504993cde68",
+        "practices": [
+          "blocks",
+          "conditionals"
         ],
         "prerequisites": [],
         "difficulty": 7

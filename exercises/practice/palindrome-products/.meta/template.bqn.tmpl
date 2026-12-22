@@ -1,0 +1,11 @@
+⟨Smallest, Largest⟩ ← •Import "palindrome_products.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.long }} ! {{ Lit t.In "min" }} 0∘{{ Name t.property }}⎊1 {{ Lit t.In "max" }}
+{% else %}
+{{ t.long }} ! {{ Lit ⟨t.Out "value", t.Out "factors"⟩ }} ≡ {{ Lit t.In "min" }} {{ Name t.property }} {{ Lit t.In "max" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

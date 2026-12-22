@@ -1,0 +1,7 @@
+⟨Best_hands⟩ ← •Import "poker.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Best_hands {{ Lit t.In "hands" }}
+{% end %}
+
+•Out "All tests passed"

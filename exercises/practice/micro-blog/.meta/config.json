@@ -1,0 +1,15 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "micro_blog.bqn"
+    ],
+    "test": [
+      "micro_blog_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ]
+  },
+  "blurb": "Given an input string, truncate it to 5 characters."
+}

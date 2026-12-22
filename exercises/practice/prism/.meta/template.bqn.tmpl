@@ -1,0 +1,7 @@
+⟨Find_sequence⟩ ← •Import "prism.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.Out "sequence" }} ≡ {{ Lit 1⊏t.In "start" }} Find_sequence {{ Lit 1⊸⊏¨t.In "prisms" }}
+{% end %}
+
+•Out "All tests passed"

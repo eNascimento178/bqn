@@ -1,0 +1,11 @@
+⟨Prime⟩ ← •Import "nth_prime.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! 0∘Prime⎊1 {{ Lit t.In "number" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Prime {{ Lit t.In "number" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

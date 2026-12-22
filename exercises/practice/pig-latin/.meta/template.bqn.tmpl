@@ -1,0 +1,7 @@
+⟨Translate⟩ ← •Import "pig_latin.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Translate {{ Lit t.In "phrase" }}
+{% end %}
+
+•Out "All tests passed"
