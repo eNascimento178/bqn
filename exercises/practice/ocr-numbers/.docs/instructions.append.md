@@ -8,3 +8,8 @@ It returns the digits as a string, with `?` for a digit it can't read and `,` be
 ## Errors
 
 `Convert` must fail when the number of rows is not a multiple of four, or the number of columns not a multiple of three.
+
+The tests check the message of the error: raise it with `!` and one of these messages:
+
+- `"Number of input lines is not a multiple of four"`
+- `"Number of input columns is not a multiple of three"`

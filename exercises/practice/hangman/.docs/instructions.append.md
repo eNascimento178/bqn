@@ -11,3 +11,8 @@ For example, `⟨"Ongoing", "_oot", 8⟩`.
 ## Errors
 
 `Guess` must fail when a letter is guessed after the game is won or lost.
+
+The tests check the message of the error: raise it with `!` and one of these messages:
+
+- `"cannot guess after the game is lost"`
+- `"cannot guess after the game is won"`

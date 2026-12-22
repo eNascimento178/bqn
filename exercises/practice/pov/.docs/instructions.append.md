@@ -13,4 +13,7 @@ It returns the labels of the nodes from one to the other, both included.
 
 ## Errors
 
-Both functions must fail when a label is not in the tree.
+Both functions must fail when a label is not in the tree:
+
+- `From_pov` with the message `"Tree could not be reoriented"`;
+- `Path_to` with the message `"No path found"`, whichever of the two labels is missing.

@@ -12,3 +12,5 @@ Multiplying every pair of factors from 1000 to 9999 makes a table of 81 million 
 ## Errors
 
 Both functions must fail when `𝕨` is larger than `𝕩`.
+
+The tests check the message of the error: raise it with `!` and the message `"min must be <= max"`.

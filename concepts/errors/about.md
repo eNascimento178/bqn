@@ -50,7 +50,6 @@ The right operand can also be a value:
 0
 ```
 
-This is how the tests of this track check that a call fails.
 `0∘F⎊1` gives `0` if the call works and `1` if it fails.
 
 ```bqn
@@ -68,3 +67,6 @@ This is how the tests of this track check that a call fails.
    Root⎊{𝕊 ·: •CurrentError @} ¯16
 "positive numbers only"
 ```
+
+This is how the tests of this track check an error: they catch it with `⎊` and compare `•CurrentError` with the message that the instructions give.
+So when an exercise names a message, raise the error yourself with `!`, even where a primitive would fail anyway: its message is not the one the tests expect.

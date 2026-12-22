@@ -8,3 +8,5 @@ The tests accept any answer within 0.01 of the expected one.
 ## Errors
 
 `Age` must fail when the name is not one of the eight planets.
+
+The tests check the message of the error: raise it with `!` and the message `"not a planet"`.

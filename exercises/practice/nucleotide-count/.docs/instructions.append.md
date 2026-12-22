@@ -7,3 +7,5 @@
 ## Errors
 
 `Nucleotide_counts` must fail when the strand has any other character.
+
+The tests check the message of the error: raise it with `!` and the message `"Invalid nucleotide in strand"`.

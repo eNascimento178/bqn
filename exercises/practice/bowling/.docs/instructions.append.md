@@ -15,3 +15,10 @@ It returns the rolls with the new one at the end.
 `Roll` must fail when the roll is not possible: a negative number, more pins than are standing, or a roll after the end of the game.
 
 `Score` must fail when the game is not finished.
+
+The tests check the message of the error: raise it with `!` and one of these messages:
+
+- `"Negative roll is invalid"`
+- `"Pin count exceeds pins on the lane"`
+- `"Score cannot be taken until the end of the game"`
+- `"Cannot roll after game is over"`

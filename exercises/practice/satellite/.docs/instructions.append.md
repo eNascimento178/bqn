@@ -12,3 +12,9 @@ For example, `⟨'a', ⟨'i', ⟨⟩, ⟨⟩⟩, ⟨⟩⟩`.
 ## Errors
 
 `Tree_from_traversals` must fail when the traversals have different lengths, different elements, or repeated elements.
+
+The tests check the message of the error: raise it with `!` and one of these messages:
+
+- `"traversals must have the same length"`
+- `"traversals must have the same elements"`
+- `"traversals must contain unique items"`

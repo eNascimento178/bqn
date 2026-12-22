@@ -9,3 +9,5 @@ Write the search yourself: primitives such as `⊐` or `⍋` would make it too e
 ## Errors
 
 `Find` must fail when the value is not in the list.
+
+The tests check the message of the error: raise it with `!` and the message `"value not in array"`.

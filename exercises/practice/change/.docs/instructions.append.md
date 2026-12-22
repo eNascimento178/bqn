@@ -8,3 +8,8 @@ It returns the coins to give, sorted from the smallest.
 ## Errors
 
 `Find_fewest_coins` must fail when the amount is negative or can't be made with the coins.
+
+The tests check the message of the error: raise it with `!` and one of these messages:
+
+- `"can't make target with given coins"`
+- `"target can't be negative"`

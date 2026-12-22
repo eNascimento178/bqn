@@ -7,4 +7,5 @@
 ## Errors
 
 When the strands have different lengths, `Distance` must fail.
-The tests accept any error: one you raise with `!`, or one raised by a primitive.
+
+The tests check the message of the error: raise it with `!` and the message `"strands must be of equal length"`.

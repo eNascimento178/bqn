@@ -11,3 +11,5 @@ The powers of two are exact, but the total is rounded to the nearest float, 2⋆
 ## Errors
 
 `Square` must fail when the number is not between 1 and 64.
+
+The tests check the message of the error: raise it with `!` and the message `"square must be between 1 and 64"`.

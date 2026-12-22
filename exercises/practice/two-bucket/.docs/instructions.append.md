@@ -10,3 +10,5 @@ For example, `⟨4, "one", 5⟩`.
 ## Errors
 
 `Measure` must fail when the goal can't be reached.
+
+The tests check the message of the error: raise it with `!` and the message `"impossible"`.

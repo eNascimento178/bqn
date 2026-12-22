@@ -7,3 +7,5 @@
 ## Errors
 
 `Say` must fail when the number is negative, or larger than 999,999,999,999.
+
+The tests check the message of the error: raise it with `!` and the message `"input out of range"`.

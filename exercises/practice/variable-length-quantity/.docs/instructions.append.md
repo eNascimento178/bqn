@@ -9,3 +9,5 @@ Bytes are numbers from 0 to 255.
 ## Errors
 
 `Decode` must fail when the last number is not complete.
+
+The tests check the message of the error: raise it with `!` and the message `"incomplete sequence"`.

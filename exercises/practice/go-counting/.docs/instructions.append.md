@@ -14,3 +14,5 @@ It returns the owner of the territory, `"BLACK"`, `"WHITE"` or `"NONE"`, and the
 ## Errors
 
 `Territory` must fail when the point is not on the board.
+
+The tests check the message of the error: raise it with `!` and the message `"Invalid coordinate"`.

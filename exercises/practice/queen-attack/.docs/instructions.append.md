@@ -10,3 +10,10 @@ A position is `row‿column`, both counted from 0.
 ## Errors
 
 `Create` must fail when the position is not on the board.
+
+The tests check the message of the error: raise it with `!` and one of these messages:
+
+- `"row not positive"`
+- `"row not on board"`
+- `"column not positive"`
+- `"column not on board"`

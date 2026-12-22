@@ -7,3 +7,5 @@
 ## Errors
 
 `Classify` must fail when the number is not positive.
+
+The tests check the message of the error: raise it with `!` and the message `"Classification is only possible for positive integers."`.
