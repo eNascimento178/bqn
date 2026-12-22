@@ -1,0 +1,11 @@
+⟨Slices⟩ ← •Import "series.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! {{ Lit t.In "series" }} 0∘Slices⎊1 {{ Lit t.In "sliceLength" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "series" }} Slices {{ Lit t.In "sliceLength" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

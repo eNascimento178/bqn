@@ -1,0 +1,11 @@
+⟨Say⟩ ← •Import "say.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! 0∘Say⎊1 {{ Lit t.In "number" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Say {{ Lit t.In "number" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

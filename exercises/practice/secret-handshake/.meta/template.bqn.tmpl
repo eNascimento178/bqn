@@ -1,0 +1,7 @@
+⟨Commands⟩ ← •Import "secret_handshake.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Commands {{ Lit t.In "number" }}
+{% end %}
+
+•Out "All tests passed"

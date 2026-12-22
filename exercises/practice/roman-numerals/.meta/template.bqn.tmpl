@@ -1,0 +1,7 @@
+⟨Roman⟩ ← •Import "roman_numerals.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Roman {{ Lit t.In "number" }}
+{% end %}
+
+•Out "All tests passed"

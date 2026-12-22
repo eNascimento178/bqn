@@ -1,0 +1,11 @@
+⟨Age⟩ ← •Import "space_age.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! {{ Lit t.In "planet" }} 0∘Age⎊1 {{ Lit t.In "seconds" }}
+{% else %}
+{{ t.desc }} ! 0.01 > | {{ Lit t.expected }} - {{ Lit t.In "planet" }} Age {{ Lit t.In "seconds" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

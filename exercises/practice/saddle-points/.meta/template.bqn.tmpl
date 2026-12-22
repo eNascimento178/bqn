@@ -1,0 +1,7 @@
+⟨Saddle_points⟩ ← •Import "saddle_points.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit ∧{1⊏𝕩}¨t.expected }} ≡ Saddle_points {{ Rows t.In "matrix" }}
+{% end %}
+
+•Out "All tests passed"

@@ -1,0 +1,11 @@
+⟨Tree_from_traversals⟩ ← •Import "satellite.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! {{ Lit ∾⟨""⟩∾t.In "preorder" }} 0∘Tree_from_traversals⎊1 {{ Lit ∾⟨""⟩∾t.In "inorder" }}
+{% else %}
+{{ t.desc }} ! {{ {0=≠⊏𝕩 ? "⟨⟩" ; v‿l‿r ← 1⊏𝕩 ⋄ ∾⟨"⟨", Lit ⊑v, ", ", 𝕊 l, ", ", 𝕊 r, "⟩"⟩} t.expected }} ≡ {{ Lit ∾⟨""⟩∾t.In "preorder" }} Tree_from_traversals {{ Lit ∾⟨""⟩∾t.In "inorder" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

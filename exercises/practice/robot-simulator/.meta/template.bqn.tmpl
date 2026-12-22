@@ -1,0 +1,11 @@
+⟨Create, Move⟩ ← •Import "robot_simulator.bqn"
+
+{% for t in tests %}
+{% if t.property≡"create" %}
+{{ t.long }} ! {{ Lit ⟨1⊏t.Out "position", t.Out "direction"⟩ }} ≡ Create {{ Lit ⟨1⊏t.In "position", t.In "direction"⟩ }}
+{% else %}
+{{ t.long }} ! {{ Lit ⟨1⊏t.Out "position", t.Out "direction"⟩ }} ≡ {{ Lit ⟨1⊏t.In "position", t.In "direction"⟩ }} Move {{ Lit t.In "instructions" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

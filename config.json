@@ -285,6 +285,28 @@
         "difficulty": 2
       },
       {
+        "slug": "rotational-cipher",
+        "name": "Rotational Cipher",
+        "uuid": "96257051-91d5-4ef8-926c-e4c2173cb961",
+        "practices": [
+          "characters",
+          "numbers"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "space-age",
+        "name": "Space Age",
+        "uuid": "846f4838-3244-4be2-84f6-eb3500f6baab",
+        "practices": [
+          "numbers",
+          "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
         "slug": "armstrong-numbers",
         "name": "Armstrong Numbers",
         "uuid": "0348bb75-5b4f-4396-b170-dd178246298f",
@@ -581,6 +603,50 @@
         "difficulty": 3
       },
       {
+        "slug": "roman-numerals",
+        "name": "Roman Numerals",
+        "uuid": "cdd5a33d-ab67-4685-ac01-80c62054164d",
+        "practices": [
+          "blocks",
+          "searching"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "secret-handshake",
+        "name": "Secret Handshake",
+        "uuid": "1ab51caf-895c-4284-bb4d-dbba9a8d9f1c",
+        "practices": [
+          "selection",
+          "numbers"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "series",
+        "name": "Series",
+        "uuid": "7c4e61f3-0ac4-40da-abe5-bb0aed17e552",
+        "practices": [
+          "cells",
+          "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "sieve",
+        "name": "Sieve",
+        "uuid": "1e6acdf1-f248-4a7e-867e-dc6b816267e2",
+        "practices": [
+          "booleans",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
         "slug": "luhn",
         "name": "Luhn",
         "uuid": "3e5678f0-2424-458a-a7d0-556cb81c4c72",
@@ -766,6 +832,39 @@
         "difficulty": 4
       },
       {
+        "slug": "robot-simulator",
+        "name": "Robot Simulator",
+        "uuid": "197a86f5-4639-421d-b4da-d4ec40695d7a",
+        "practices": [
+          "folds",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "saddle-points",
+        "name": "Saddle Points",
+        "uuid": "873160ce-31f8-4245-8fc1-fed1d0b8af2a",
+        "practices": [
+          "cells",
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "simple-cipher",
+        "name": "Simple Cipher",
+        "uuid": "0675137f-4de9-4eaf-abb3-6704796c4db5",
+        "practices": [
+          "characters",
+          "numbers"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
         "slug": "game-of-life",
         "name": "Conway's Game of Life",
         "uuid": "c235fb91-ca33-4787-a15d-4d7e00279335",
@@ -846,6 +945,17 @@
         "uuid": "4b3846e3-f5eb-42b6-b5a4-245b4d373ea9",
         "practices": [
           "booleans",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "say",
+        "name": "Say",
+        "uuid": "b4588be4-878d-441f-9ac6-05793f7ff6af",
+        "practices": [
+          "characters",
           "conditionals"
         ],
         "prerequisites": [],
@@ -935,6 +1045,17 @@
         "practices": [
           "mapping",
           "booleans"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "satellite",
+        "name": "Satellite",
+        "uuid": "af11c728-fd3d-4f34-bf75-87f4844ba436",
+        "practices": [
+          "blocks",
+          "searching"
         ],
         "prerequisites": [],
         "difficulty": 6

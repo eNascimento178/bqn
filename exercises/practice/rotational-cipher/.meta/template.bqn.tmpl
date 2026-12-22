@@ -1,0 +1,7 @@
+⟨Rotate⟩ ← •Import "rotational_cipher.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "text" }} Rotate {{ Lit t.In "shiftKey" }}
+{% end %}
+
+•Out "All tests passed"
