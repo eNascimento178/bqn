@@ -1,0 +1,7 @@
+⟨Is_paired⟩ ← •Import "matching_brackets.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Is_paired {{ Lit t.In "value" }}
+{% end %}
+
+•Out "All tests passed"

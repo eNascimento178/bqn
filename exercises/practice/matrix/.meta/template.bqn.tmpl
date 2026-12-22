@@ -1,0 +1,7 @@
+⟨Row, Column⟩ ← •Import "matrix.bqn"
+
+{% for t in tests %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "string" }} {{ Name t.property }} {{ Lit t.In "index" }}
+{% end %}
+
+•Out "All tests passed"

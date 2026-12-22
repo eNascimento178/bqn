@@ -1,0 +1,7 @@
+⟨Maximum_value⟩ ← •Import "knapsack.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "maximumWeight" }} Maximum_value {{ Lit 1⊸⊏¨t.In "items" }}
+{% end %}
+
+•Out "All tests passed"

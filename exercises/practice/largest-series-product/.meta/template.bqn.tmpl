@@ -1,0 +1,11 @@
+⟨Largest_product⟩ ← •Import "largest_series_product.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! {{ Lit t.In "digits" }} 0∘Largest_product⎊1 {{ Lit t.In "span" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "digits" }} Largest_product {{ Lit t.In "span" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

@@ -1,0 +1,7 @@
+⟨Combinations⟩ ← •Import "killer_sudoku_helper.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Combinations {{ Lit 1⊏t.In "cage" }}
+{% end %}
+
+•Out "All tests passed"

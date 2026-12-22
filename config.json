@@ -221,6 +221,17 @@
         "difficulty": 2
       },
       {
+        "slug": "line-up",
+        "name": "Line Up",
+        "uuid": "5e2b91db-d4a9-4879-9b23-8f70c31c78db",
+        "practices": [
+          "characters",
+          "numbers"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
         "slug": "armstrong-numbers",
         "name": "Armstrong Numbers",
         "uuid": "0348bb75-5b4f-4396-b170-dd178246298f",
@@ -396,6 +407,61 @@
         "difficulty": 3
       },
       {
+        "slug": "isbn-verifier",
+        "name": "ISBN Verifier",
+        "uuid": "a3cfe873-ebe2-4f1c-9c9f-f2c0da4c3aa8",
+        "practices": [
+          "characters",
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "kindergarten-garden",
+        "name": "Kindergarten Garden",
+        "uuid": "ba0951c3-3643-4f8c-93a9-9a2a47be13a3",
+        "practices": [
+          "searching",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "largest-series-product",
+        "name": "Largest Series Product",
+        "uuid": "2b8430de-0d12-4286-b9e7-8c2875d817d5",
+        "practices": [
+          "cells",
+          "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "matching-brackets",
+        "name": "Matching Brackets",
+        "uuid": "3064f931-d298-4956-9e40-1f2d7fb39aa1",
+        "practices": [
+          "folds",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "matrix",
+        "name": "Matrix",
+        "uuid": "481f806c-9895-4cd1-9290-1367f060c8d8",
+        "practices": [
+          "characters",
+          "cells"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
         "slug": "luhn",
         "name": "Luhn",
         "uuid": "3e5678f0-2424-458a-a7d0-556cb81c4c72",
@@ -504,6 +570,39 @@
         "difficulty": 4
       },
       {
+        "slug": "intergalactic-transmission",
+        "name": "Intergalactic Transmission",
+        "uuid": "2b7bad0b-cc82-48bd-92c8-6c5ac9c17887",
+        "practices": [
+          "numbers",
+          "grouping"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "killer-sudoku-helper",
+        "name": "Killer Sudoku Helper",
+        "uuid": "cdeceb44-ba0c-4271-bd97-c8bab37f6632",
+        "practices": [
+          "selection",
+          "mapping"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "list-ops",
+        "name": "List Ops",
+        "uuid": "c7cbd75f-081c-4de4-8e46-2ff956f5cd4b",
+        "practices": [
+          "blocks",
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
         "slug": "game-of-life",
         "name": "Conway's Game of Life",
         "uuid": "c235fb91-ca33-4787-a15d-4d7e00279335",
@@ -552,6 +651,17 @@
         "practices": [
           "blocks",
           "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "knapsack",
+        "name": "Knapsack",
+        "uuid": "9fb60474-6a30-4aaa-aadc-8a3f6459b9a5",
+        "practices": [
+          "folds",
+          "arrays"
         ],
         "prerequisites": [],
         "difficulty": 5

@@ -1,0 +1,7 @@
+⟨Format⟩ ← •Import "line_up.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "name" }} Format {{ Lit t.In "number" }}
+{% end %}
+
+•Out "All tests passed"

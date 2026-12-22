@@ -1,0 +1,12 @@
+⟨Transmit_sequence, Decode_message⟩ ← •Import "intergalactic_transmission.bqn"
+
+{# hexadecimal strings, such as "0x2e", become numbers #}
+{% for t in tests %}
+{% if t.error %}
+{{ t.long }} ! 0∘{{ Name t.property }}⎊1 {{ Lit {16⊸×⊸+˜´⌽16|"0123456789abcdef"⊐2↓𝕩}¨t.In "message" }}
+{% else %}
+{{ t.long }} ! {{ Lit {16⊸×⊸+˜´⌽16|"0123456789abcdef"⊐2↓𝕩}¨t.expected }} ≡ {{ Name t.property }} {{ Lit {16⊸×⊸+˜´⌽16|"0123456789abcdef"⊐2↓𝕩}¨t.In "message" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

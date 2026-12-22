@@ -1,0 +1,8 @@
+⟨Append, Concat, _filter, Length, _map, _foldl, _foldr, Reverse⟩ ← •Import "list_ops.bqn"
+
+{# the functions of the canonical data become BQN blocks #}
+{% for t in tests %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ {𝕊 t: F ← {(⊑"(x) -> x modulo 2 == 1"‿"(x) -> x + 1"‿"(acc, el) -> el * acc"‿"(acc, el) -> el + acc"‿"(acc, el) -> el / acc"⊐<𝕩)⊑"{1=2|𝕩}"‿"{𝕩+1}"‿"{𝕩×𝕨}"‿"{𝕩+𝕨}"‿"{𝕩÷𝕨}"} ⋄ p ← t.property ⋄ k ← ⊑"append"‿"concat"‿"length"‿"reverse"‿"filter"‿"map"‿"foldl"‿"foldr"⊐<p ⋄ (⌊k÷2)◶⟨{𝕊: k◶⟨{𝕊: ∾⟨Lit t.In "list1", " Append ", Lit t.In "list2"⟩}, {𝕊: "Concat "∾Lit t.In "lists"}⟩ @}, {𝕊: ∾⟨Name p, " ", Lit t.In "list"⟩}, {𝕊: ∾⟨F t.In "function", " _", p, " ", Lit t.In "list"⟩}, {𝕊: ∾⟨Lit t.In "initial", " ", F t.In "function", " _", p, " ", Lit t.In "list"⟩}⟩ @} t }}
+{% end %}
+
+•Out "All tests passed"

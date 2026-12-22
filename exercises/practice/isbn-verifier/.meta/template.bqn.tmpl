@@ -1,0 +1,7 @@
+⟨Is_valid⟩ ← •Import "isbn_verifier.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Is_valid {{ Lit t.In "isbn" }}
+{% end %}
+
+•Out "All tests passed"
