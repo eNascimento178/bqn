@@ -1,0 +1,11 @@
+⟨Data, Sorted_data⟩ ← •Import "binary_search_tree.bqn"
+
+{% for t in tests %}
+{% if t.property≡"data" %}
+{{ t.long }} ! {{ {(<"null")≡𝕩 ? "⟨⟩" ; d‿l‿r ← 1⊏𝕩 ⋄ ∾⟨"⟨", Lit •ParseFloat d, ", ", 𝕊 l, ", ", 𝕊 r, "⟩"⟩} t.expected }} ≡ Data {{ Lit •ParseFloat¨t.In "treeData" }}
+{% else %}
+{{ t.long }} ! {{ Lit •ParseFloat¨t.expected }} ≡ Sorted_data {{ Lit •ParseFloat¨t.In "treeData" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

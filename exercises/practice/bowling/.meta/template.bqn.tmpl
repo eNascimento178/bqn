@@ -1,0 +1,15 @@
+⟨Roll, Score⟩ ← •Import "bowling.bqn"
+
+{% for t in tests %}
+{% if t.property≡"roll" %}
+{{ t.desc }} ! {{ Lit t.In "previousRolls" }} 0∘Roll⎊1 {{ Lit t.In "roll" }}
+{% else %}
+{% if t.error %}
+{{ t.desc }} ! 0∘Score⎊1 {{ Lit t.In "previousRolls" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Score {{ Lit t.In "previousRolls" }}
+{% end %}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

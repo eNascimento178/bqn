@@ -1,0 +1,7 @@
+⟨Simulate_game⟩ ← •Import "camicia.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit 1⊏t.expected }} ≡ {{ Lit t.In "playerA" }} Simulate_game {{ Lit t.In "playerB" }}
+{% end %}
+
+•Out "All tests passed"

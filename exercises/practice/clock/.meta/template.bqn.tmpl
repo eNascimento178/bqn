@@ -1,0 +1,15 @@
+⟨Create, Add, Subtract, Equal⟩ ← •Import "clock.bqn"
+
+{% for t in tests %}
+{% if t.property≡"equal" %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit 1⊏t.In "clock1" }} Equal {{ Lit 1⊏t.In "clock2" }}
+{% else %}
+{% if t.property≡"create" %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ Create {{ Lit t.inputs }}
+{% else %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit 2↑t.inputs }} {{ Name t.property }} {{ Lit t.In "value" }}
+{% end %}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

@@ -1,0 +1,15 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "dominoes.bqn"
+    ],
+    "test": [
+      "dominoes_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ]
+  },
+  "blurb": "Make a chain of dominoes."
+}

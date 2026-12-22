@@ -1,0 +1,7 @@
+⟨Recite⟩ ← •Import "bottle_song.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "startBottles" }} Recite {{ Lit t.In "takeDown" }}
+{% end %}
+
+•Out "All tests passed"

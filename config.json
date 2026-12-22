@@ -275,6 +275,61 @@
         "difficulty": 3
       },
       {
+        "slug": "bottle-song",
+        "name": "Bottle Song",
+        "uuid": "f28c6ba0-1065-46fd-ac6d-073ca8eebee1",
+        "practices": [
+          "characters",
+          "mapping"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "clock",
+        "name": "Clock",
+        "uuid": "442adbdc-e524-4b21-ad5c-810c888b0fd0",
+        "practices": [
+          "numbers",
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "custom-set",
+        "name": "Custom Set",
+        "uuid": "ebb4c8f5-6f88-4417-bf32-f016b2d76a0f",
+        "practices": [
+          "searching",
+          "trains"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "diamond",
+        "name": "Diamond",
+        "uuid": "27cc4325-e408-49ba-94f6-d947b95e9b6a",
+        "practices": [
+          "mapping",
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "dnd-character",
+        "name": "D&D Character",
+        "uuid": "9ffc21db-8a67-4210-ab79-caad4b1a37c1",
+        "practices": [
+          "numbers",
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
         "slug": "luhn",
         "name": "Luhn",
         "uuid": "3e5678f0-2424-458a-a7d0-556cb81c4c72",
@@ -317,6 +372,39 @@
         "difficulty": 4
       },
       {
+        "slug": "binary-search-tree",
+        "name": "Binary Search Tree",
+        "uuid": "1bb40077-0ee2-4dd7-89f8-7932ce1864b6",
+        "practices": [
+          "blocks",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "complex-numbers",
+        "name": "Complex Numbers",
+        "uuid": "16939826-90d9-4c83-9e94-e540808a4aaa",
+        "practices": [
+          "numbers",
+          "trains"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "crypto-square",
+        "name": "Crypto Square",
+        "uuid": "49a5cd98-d102-43bd-abf0-7b4f46c4ce39",
+        "practices": [
+          "arrays",
+          "cells"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
         "slug": "game-of-life",
         "name": "Conway's Game of Life",
         "uuid": "c235fb91-ca33-4787-a15d-4d7e00279335",
@@ -346,6 +434,72 @@
         ],
         "prerequisites": [],
         "difficulty": 5
+      },
+      {
+        "slug": "book-store",
+        "name": "Book Store",
+        "uuid": "71e5081e-7ff1-4403-8188-59df5d92f316",
+        "practices": [
+          "grouping",
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "change",
+        "name": "Change",
+        "uuid": "29f801f2-bf5c-4251-a2c5-665ebb05d683",
+        "practices": [
+          "blocks",
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "bowling",
+        "name": "Bowling",
+        "uuid": "3027e1b3-74fc-4e28-8349-dc488bf90411",
+        "practices": [
+          "conditionals",
+          "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "camicia",
+        "name": "Camicia",
+        "uuid": "30a76800-7261-4a29-a905-9940e81ff4a7",
+        "practices": [
+          "conditionals",
+          "blocks"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "connect",
+        "name": "Connect",
+        "uuid": "6f1f203f-c601-4b13-af00-1c2ad47b11ac",
+        "practices": [
+          "cells",
+          "booleans"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "dominoes",
+        "name": "Dominoes",
+        "uuid": "9f14312c-c0f3-41ec-9782-3aacdd8e09be",
+        "practices": [
+          "blocks",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
       }
     ]
   },

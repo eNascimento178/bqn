@@ -1,0 +1,9 @@
+Empty ⇐ 0=≠
+Contains ⇐ {∨´𝕨=𝕩}
+Subset ⇐ ∧´∊
+Disjoint ⇐ ¬∘(∨´∊)
+Equal ⇐ Subset∧Subset˜
+Add ⇐ ⍷∾
+Intersection ⇐ ∊/⊣
+Difference ⇐ ¬∘∊/⊣
+Union ⇐ ⍷∾

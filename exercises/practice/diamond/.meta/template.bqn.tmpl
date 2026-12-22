@@ -1,0 +1,7 @@
+⟨Rows⟩ ← •Import "diamond.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Rows {{ Lit t.In "letter" }}
+{% end %}
+
+•Out "All tests passed"

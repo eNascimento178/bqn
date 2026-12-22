@@ -1,0 +1,7 @@
+⟨Winner⟩ ← •Import "connect.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Winner {{ Lit t.In "board" }}
+{% end %}
+
+•Out "All tests passed"

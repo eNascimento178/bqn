@@ -1,0 +1,15 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "connect.bqn"
+    ],
+    "test": [
+      "connect_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ]
+  },
+  "blurb": "Compute the result for a game of Hex / Polygon."
+}

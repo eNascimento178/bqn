@@ -1,0 +1,7 @@
+⟨Total⟩ ← •Import "book_store.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Total {{ Lit t.In "basket" }}
+{% end %}
+
+•Out "All tests passed"

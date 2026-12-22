@@ -1,0 +1,15 @@
+⟨Modifier, Ability, Character⟩ ← •Import "dnd_character.bqn"
+
+{% for t in tests %}
+{% if t.property≡"modifier" %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Modifier {{ Lit t.In "score" }}
+{% end %}
+{% if t.property≡"ability" %}
+{{ t.desc }} ! ∧´{(3≤𝕩)∧𝕩≤18}¨Ability¨↕100
+{% end %}
+{% if t.property≡"character" %}
+{{ t.desc }} ! ∧´{𝕊 c: (∧´(3≤6↑c)∧18≥6↑c)∧(7=≠c)∧(6⊑c)=10+Modifier 2⊑c}¨Character¨↕100
+{% end %}
+{% end %}
+
+•Out "All tests passed"

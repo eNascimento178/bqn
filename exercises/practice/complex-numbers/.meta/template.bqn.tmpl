@@ -1,0 +1,7 @@
+⟨Real, Imaginary, Add, Sub, Mul, Div, Abs, Conjugate, Exp⟩ ← •Import "complex_numbers.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ {𝕊 t: C ← {1=•Type 𝕩 ? Lit 𝕩 ; 2=•Type⊑𝕩 ? (⊑"pi"‿"e"‿"ln(2)"‿"ln(2)/2"‿"pi/4"⊐<𝕩)⊑"π"‿"(⋆1)"‿"(⋆⁼2)"‿"(2÷˜⋆⁼2)"‿"(π÷4)" ; ∾⟨C ⊑𝕩, "‿", C 1⊑𝕩⟩} ⋄ args ← C¨t.inputs ⋄ f ← Name t.property ⋄ call ← {1=≠args ? f∾" "∾⊑args ; ∾⟨"(",⊑args,") ",f," ",1⊑args⟩} ⋄ (1=•Type t.expected)◶⟨∾⟨"∧´1e¯9 > | (", C t.expected, ") - ", call⟩, ∾⟨"1e¯9 > | ",C t.expected," - ",call⟩⟩ @} t }}
+{% end %}
+
+•Out "All tests passed"

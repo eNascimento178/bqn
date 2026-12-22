@@ -1,0 +1,7 @@
+⟨Can_chain⟩ ← •Import "dominoes.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Can_chain {{ Lit t.In "dominoes" }}
+{% end %}
+
+•Out "All tests passed"

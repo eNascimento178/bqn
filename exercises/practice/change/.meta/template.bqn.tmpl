@@ -1,0 +1,11 @@
+⟨Find_fewest_coins⟩ ← •Import "change.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! {{ Lit t.In "coins" }} 0∘Find_fewest_coins⎊1 {{ Lit t.In "target" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "coins" }} Find_fewest_coins {{ Lit t.In "target" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"
