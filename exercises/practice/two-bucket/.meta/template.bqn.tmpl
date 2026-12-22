@@ -1,0 +1,11 @@
+⟨Measure⟩ ← •Import "two_bucket.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! 0∘Measure⎊1 {{ Lit t.inputs }}
+{% else %}
+{{ t.desc }} ! {{ Lit 1⊏t.expected }} ≡ Measure {{ Lit t.inputs }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

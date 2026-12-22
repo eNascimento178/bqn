@@ -1,0 +1,15 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "word_search.bqn"
+    ],
+    "test": [
+      "word_search_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ]
+  },
+  "blurb": "Create a program to solve a word search puzzle."
+}

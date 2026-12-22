@@ -1,0 +1,7 @@
+⟨Drinks_water, Owns_zebra⟩ ← •Import "zebra_puzzle.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} @
+{% end %}
+
+•Out "All tests passed"

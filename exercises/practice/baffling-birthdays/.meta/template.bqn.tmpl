@@ -1,0 +1,27 @@
+⟨Shared_birthday, Random_birthdates, Estimated_probability_of_shared_birthday⟩ ← •Import "baffling_birthdays.bqn"
+
+{% for t in tests %}
+{% if t.property≡"sharedBirthday" %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ Shared_birthday {{ Lit t.In "birthdates" }}
+{% end %}
+{% if t.property≡"estimatedProbabilityOfSharedBirthday" %}
+{{ t.long }} ! 1 > | {{ Lit t.expected }} - Estimated_probability_of_shared_birthday {{ Lit t.In "groupSize" }}
+{% end %}
+{% if t.property≡"randomBirthdates" %}
+{% if 1=≡t.expected %}
+{{ t.long }} ! ∧´{𝕩=≠Random_birthdates 𝕩}¨↕20
+{% else %}
+{% if ⊑(<"years")∊⊏t.expected %}
+{{ t.long }} ! ∧´{y ← •ParseFloat 4↑𝕩 ⋄ ¬(0=4|y)∧(0≠100|y)∨0=400|y}¨Random_birthdates 100
+{% end %}
+{% if ⊑(<"months")∊⊏t.expected %}
+{{ t.long }} ! 1<≠⍷{5↓7↑𝕩}¨Random_birthdates 100
+{% end %}
+{% if ⊑(<"days")∊⊏t.expected %}
+{{ t.long }} ! 1<≠⍷{8↓𝕩}¨Random_birthdates 100
+{% end %}
+{% end %}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

@@ -1,0 +1,7 @@
+⟨Count_words⟩ ← •Import "word_count.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit {(⍋⊏𝕩)⊏⎉1 𝕩} t.expected }} ≡ Count_words {{ Lit t.In "sentence" }}
+{% end %}
+
+•Out "All tests passed"

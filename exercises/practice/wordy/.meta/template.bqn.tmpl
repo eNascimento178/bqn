@@ -1,0 +1,11 @@
+⟨Answer⟩ ← •Import "wordy.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! 0∘Answer⎊1 {{ Lit t.In "question" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Answer {{ Lit t.In "question" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

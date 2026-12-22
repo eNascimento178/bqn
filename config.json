@@ -920,6 +920,39 @@
         "difficulty": 4
       },
       {
+        "slug": "word-count",
+        "name": "Word Count",
+        "uuid": "b1365b9f-0d1a-4233-8eee-6b04180572f0",
+        "practices": [
+          "grouping",
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "yacht",
+        "name": "Yacht",
+        "uuid": "5099f3f4-130a-4213-a0ee-0a98ca4ccf7d",
+        "practices": [
+          "conditionals",
+          "grouping"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "baffling-birthdays",
+        "name": "Baffling Birthdays",
+        "uuid": "fbc0b61e-f878-4ef2-b2a0-922be26992ee",
+        "practices": [
+          "searching",
+          "numbers"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
         "slug": "game-of-life",
         "name": "Conway's Game of Life",
         "uuid": "c235fb91-ca33-4787-a15d-4d7e00279335",
@@ -1050,6 +1083,28 @@
         "difficulty": 5
       },
       {
+        "slug": "variable-length-quantity",
+        "name": "Variable Length Quantity",
+        "uuid": "9e26591f-a06f-43ee-a16e-152b7c42bdf9",
+        "practices": [
+          "numbers",
+          "grouping"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "wordy",
+        "name": "Wordy",
+        "uuid": "a672a6b8-cf52-425f-9151-8d281eef3585",
+        "practices": [
+          "errors",
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
         "slug": "bowling",
         "name": "Bowling",
         "uuid": "3027e1b3-74fc-4e28-8349-dc488bf90411",
@@ -1149,6 +1204,28 @@
         "difficulty": 6
       },
       {
+        "slug": "two-bucket",
+        "name": "Two Bucket",
+        "uuid": "c51fbcc4-882a-4884-850e-d62972f457e1",
+        "practices": [
+          "blocks",
+          "searching"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "word-search",
+        "name": "Word Search",
+        "uuid": "e96d59b1-ceb6-40c8-9ee5-b5ad6072d2b7",
+        "practices": [
+          "mapping",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
         "slug": "forth",
         "name": "Forth",
         "uuid": "8d3f1c9d-4793-42b7-bb79-8103840eeada",
@@ -1177,6 +1254,17 @@
         "practices": [
           "blocks",
           "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "zebra-puzzle",
+        "name": "Zebra Puzzle",
+        "uuid": "878339b7-31b1-43d6-8ad7-cf3115a95bbb",
+        "practices": [
+          "mapping",
+          "selection"
         ],
         "prerequisites": [],
         "difficulty": 7

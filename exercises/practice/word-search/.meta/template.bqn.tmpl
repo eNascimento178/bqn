@@ -1,0 +1,7 @@
+⟨Search⟩ ← •Import "word_search.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ {𝕊 e: Lit {(<"null")≡𝕩 ? ⟨⟩ ; {⌽1⊏𝕩}¨1⊏𝕩}¨(⊏e)⊸⊐⊸⊏⟜(1⊏e) t.In "wordsToSearchFor"} t.expected }} ≡ {{ Lit t.In "grid" }} Search {{ Lit t.In "wordsToSearchFor" }}
+{% end %}
+
+•Out "All tests passed"
