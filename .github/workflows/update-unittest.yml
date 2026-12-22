@@ -1,0 +1,72 @@
+# Copies a version of BQN-unittest into every exercise, runs the tests, and
+# opens a pull request with the change. Run it by hand from the Actions tab.
+#
+# Requires scripts:
+# - bin/update-unittest
+# - bin/test
+
+name: BQN / Update unittest.bqn
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag or commit of eNascimento178/BQN-unittest"
+        required: true
+        default: exercism
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
+
+      - name: Find the commit
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ inputs.ref }}
+        run: |
+          sha="$(gh api "repos/eNascimento178/BQN-unittest/commits/${REF}" --jq .sha)"
+          echo "sha=${sha}" >> "${GITHUB_OUTPUT}"
+          echo "short=${sha::7}" >> "${GITHUB_OUTPUT}"
+
+      - name: Copy unittest.bqn into every exercise
+        run: bin/update-unittest "${{ steps.source.outputs.sha }}"
+
+      - name: Install CBQN
+        run: |
+          git clone --depth 1 https://github.com/dzaima/CBQN.git "${RUNNER_TEMP}/CBQN"
+          make -C "${RUNNER_TEMP}/CBQN"
+          sudo cp "${RUNNER_TEMP}/CBQN/BQN" /usr/local/bin/bqn
+
+      - name: Run tests for all exercises
+        run: bin/test
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.source.outputs.sha }}
+          SHORT: ${{ steps.source.outputs.short }}
+        run: |
+          git add exercises
+          if git diff --cached --quiet; then
+            echo "Every exercise already has unittest.bqn of ${SHORT}"
+            exit 0
+          fi
+          branch="update-unittest-${SHORT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "${branch}"
+          git commit -m "Update unittest.bqn to BQN-unittest ${SHORT}"
+          git push --force origin "${branch}"
+          gh pr create --head "${branch}" --base "${GITHUB_REF_NAME}" \
+            --title "Update unittest.bqn to BQN-unittest ${SHORT}" \
+            --body "Copies [unittest.bqn of ${SHORT}](https://github.com/eNascimento178/BQN-unittest/blob/${SHA}/unittest.bqn) into every exercise with \`bin/update-unittest\`. \`bin/test\` passed with it." ||
+            echo "A pull request for ${branch} is open already; its branch was updated"
