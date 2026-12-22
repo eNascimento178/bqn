@@ -1,0 +1,7 @@
+⟨Sublist⟩ ← •Import "sublist.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "listOne" }} Sublist {{ Lit t.In "listTwo" }}
+{% end %}
+
+•Out "All tests passed"

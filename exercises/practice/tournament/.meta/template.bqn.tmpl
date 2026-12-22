@@ -1,0 +1,7 @@
+⟨Tally⟩ ← •Import "tournament.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Tally {{ Lit t.In "rows" }}
+{% end %}
+
+•Out "All tests passed"

@@ -307,6 +307,28 @@
         "difficulty": 2
       },
       {
+        "slug": "square-root",
+        "name": "Square Root",
+        "uuid": "d03cfc1d-85f2-4c20-8904-c852990b13ea",
+        "practices": [
+          "numbers",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "sum-of-multiples",
+        "name": "Sum of Multiples",
+        "uuid": "5e8b2b8d-ee03-4699-bfe0-3cb6354e6f87",
+        "practices": [
+          "numbers",
+          "searching"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
         "slug": "armstrong-numbers",
         "name": "Armstrong Numbers",
         "uuid": "0348bb75-5b4f-4396-b170-dd178246298f",
@@ -647,6 +669,39 @@
         "difficulty": 3
       },
       {
+        "slug": "strain",
+        "name": "Strain",
+        "uuid": "1d2be9d2-1142-4eaa-9d4f-1d5e13101a9b",
+        "practices": [
+          "blocks",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "sublist",
+        "name": "Sublist",
+        "uuid": "192836b7-5fc1-4a9a-acf3-552484cfb434",
+        "practices": [
+          "searching",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "twelve-days",
+        "name": "Twelve Days",
+        "uuid": "9260cd92-4202-4785-aa26-b984ed37d631",
+        "practices": [
+          "characters",
+          "arrays"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
         "slug": "luhn",
         "name": "Luhn",
         "uuid": "3e5678f0-2424-458a-a7d0-556cb81c4c72",
@@ -957,6 +1012,39 @@
         "practices": [
           "characters",
           "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "state-of-tic-tac-toe",
+        "name": "State of Tic-Tac-Toe",
+        "uuid": "0ab553bd-011e-4a9e-866c-030dc3cec1a9",
+        "practices": [
+          "booleans",
+          "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "tournament",
+        "name": "Tournament",
+        "uuid": "25bb32b1-5df0-474a-837a-506fc29a0a4d",
+        "practices": [
+          "grouping",
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "transpose",
+        "name": "Transpose",
+        "uuid": "37b43046-9ab9-4308-8e4d-6ffb682ed868",
+        "practices": [
+          "arrays",
+          "cells"
         ],
         "prerequisites": [],
         "difficulty": 5

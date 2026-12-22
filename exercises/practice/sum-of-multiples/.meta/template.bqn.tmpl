@@ -1,0 +1,7 @@
+⟨Sum⟩ ← •Import "sum_of_multiples.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "factors" }} Sum {{ Lit t.In "limit" }}
+{% end %}
+
+•Out "All tests passed"

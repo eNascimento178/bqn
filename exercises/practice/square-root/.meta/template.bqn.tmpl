@@ -1,0 +1,7 @@
+⟨Square_root⟩ ← •Import "square_root.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Square_root {{ Lit t.In "radicand" }}
+{% end %}
+
+•Out "All tests passed"

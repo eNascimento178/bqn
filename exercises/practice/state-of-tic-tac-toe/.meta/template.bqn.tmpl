@@ -1,0 +1,11 @@
+⟨Gamestate⟩ ← •Import "state_of_tic_tac_toe.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! 0∘Gamestate⎊1 {{ Lit t.In "board" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Gamestate {{ Lit t.In "board" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"
