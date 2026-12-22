@@ -1,0 +1,7 @@
+⟨Recite⟩ ← •Import "proverb.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Recite {{ Lit t.In "strings" }}
+{% end %}
+
+•Out "All tests passed"

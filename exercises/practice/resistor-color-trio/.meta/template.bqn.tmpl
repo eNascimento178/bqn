@@ -1,0 +1,7 @@
+⟨Label⟩ ← •Import "resistor_color_trio.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit 1⊏t.expected }} ≡ Label {{ Lit t.In "colors" }}
+{% end %}
+
+•Out "All tests passed"

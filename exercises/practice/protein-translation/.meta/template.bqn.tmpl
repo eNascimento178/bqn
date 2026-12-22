@@ -1,0 +1,11 @@
+⟨Proteins⟩ ← •Import "protein_translation.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! 0∘Proteins⎊1 {{ Lit t.In "strand" }}
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Proteins {{ Lit t.In "strand" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

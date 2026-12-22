@@ -125,6 +125,27 @@
         "difficulty": 1
       },
       {
+        "slug": "resistor-color",
+        "name": "Resistor Color",
+        "uuid": "6642c93b-31bf-4b93-9619-eb366e4223ac",
+        "practices": [
+          "searching"
+        ],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "resistor-color-duo",
+        "name": "Resistor Color Duo",
+        "uuid": "4922bb7d-1c3f-498b-8d72-54365f63b3a5",
+        "practices": [
+          "searching",
+          "numbers"
+        ],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
         "slug": "darts",
         "name": "Darts",
         "uuid": "e821bee4-bd38-4b78-9b42-adf5a5c149ea",
@@ -236,6 +257,28 @@
         "uuid": "5e2b91db-d4a9-4879-9b23-8f70c31c78db",
         "practices": [
           "characters",
+          "numbers"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "proverb",
+        "name": "Proverb",
+        "uuid": "48776aec-34bc-442f-8fcf-1783dcffcc1d",
+        "practices": [
+          "cells",
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "resistor-color-trio",
+        "name": "Resistor Color Trio",
+        "uuid": "919565b1-de8c-4216-bd56-f4a6afe6f613",
+        "practices": [
+          "searching",
           "numbers"
         ],
         "prerequisites": [],
@@ -516,6 +559,28 @@
         "difficulty": 3
       },
       {
+        "slug": "protein-translation",
+        "name": "Protein Translation",
+        "uuid": "17d2b7e5-1805-456b-9535-8a6bba848ad3",
+        "practices": [
+          "searching",
+          "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "queen-attack",
+        "name": "Queen Attack",
+        "uuid": "c24e2f1e-6cb2-4d7a-8726-d44e87a731dd",
+        "practices": [
+          "errors",
+          "booleans"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
         "slug": "luhn",
         "name": "Luhn",
         "uuid": "3e5678f0-2424-458a-a7d0-556cb81c4c72",
@@ -668,6 +733,39 @@
         "difficulty": 4
       },
       {
+        "slug": "pythagorean-triplet",
+        "name": "Pythagorean Triplet",
+        "uuid": "bd28d7d3-97b3-484c-81ce-ab7eeb71c6ad",
+        "practices": [
+          "numbers",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "rail-fence-cipher",
+        "name": "Rail Fence Cipher",
+        "uuid": "6ec0a1f4-6f30-422a-9555-1429313b0c28",
+        "practices": [
+          "grouping",
+          "selection"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "rational-numbers",
+        "name": "Rational Numbers",
+        "uuid": "f77a3dee-4b5b-49ff-8fc2-6e53fe838f6f",
+        "practices": [
+          "numbers",
+          "blocks"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
         "slug": "game-of-life",
         "name": "Conway's Game of Life",
         "uuid": "c235fb91-ca33-4787-a15d-4d7e00279335",
@@ -738,6 +836,17 @@
         "practices": [
           "cells",
           "searching"
+        ],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "relative-distance",
+        "name": "Relative Distance",
+        "uuid": "4b3846e3-f5eb-42b6-b5a4-245b4d373ea9",
+        "practices": [
+          "booleans",
+          "conditionals"
         ],
         "prerequisites": [],
         "difficulty": 5
@@ -815,6 +924,17 @@
         "practices": [
           "numbers",
           "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "rectangles",
+        "name": "Rectangles",
+        "uuid": "19ec1b4a-0538-4397-991b-4395f08605c2",
+        "practices": [
+          "mapping",
+          "booleans"
         ],
         "prerequisites": [],
         "difficulty": 6

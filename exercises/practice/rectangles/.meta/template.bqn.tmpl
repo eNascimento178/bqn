@@ -1,0 +1,7 @@
+⟨Rectangles⟩ ← •Import "rectangles.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Rectangles {{ Lit t.In "strings" }}
+{% end %}
+
+•Out "All tests passed"

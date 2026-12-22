@@ -1,0 +1,7 @@
+⟨Triplets_with_sum⟩ ← •Import "pythagorean_triplet.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Triplets_with_sum {{ Lit t.In "n" }}
+{% end %}
+
+•Out "All tests passed"

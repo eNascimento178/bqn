@@ -1,0 +1,7 @@
+⟨Encode, Decode⟩ ← •Import "rail_fence_cipher.bqn"
+
+{% for t in tests %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "msg" }} {{ Name t.property }} {{ Lit t.In "rails" }}
+{% end %}
+
+•Out "All tests passed"

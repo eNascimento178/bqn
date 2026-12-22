@@ -1,0 +1,15 @@
+⟨Create, Can_attack⟩ ← •Import "queen_attack.bqn"
+
+{% for t in tests %}
+{% if t.property≡"canAttack" %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit 1⊏⊑1⊏t.In "white_queen" }} Can_attack {{ Lit 1⊏⊑1⊏t.In "black_queen" }}
+{% else %}
+{% if t.error %}
+{{ t.long }} ! 0∘Create⎊1 {{ Lit 1⊏⊑1⊏t.In "queen" }}
+{% else %}
+{{ t.long }} ! {{ Lit 1⊏⊑1⊏t.In "queen" }} ≡ Create {{ Lit 1⊏⊑1⊏t.In "queen" }}
+{% end %}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

@@ -1,0 +1,11 @@
+⟨Color_code, Colors⟩ ← •Import "resistor_color.bqn"
+
+{% for t in tests %}
+{% if t.property≡"colors" %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Colors @
+{% else %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Color_code {{ Lit t.In "color" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

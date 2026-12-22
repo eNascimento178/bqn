@@ -1,0 +1,15 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "rectangles.bqn"
+    ],
+    "test": [
+      "rectangles_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ]
+  },
+  "blurb": "Count the rectangles in an ASCII diagram."
+}

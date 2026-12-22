@@ -1,0 +1,7 @@
+⟨Value⟩ ← •Import "resistor_color_duo.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Value {{ Lit t.In "colors" }}
+{% end %}
+
+•Out "All tests passed"
