@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Sum⟩ ← •Import "sum_of_multiples.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "factors" }} Sum {{ Lit t.In "limit" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "factors" }} Sum {{ Lit t.In "limit" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

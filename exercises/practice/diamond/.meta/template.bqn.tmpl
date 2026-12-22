@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Rows⟩ ← •Import "diamond.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Rows {{ Lit t.In "letter" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Rows {{ Lit t.In "letter" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

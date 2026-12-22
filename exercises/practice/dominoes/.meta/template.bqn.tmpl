@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Can_chain⟩ ← •Import "dominoes.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Can_chain {{ Lit t.In "dominoes" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Can_chain {{ Lit t.In "dominoes" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

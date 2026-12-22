@@ -1,9 +1,25 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Nucleotide_counts⟩ ← •Import "nucleotide_count.bqn"
 
-"empty strand"                                       ! 0‿0‿0‿0 ≡ Nucleotide_counts ""
-"can count one nucleotide in single-character input" ! 0‿0‿1‿0 ≡ Nucleotide_counts "G"
-"strand with repeated nucleotide"                    ! 0‿0‿7‿0 ≡ Nucleotide_counts "GGGGGGG"
-"strand with multiple nucleotides"                   ! 20‿12‿17‿21 ≡ Nucleotide_counts "AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC"
-"strand with invalid nucleotides"                    ! 0∘Nucleotide_counts⎊1 "AGXXACT"
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "empty strand"
+    Test ⇐ {𝕊 ·: 0‿0‿0‿0 assert.ShouldEqual Nucleotide_counts ""}
+  }
+  {
+    description ⇐ "can count one nucleotide in single-character input"
+    Test ⇐ {𝕊 ·: 0‿0‿1‿0 assert.ShouldEqual Nucleotide_counts "G"}
+  }
+  {
+    description ⇐ "strand with repeated nucleotide"
+    Test ⇐ {𝕊 ·: 0‿0‿7‿0 assert.ShouldEqual Nucleotide_counts "GGGGGGG"}
+  }
+  {
+    description ⇐ "strand with multiple nucleotides"
+    Test ⇐ {𝕊 ·: 20‿12‿17‿21 assert.ShouldEqual Nucleotide_counts "AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC"}
+  }
+  {
+    description ⇐ "strand with invalid nucleotides"
+    Test ⇐ {𝕊 ·: Nucleotide_counts assert._shouldFailWith_ "Invalid nucleotide in strand" "AGXXACT"}
+  }
+⟩

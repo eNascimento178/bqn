@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Saddle_points⟩ ← •Import "saddle_points.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit ∧{1⊏𝕩}¨t.expected }} ≡ Saddle_points {{ Rows t.In "matrix" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit ∧{1⊏𝕩}¨t.expected }} assert.ShouldEqual Saddle_points {{ Rows t.In "matrix" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

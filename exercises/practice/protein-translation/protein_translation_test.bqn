@@ -1,34 +1,125 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Proteins⟩ ← •Import "protein_translation.bqn"
 
-"Empty RNA sequence results in no proteins"                          ! ⟨⟩ ≡ Proteins ""
-"Methionine RNA sequence"                                            ! ⟨"Methionine"⟩ ≡ Proteins "AUG"
-"Phenylalanine RNA sequence 1"                                       ! ⟨"Phenylalanine"⟩ ≡ Proteins "UUU"
-"Phenylalanine RNA sequence 2"                                       ! ⟨"Phenylalanine"⟩ ≡ Proteins "UUC"
-"Leucine RNA sequence 1"                                             ! ⟨"Leucine"⟩ ≡ Proteins "UUA"
-"Leucine RNA sequence 2"                                             ! ⟨"Leucine"⟩ ≡ Proteins "UUG"
-"Serine RNA sequence 1"                                              ! ⟨"Serine"⟩ ≡ Proteins "UCU"
-"Serine RNA sequence 2"                                              ! ⟨"Serine"⟩ ≡ Proteins "UCC"
-"Serine RNA sequence 3"                                              ! ⟨"Serine"⟩ ≡ Proteins "UCA"
-"Serine RNA sequence 4"                                              ! ⟨"Serine"⟩ ≡ Proteins "UCG"
-"Tyrosine RNA sequence 1"                                            ! ⟨"Tyrosine"⟩ ≡ Proteins "UAU"
-"Tyrosine RNA sequence 2"                                            ! ⟨"Tyrosine"⟩ ≡ Proteins "UAC"
-"Cysteine RNA sequence 1"                                            ! ⟨"Cysteine"⟩ ≡ Proteins "UGU"
-"Cysteine RNA sequence 2"                                            ! ⟨"Cysteine"⟩ ≡ Proteins "UGC"
-"Tryptophan RNA sequence"                                            ! ⟨"Tryptophan"⟩ ≡ Proteins "UGG"
-"STOP codon RNA sequence 1"                                          ! ⟨⟩ ≡ Proteins "UAA"
-"STOP codon RNA sequence 2"                                          ! ⟨⟩ ≡ Proteins "UAG"
-"STOP codon RNA sequence 3"                                          ! ⟨⟩ ≡ Proteins "UGA"
-"Sequence of two protein codons translates into proteins"            ! ⟨"Phenylalanine", "Phenylalanine"⟩ ≡ Proteins "UUUUUU"
-"Sequence of two different protein codons translates into proteins"  ! ⟨"Leucine", "Leucine"⟩ ≡ Proteins "UUAUUG"
-"Translate RNA strand into correct protein list"                     ! ⟨"Methionine", "Phenylalanine", "Tryptophan"⟩ ≡ Proteins "AUGUUUUGG"
-"Translation stops if STOP codon at beginning of sequence"           ! ⟨⟩ ≡ Proteins "UAGUGG"
-"Translation stops if STOP codon at end of two-codon sequence"       ! ⟨"Tryptophan"⟩ ≡ Proteins "UGGUAG"
-"Translation stops if STOP codon at end of three-codon sequence"     ! ⟨"Methionine", "Phenylalanine"⟩ ≡ Proteins "AUGUUUUAA"
-"Translation stops if STOP codon in middle of three-codon sequence"  ! ⟨"Tryptophan"⟩ ≡ Proteins "UGGUAGUGG"
-"Translation stops if STOP codon in middle of six-codon sequence"    ! ⟨"Tryptophan", "Cysteine", "Tyrosine"⟩ ≡ Proteins "UGGUGUUAUUAAUGGUUU"
-"Sequence of two non-STOP codons does not translate to a STOP codon" ! ⟨"Methionine", "Methionine"⟩ ≡ Proteins "AUGAUG"
-"Unknown amino acids, not part of a codon, can't translate"          ! 0∘Proteins⎊1 "XYZ"
-"Incomplete RNA sequence can't translate"                            ! 0∘Proteins⎊1 "AUGU"
-"Incomplete RNA sequence can translate if valid until a STOP codon"  ! ⟨"Phenylalanine", "Phenylalanine"⟩ ≡ Proteins "UUCUUCUAAUGGU"
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "Empty RNA sequence results in no proteins"
+    Test ⇐ {𝕊 ·: ⟨⟩ assert.ShouldEqual Proteins ""}
+  }
+  {
+    description ⇐ "Methionine RNA sequence"
+    Test ⇐ {𝕊 ·: ⟨"Methionine"⟩ assert.ShouldEqual Proteins "AUG"}
+  }
+  {
+    description ⇐ "Phenylalanine RNA sequence 1"
+    Test ⇐ {𝕊 ·: ⟨"Phenylalanine"⟩ assert.ShouldEqual Proteins "UUU"}
+  }
+  {
+    description ⇐ "Phenylalanine RNA sequence 2"
+    Test ⇐ {𝕊 ·: ⟨"Phenylalanine"⟩ assert.ShouldEqual Proteins "UUC"}
+  }
+  {
+    description ⇐ "Leucine RNA sequence 1"
+    Test ⇐ {𝕊 ·: ⟨"Leucine"⟩ assert.ShouldEqual Proteins "UUA"}
+  }
+  {
+    description ⇐ "Leucine RNA sequence 2"
+    Test ⇐ {𝕊 ·: ⟨"Leucine"⟩ assert.ShouldEqual Proteins "UUG"}
+  }
+  {
+    description ⇐ "Serine RNA sequence 1"
+    Test ⇐ {𝕊 ·: ⟨"Serine"⟩ assert.ShouldEqual Proteins "UCU"}
+  }
+  {
+    description ⇐ "Serine RNA sequence 2"
+    Test ⇐ {𝕊 ·: ⟨"Serine"⟩ assert.ShouldEqual Proteins "UCC"}
+  }
+  {
+    description ⇐ "Serine RNA sequence 3"
+    Test ⇐ {𝕊 ·: ⟨"Serine"⟩ assert.ShouldEqual Proteins "UCA"}
+  }
+  {
+    description ⇐ "Serine RNA sequence 4"
+    Test ⇐ {𝕊 ·: ⟨"Serine"⟩ assert.ShouldEqual Proteins "UCG"}
+  }
+  {
+    description ⇐ "Tyrosine RNA sequence 1"
+    Test ⇐ {𝕊 ·: ⟨"Tyrosine"⟩ assert.ShouldEqual Proteins "UAU"}
+  }
+  {
+    description ⇐ "Tyrosine RNA sequence 2"
+    Test ⇐ {𝕊 ·: ⟨"Tyrosine"⟩ assert.ShouldEqual Proteins "UAC"}
+  }
+  {
+    description ⇐ "Cysteine RNA sequence 1"
+    Test ⇐ {𝕊 ·: ⟨"Cysteine"⟩ assert.ShouldEqual Proteins "UGU"}
+  }
+  {
+    description ⇐ "Cysteine RNA sequence 2"
+    Test ⇐ {𝕊 ·: ⟨"Cysteine"⟩ assert.ShouldEqual Proteins "UGC"}
+  }
+  {
+    description ⇐ "Tryptophan RNA sequence"
+    Test ⇐ {𝕊 ·: ⟨"Tryptophan"⟩ assert.ShouldEqual Proteins "UGG"}
+  }
+  {
+    description ⇐ "STOP codon RNA sequence 1"
+    Test ⇐ {𝕊 ·: ⟨⟩ assert.ShouldEqual Proteins "UAA"}
+  }
+  {
+    description ⇐ "STOP codon RNA sequence 2"
+    Test ⇐ {𝕊 ·: ⟨⟩ assert.ShouldEqual Proteins "UAG"}
+  }
+  {
+    description ⇐ "STOP codon RNA sequence 3"
+    Test ⇐ {𝕊 ·: ⟨⟩ assert.ShouldEqual Proteins "UGA"}
+  }
+  {
+    description ⇐ "Sequence of two protein codons translates into proteins"
+    Test ⇐ {𝕊 ·: ⟨"Phenylalanine", "Phenylalanine"⟩ assert.ShouldEqual Proteins "UUUUUU"}
+  }
+  {
+    description ⇐ "Sequence of two different protein codons translates into proteins"
+    Test ⇐ {𝕊 ·: ⟨"Leucine", "Leucine"⟩ assert.ShouldEqual Proteins "UUAUUG"}
+  }
+  {
+    description ⇐ "Translate RNA strand into correct protein list"
+    Test ⇐ {𝕊 ·: ⟨"Methionine", "Phenylalanine", "Tryptophan"⟩ assert.ShouldEqual Proteins "AUGUUUUGG"}
+  }
+  {
+    description ⇐ "Translation stops if STOP codon at beginning of sequence"
+    Test ⇐ {𝕊 ·: ⟨⟩ assert.ShouldEqual Proteins "UAGUGG"}
+  }
+  {
+    description ⇐ "Translation stops if STOP codon at end of two-codon sequence"
+    Test ⇐ {𝕊 ·: ⟨"Tryptophan"⟩ assert.ShouldEqual Proteins "UGGUAG"}
+  }
+  {
+    description ⇐ "Translation stops if STOP codon at end of three-codon sequence"
+    Test ⇐ {𝕊 ·: ⟨"Methionine", "Phenylalanine"⟩ assert.ShouldEqual Proteins "AUGUUUUAA"}
+  }
+  {
+    description ⇐ "Translation stops if STOP codon in middle of three-codon sequence"
+    Test ⇐ {𝕊 ·: ⟨"Tryptophan"⟩ assert.ShouldEqual Proteins "UGGUAGUGG"}
+  }
+  {
+    description ⇐ "Translation stops if STOP codon in middle of six-codon sequence"
+    Test ⇐ {𝕊 ·: ⟨"Tryptophan", "Cysteine", "Tyrosine"⟩ assert.ShouldEqual Proteins "UGGUGUUAUUAAUGGUUU"}
+  }
+  {
+    description ⇐ "Sequence of two non-STOP codons does not translate to a STOP codon"
+    Test ⇐ {𝕊 ·: ⟨"Methionine", "Methionine"⟩ assert.ShouldEqual Proteins "AUGAUG"}
+  }
+  {
+    description ⇐ "Unknown amino acids, not part of a codon, can't translate"
+    Test ⇐ {𝕊 ·: Proteins assert._shouldFailWith_ "Invalid codon" "XYZ"}
+  }
+  {
+    description ⇐ "Incomplete RNA sequence can't translate"
+    Test ⇐ {𝕊 ·: Proteins assert._shouldFailWith_ "Invalid codon" "AUGU"}
+  }
+  {
+    description ⇐ "Incomplete RNA sequence can translate if valid until a STOP codon"
+    Test ⇐ {𝕊 ·: ⟨"Phenylalanine", "Phenylalanine"⟩ assert.ShouldEqual Proteins "UUCUUCUAAUGGU"}
+  }
+⟩

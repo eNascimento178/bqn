@@ -1,5 +1,9 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Hello_world⟩ ← •Import "hello_world.bqn"
 
-"Say Hi!" ! "Hello, World!" ≡ Hello_world @
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "Say Hi!"
+    Test ⇐ {𝕊 ·: "Hello, World!" assert.ShouldEqual Hello_world @}
+  }
+⟩

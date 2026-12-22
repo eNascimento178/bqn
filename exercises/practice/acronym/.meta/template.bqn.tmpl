@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Abbreviate⟩ ← •Import "acronym.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Abbreviate {{ Lit t.In "phrase" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Abbreviate {{ Lit t.In "phrase" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Triplets_with_sum⟩ ← •Import "pythagorean_triplet.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Triplets_with_sum {{ Lit t.In "n" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Triplets_with_sum {{ Lit t.In "n" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

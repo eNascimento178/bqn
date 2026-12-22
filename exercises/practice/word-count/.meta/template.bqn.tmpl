@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Count_words⟩ ← •Import "word_count.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit {(⍋⊏𝕩)⊏⎉1 𝕩} t.expected }} ≡ Count_words {{ Lit t.In "sentence" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit {(⍋⊏𝕩)⊏⎉1 𝕩} t.expected }} assert.ShouldEqual Count_words {{ Lit t.In "sentence" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

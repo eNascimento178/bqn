@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Combinations⟩ ← •Import "killer_sudoku_helper.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Combinations {{ Lit 1⊏t.In "cage" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Combinations {{ Lit 1⊏t.In "cage" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

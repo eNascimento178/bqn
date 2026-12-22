@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Two_fer⟩ ← •Import "two_fer.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Two_fer {{ Lit t.In "name" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Two_fer {{ Lit t.In "name" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

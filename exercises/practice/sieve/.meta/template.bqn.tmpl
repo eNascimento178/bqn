@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Primes⟩ ← •Import "sieve.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Primes {{ Lit t.In "limit" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Primes {{ Lit t.In "limit" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

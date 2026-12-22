@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Convert⟩ ← •Import "ocr_numbers.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! 0∘Convert⎊1 {{ Lit t.In "rows" }}
+    Test ⇐ {𝕊 ·: Convert assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "rows" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Convert {{ Lit t.In "rows" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Convert {{ Lit t.In "rows" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

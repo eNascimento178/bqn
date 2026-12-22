@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Format⟩ ← •Import "line_up.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "name" }} Format {{ Lit t.In "number" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "name" }} Format {{ Lit t.In "number" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

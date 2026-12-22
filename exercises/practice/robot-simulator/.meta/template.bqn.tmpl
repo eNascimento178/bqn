@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Create, Move⟩ ← •Import "robot_simulator.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.long }}
 {% if t.property≡"create" %}
-{{ t.long }} ! {{ Lit ⟨1⊏t.Out "position", t.Out "direction"⟩ }} ≡ Create {{ Lit ⟨1⊏t.In "position", t.In "direction"⟩ }}
+    Test ⇐ {𝕊 ·: {{ Lit ⟨1⊏t.Out "position", t.Out "direction"⟩ }} assert.ShouldEqual Create {{ Lit ⟨1⊏t.In "position", t.In "direction"⟩ }}}
 {% else %}
-{{ t.long }} ! {{ Lit ⟨1⊏t.Out "position", t.Out "direction"⟩ }} ≡ {{ Lit ⟨1⊏t.In "position", t.In "direction"⟩ }} Move {{ Lit t.In "instructions" }}
+    Test ⇐ {𝕊 ·: {{ Lit ⟨1⊏t.Out "position", t.Out "direction"⟩ }} assert.ShouldEqual {{ Lit ⟨1⊏t.In "position", t.In "direction"⟩ }} Move {{ Lit t.In "instructions" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

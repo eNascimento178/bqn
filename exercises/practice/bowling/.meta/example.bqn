@@ -20,7 +20,7 @@ Score ⇐ {
     i 𝕊 f:
       r ← i↓rolls
       strike ← 10=⊑r∾0
-      mark ← 10=+´(2-strike)↑r             # a strike or a spare counts one more roll
+      mark ← 10=+´(2-strike)↑r∾0‿0         # a strike or a spare counts one more roll
       "Score cannot be taken until the end of the game" ! (≠r)≥2+mark
       (+´(2+mark)↑r)+(i+2-strike) 𝕊 f+1
   }

@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Square_root⟩ ← •Import "square_root.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Square_root {{ Lit t.In "radicand" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Square_root {{ Lit t.In "radicand" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Measure⟩ ← •Import "two_bucket.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! 0∘Measure⎊1 {{ Lit t.inputs }}
+    Test ⇐ {𝕊 ·: Measure assert._shouldFailWith_ {{ t.message }} {{ Lit t.inputs }}}
 {% else %}
-{{ t.desc }} ! {{ Lit 1⊏t.expected }} ≡ Measure {{ Lit t.inputs }}
+    Test ⇐ {𝕊 ·: {{ Lit 1⊏t.expected }} assert.ShouldEqual Measure {{ Lit t.inputs }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

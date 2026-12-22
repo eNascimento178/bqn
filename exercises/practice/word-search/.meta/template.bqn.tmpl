@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Search⟩ ← •Import "word_search.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ {𝕊 e: Lit {(<"null")≡𝕩 ? ⟨⟩ ; {⌽1⊏𝕩}¨1⊏𝕩}¨(⊏e)⊸⊐⊸⊏⟜(1⊏e) t.In "wordsToSearchFor"} t.expected }} ≡ {{ Lit t.In "grid" }} Search {{ Lit t.In "wordsToSearchFor" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ {𝕊 e: Lit {(<"null")≡𝕩 ? ⟨⟩ ; {⌽1⊏𝕩}¨1⊏𝕩}¨(⊏e)⊸⊐⊸⊏⟜(1⊏e) t.In "wordsToSearchFor"} t.expected }} assert.ShouldEqual {{ Lit t.In "grid" }} Search {{ Lit t.In "wordsToSearchFor" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

@@ -1,15 +1,19 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Evaluate⟩ ← •Import "forth.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.property≡"evaluateBoth" %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Evaluate¨ ⟨{{ Lit t.In "instructionsFirst" }}, {{ Lit t.In "instructionsSecond" }}⟩
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Evaluate¨ ⟨{{ Lit t.In "instructionsFirst" }}, {{ Lit t.In "instructionsSecond" }}⟩}
 {% else %}
 {% if t.error %}
-{{ t.desc }} ! 0∘Evaluate⎊1 {{ Lit t.In "instructions" }}
+    Test ⇐ {𝕊 ·: Evaluate assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "instructions" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Evaluate {{ Lit t.In "instructions" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Evaluate {{ Lit t.In "instructions" }}}
 {% end %}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

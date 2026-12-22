@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Truncate⟩ ← •Import "micro_blog.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Truncate {{ Lit t.In "phrase" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Truncate {{ Lit t.In "phrase" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

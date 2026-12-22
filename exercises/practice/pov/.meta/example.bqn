@@ -26,6 +26,7 @@ From_pov ⇐ {tree 𝕊 from:
 }
 
 Path_to ⇐ {tree 𝕊 from‿to:
+  "No path found" ! @≢from Find tree
   new ← tree From_pov from
   path ← to Find new
   "No path found" ! path≢@

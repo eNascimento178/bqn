@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Largest_product⟩ ← •Import "largest_series_product.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! {{ Lit t.In "digits" }} 0∘Largest_product⎊1 {{ Lit t.In "span" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.In "digits" }} Largest_product assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "span" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "digits" }} Largest_product {{ Lit t.In "span" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "digits" }} Largest_product {{ Lit t.In "span" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

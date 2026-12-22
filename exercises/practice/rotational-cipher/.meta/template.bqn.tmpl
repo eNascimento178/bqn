@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Rotate⟩ ← •Import "rotational_cipher.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "text" }} Rotate {{ Lit t.In "shiftKey" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "text" }} Rotate {{ Lit t.In "shiftKey" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

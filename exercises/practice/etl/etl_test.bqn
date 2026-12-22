@@ -1,8 +1,21 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Transform⟩ ← •Import "etl.bqn"
 
-"single letter"                                     ! ⟨⟨"a", 1⟩⟩ ≡ Transform ⟨⟨1, ⟨"A"⟩⟩⟩
-"single score with multiple letters"                ! ⟨⟨"a", 1⟩, ⟨"e", 1⟩, ⟨"i", 1⟩, ⟨"o", 1⟩, ⟨"u", 1⟩⟩ ≡ Transform ⟨⟨1, ⟨"A", "E", "I", "O", "U"⟩⟩⟩
-"multiple scores with multiple letters"             ! ⟨⟨"a", 1⟩, ⟨"d", 2⟩, ⟨"e", 1⟩, ⟨"g", 2⟩⟩ ≡ Transform ⟨⟨1, ⟨"A", "E"⟩⟩, ⟨2, ⟨"D", "G"⟩⟩⟩
-"multiple scores with differing numbers of letters" ! ⟨⟨"a", 1⟩, ⟨"b", 3⟩, ⟨"c", 3⟩, ⟨"d", 2⟩, ⟨"e", 1⟩, ⟨"f", 4⟩, ⟨"g", 2⟩, ⟨"h", 4⟩, ⟨"i", 1⟩, ⟨"j", 8⟩, ⟨"k", 5⟩, ⟨"l", 1⟩, ⟨"m", 3⟩, ⟨"n", 1⟩, ⟨"o", 1⟩, ⟨"p", 3⟩, ⟨"q", 10⟩, ⟨"r", 1⟩, ⟨"s", 1⟩, ⟨"t", 1⟩, ⟨"u", 1⟩, ⟨"v", 4⟩, ⟨"w", 4⟩, ⟨"x", 8⟩, ⟨"y", 4⟩, ⟨"z", 10⟩⟩ ≡ Transform ⟨⟨1, ⟨"A", "E", "I", "O", "U", "L", "N", "R", "S", "T"⟩⟩, ⟨2, ⟨"D", "G"⟩⟩, ⟨3, ⟨"B", "C", "M", "P"⟩⟩, ⟨4, ⟨"F", "H", "V", "W", "Y"⟩⟩, ⟨5, ⟨"K"⟩⟩, ⟨8, ⟨"J", "X"⟩⟩, ⟨10, ⟨"Q", "Z"⟩⟩⟩
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "single letter"
+    Test ⇐ {𝕊 ·: ⟨⟨"a", 1⟩⟩ assert.ShouldEqual Transform ⟨⟨1, ⟨"A"⟩⟩⟩}
+  }
+  {
+    description ⇐ "single score with multiple letters"
+    Test ⇐ {𝕊 ·: ⟨⟨"a", 1⟩, ⟨"e", 1⟩, ⟨"i", 1⟩, ⟨"o", 1⟩, ⟨"u", 1⟩⟩ assert.ShouldEqual Transform ⟨⟨1, ⟨"A", "E", "I", "O", "U"⟩⟩⟩}
+  }
+  {
+    description ⇐ "multiple scores with multiple letters"
+    Test ⇐ {𝕊 ·: ⟨⟨"a", 1⟩, ⟨"d", 2⟩, ⟨"e", 1⟩, ⟨"g", 2⟩⟩ assert.ShouldEqual Transform ⟨⟨1, ⟨"A", "E"⟩⟩, ⟨2, ⟨"D", "G"⟩⟩⟩}
+  }
+  {
+    description ⇐ "multiple scores with differing numbers of letters"
+    Test ⇐ {𝕊 ·: ⟨⟨"a", 1⟩, ⟨"b", 3⟩, ⟨"c", 3⟩, ⟨"d", 2⟩, ⟨"e", 1⟩, ⟨"f", 4⟩, ⟨"g", 2⟩, ⟨"h", 4⟩, ⟨"i", 1⟩, ⟨"j", 8⟩, ⟨"k", 5⟩, ⟨"l", 1⟩, ⟨"m", 3⟩, ⟨"n", 1⟩, ⟨"o", 1⟩, ⟨"p", 3⟩, ⟨"q", 10⟩, ⟨"r", 1⟩, ⟨"s", 1⟩, ⟨"t", 1⟩, ⟨"u", 1⟩, ⟨"v", 4⟩, ⟨"w", 4⟩, ⟨"x", 8⟩, ⟨"y", 4⟩, ⟨"z", 10⟩⟩ assert.ShouldEqual Transform ⟨⟨1, ⟨"A", "E", "I", "O", "U", "L", "N", "R", "S", "T"⟩⟩, ⟨2, ⟨"D", "G"⟩⟩, ⟨3, ⟨"B", "C", "M", "P"⟩⟩, ⟨4, ⟨"F", "H", "V", "W", "Y"⟩⟩, ⟨5, ⟨"K"⟩⟩, ⟨8, ⟨"J", "X"⟩⟩, ⟨10, ⟨"Q", "Z"⟩⟩⟩}
+  }
+⟩

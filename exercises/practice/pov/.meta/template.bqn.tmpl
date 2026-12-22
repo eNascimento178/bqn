@@ -1,10 +1,14 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨From_pov, Path_to⟩ ← •Import "pov.bqn"
 
 # Trees are equal when they are equal with their children sorted
 Sort ← {𝕊 label‿children: ⟨label, ∧Sort¨children⟩}
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ {𝕊 t: Node ← {keys‿values ← <˘𝕩 ⋄ label ← (⊑keys⊐<"label")⊑values ⋄ kids ← (⊑keys⊐<"children")⊑values∾<⟨⟩ ⋄ ∾⟨"⟨", Quote label, ", ⟨", 2↓∾⟨""⟩∾", "⊸∾¨Node¨kids, "⟩⟩"⟩} ⋄ tree ← Node t.In "tree" ⋄ fromPov ← t.property≡"fromPov" ⋄ arg ← fromPov◶⟨{𝕊: Lit (t.In "from")‿(t.In "to")}, {𝕊: Lit t.In "from"}⟩ @ ⋄ f ← Name t.property ⋄ (t.expected≡<"null")◶⟨{𝕊: fromPov◶⟨{𝕊: ∾⟨Lit t.expected, " ≡ ", tree, " ", f, " ", arg⟩}, {𝕊: ∾⟨"(Sort ", Node t.expected, ") ≡ Sort ", tree, " ", f, " ", arg⟩}⟩ @}, {𝕊: ∾⟨tree, " 0∘", f, "⎊1 ", arg⟩}⟩ @} t }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ {𝕊 t: Node ← {keys‿values ← <˘𝕩 ⋄ label ← (⊑keys⊐<"label")⊑values ⋄ kids ← (⊑keys⊐<"children")⊑values∾<⟨⟩ ⋄ ∾⟨"⟨", Quote label, ", ⟨", 2↓∾⟨""⟩∾", "⊸∾¨Node¨kids, "⟩⟩"⟩} ⋄ tree ← Node t.In "tree" ⋄ fromPov ← t.property≡"fromPov" ⋄ arg ← fromPov◶⟨{𝕊: Lit (t.In "from")‿(t.In "to")}, {𝕊: Lit t.In "from"}⟩ @ ⋄ f ← Name t.property ⋄ message ← fromPov⊑"""No path found"""‿"""Tree could not be reoriented""" ⋄ (t.expected≡<"null")◶⟨{𝕊: fromPov◶⟨{𝕊: ∾⟨Lit t.expected, " assert.ShouldEqual ", tree, " ", f, " ", arg⟩}, {𝕊: ∾⟨"(Sort ", Node t.expected, ") assert.ShouldEqual Sort ", tree, " ", f, " ", arg⟩}⟩ @}, {𝕊: ∾⟨tree, " ", f, " assert._shouldFailWith_ ", message, " ", arg⟩}⟩ @} t }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

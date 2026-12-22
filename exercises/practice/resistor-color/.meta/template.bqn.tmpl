@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Color_code, Colors⟩ ← •Import "resistor_color.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.property≡"colors" %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Colors @
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Colors @}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Color_code {{ Lit t.In "color" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Color_code {{ Lit t.In "color" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

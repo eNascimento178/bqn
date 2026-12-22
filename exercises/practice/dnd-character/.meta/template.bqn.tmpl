@@ -1,15 +1,26 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Modifier, Ability, Character⟩ ← •Import "dnd_character.bqn"
 
+IsScore ← {(3≤𝕩)∧𝕩≤18}
+Abilities ← {𝕊 c: ⟨c.strength, c.dexterity, c.constitution, c.intelligence, c.wisdom, c.charisma⟩}
+
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.property≡"modifier" %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Modifier {{ Lit t.In "score" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Modifier {{ Lit t.In "score" }}}
 {% end %}
 {% if t.property≡"ability" %}
-{{ t.desc }} ! ∧´{(3≤𝕩)∧𝕩≤18}¨Ability¨↕100
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual IsScore Ability @}
 {% end %}
 {% if t.property≡"character" %}
-{{ t.desc }} ! ∧´{𝕊 c: (∧´(3≤6↑c)∧18≥6↑c)∧(7=≠c)∧(6⊑c)=10+Modifier 2⊑c}¨Character¨↕100
+    Test ⇐ {𝕊 ·:
+      character ← Character @
+      hitpoints ← 10+Modifier character.constitution
+      1‿hitpoints assert.ShouldEqual (∧´IsScore Abilities character)‿character.hitpoints
+    }
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

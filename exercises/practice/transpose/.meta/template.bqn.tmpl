@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Transpose⟩ ← •Import "transpose.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Transpose {{ Lit t.In "lines" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Transpose {{ Lit t.In "lines" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Find_sequence⟩ ← •Import "prism.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.Out "sequence" }} ≡ {{ Lit 1⊏t.In "start" }} Find_sequence {{ Lit 1⊸⊏¨t.In "prisms" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.Out "sequence" }} assert.ShouldEqual {{ Lit 1⊏t.In "start" }} Find_sequence {{ Lit 1⊸⊏¨t.In "prisms" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

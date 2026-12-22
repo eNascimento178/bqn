@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 
 # Synopsis:
-# Check that the example (practice) or exemplar (concept) solution of every
-# exercise passes the exercise's tests.
+# Check every exercise against its tests:
+# - the stub (practice) must fail all its tests: none passes;
+# - the example (practice) or exemplar (concept) solution must pass them all.
 #
-# Each exercise is copied to a temporary folder, its solution files are
-# replaced with the example/exemplar files listed in .meta/config.json, and
-# each test file is run with `bqn`. A test file fails when bqn exits non-zero.
+# Each exercise is copied to a temporary folder, laid out like the track and
+# the test runner: the test files import "../../unittest.bqn", so the copy is
+# two folders below a copy of exercises/unittest.bqn. The tests run with
+# `bqn ../../unittest.bqn --all <test file>`, which prints a report and exits
+# with 1 if a test fails or gives an error. For the solution, its files are
+# replaced with the example/exemplar files listed in .meta/config.json.
 #
 # Requires: bqn (CBQN) and jq on the PATH.
 #
@@ -36,14 +40,17 @@ check_exercise() {
     local slug config work_dir
     slug="$(basename "${exercise_dir}")"
     config="${exercise_dir}/.meta/config.json"
-    work_dir="${tmp_dir}/${slug}"
+    work_dir="${tmp_dir}/${slug}/exercises/${slug}"
 
     echo "Checking ${slug} exercise..."
+    mkdir -p "${tmp_dir}/${slug}/exercises"
+    cp "${repo_dir}/exercises/unittest.bqn" "${tmp_dir}/${slug}/unittest.bqn"
     cp -r "${exercise_dir}" "${work_dir}"
 
-    local solutions references
+    local solutions references tests
     mapfile -t solutions < <(jq -r '.files.solution[]' "${config}")
     mapfile -t references < <(jq -r ".files.${key}[]" "${config}")
+    mapfile -t tests < <(jq -r '.files.test[]' "${config}")
 
     if [[ ${#solutions[@]} -ne ${#references[@]} ]]; then
         echo "  ${slug}: ${#solutions[@]} solution file(s) but ${#references[@]} ${key} file(s)" >&2
@@ -51,18 +58,33 @@ check_exercise() {
         return
     fi
 
+    local test_file output
+    # The stub: no test may pass
+    for test_file in "${tests[@]}"; do
+        output="$(cd "${work_dir}" && bqn ../../unittest.bqn --all "${test_file}" 2>&1)"
+        if ! grep -q '^0 pass, ' <<< "${output}"; then
+            echo "${output}"
+            echo "  ${slug}: the stub has to fail every test of ${test_file}" >&2
+            failed+=("${slug}")
+            return
+        fi
+    done
+
     local i
     for i in "${!solutions[@]}"; do
         cp "${exercise_dir}/${references[$i]}" "${work_dir}/${solutions[$i]}"
     done
 
-    local test_file
-    while IFS= read -r test_file; do
-        if ! (cd "${work_dir}" && bqn "${test_file}"); then
+    # The solution: every test must pass
+    for test_file in "${tests[@]}"; do
+        if ! output="$(cd "${work_dir}" && bqn ../../unittest.bqn --all "${test_file}" 2>&1)"; then
+            echo "${output}"
+            echo "  ${slug}: the ${key} solution fails ${test_file}" >&2
             failed+=("${slug}")
             return
         fi
-    done < <(jq -r '.files.test[]' "${config}")
+        echo "  $(tail -n 1 <<< "${output}")"
+    done
 
     checked=$((checked + 1))
 }

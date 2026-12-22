@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Best_hands⟩ ← •Import "poker.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Best_hands {{ Lit t.In "hands" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Best_hands {{ Lit t.In "hands" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

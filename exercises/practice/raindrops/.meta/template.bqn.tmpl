@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Convert⟩ ← •Import "raindrops.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Convert {{ Lit t.In "number" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Convert {{ Lit t.In "number" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

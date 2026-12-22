@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Guess⟩ ← •Import "hangman.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! {{ Lit t.In "word" }} 0∘Guess⎊1 {{ Lit {0=≠𝕩 ? "" ; ∾𝕩} t.In "guesses" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.In "word" }} Guess assert._shouldFailWith_ {{ t.message }} {{ Lit {0=≠𝕩 ? "" ; ∾𝕩} t.In "guesses" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit 1⊏t.expected }} ≡ {{ Lit t.In "word" }} Guess {{ Lit {0=≠𝕩 ? "" ; ∾𝕩} t.In "guesses" }}
+    Test ⇐ {𝕊 ·: {{ Lit 1⊏t.expected }} assert.ShouldEqual {{ Lit t.In "word" }} Guess {{ Lit {0=≠𝕩 ? "" ; ∾𝕩} t.In "guesses" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Clean⟩ ← •Import "phone_number.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! 0∘Clean⎊1 {{ Lit t.In "phrase" }}
+    Test ⇐ {𝕊 ·: Clean assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "phrase" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Clean {{ Lit t.In "phrase" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Clean {{ Lit t.In "phrase" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

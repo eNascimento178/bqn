@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Proteins⟩ ← •Import "protein_translation.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! 0∘Proteins⎊1 {{ Lit t.In "strand" }}
+    Test ⇐ {𝕊 ·: Proteins assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "strand" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Proteins {{ Lit t.In "strand" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Proteins {{ Lit t.In "strand" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

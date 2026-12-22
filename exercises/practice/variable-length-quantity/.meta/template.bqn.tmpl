@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Encode, Decode⟩ ← •Import "variable_length_quantity.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.long }}
 {% if t.error %}
-{{ t.long }} ! 0∘{{ Name t.property }}⎊1 {{ Lit t.In "integers" }}
+    Test ⇐ {𝕊 ·: {{ Name t.property }} assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "integers" }}}
 {% else %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} {{ Lit t.In "integers" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Name t.property }} {{ Lit t.In "integers" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨To_rna⟩ ← •Import "rna_transcription.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ To_rna {{ Lit t.In "dna" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual To_rna {{ Lit t.In "dna" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

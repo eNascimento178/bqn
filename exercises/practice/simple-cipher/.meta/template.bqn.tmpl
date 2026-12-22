@@ -1,31 +1,35 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Key, Encode, Decode⟩ ← •Import "simple_cipher.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.long }}
 {% if t.property≡"key" %}
-{{ t.long }} ! {(10≤≠𝕩)∧∧´𝕩∊'a'+↕26} Key @
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual {(10≤≠𝕩)∧∧´𝕩∊'a'+↕26} Key @}
 {% else %}
 {% if ⊑(<"key")∊t.names %}
 {% if ⊑(<"plaintext")∊t.names %}
 {% if t.property≡"encode" %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "key" }} Encode {{ Lit t.In "plaintext" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "key" }} Encode {{ Lit t.In "plaintext" }}}
 {% else %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "key" }} Decode {{ Lit t.In "key" }} Encode {{ Lit t.In "plaintext" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "key" }} Decode {{ Lit t.In "key" }} Encode {{ Lit t.In "plaintext" }}}
 {% end %}
 {% else %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "key" }} Decode {{ Lit t.In "ciphertext" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "key" }} Decode {{ Lit t.In "ciphertext" }}}
 {% end %}
 {% else %}
 {% if t.property≡"encode" %}
-{{ t.long }} ! {k ← Key 𝕩 ⋄ (10↑k)≡k Encode "aaaaaaaaaa"} @
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual {k ← Key 𝕩 ⋄ (10↑k)≡k Encode "aaaaaaaaaa"} @}
 {% else %}
 {% if ⊑(<"plaintext")∊t.names %}
-{{ t.long }} ! {k ← Key 𝕩 ⋄ "abcdefghij"≡k Decode k Encode "abcdefghij"} @
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual {k ← Key 𝕩 ⋄ "abcdefghij"≡k Decode k Encode "abcdefghij"} @}
 {% else %}
-{{ t.long }} ! {k ← Key 𝕩 ⋄ "aaaaaaaaaa"≡k Decode 10↑k} @
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual {k ← Key 𝕩 ⋄ "aaaaaaaaaa"≡k Decode 10↑k} @}
 {% end %}
 {% end %}
 {% end %}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

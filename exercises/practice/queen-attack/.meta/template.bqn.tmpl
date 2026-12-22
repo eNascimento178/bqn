@@ -1,15 +1,19 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Create, Can_attack⟩ ← •Import "queen_attack.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.long }}
 {% if t.property≡"canAttack" %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit 1⊏⊑1⊏t.In "white_queen" }} Can_attack {{ Lit 1⊏⊑1⊏t.In "black_queen" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit 1⊏⊑1⊏t.In "white_queen" }} Can_attack {{ Lit 1⊏⊑1⊏t.In "black_queen" }}}
 {% else %}
 {% if t.error %}
-{{ t.long }} ! 0∘Create⎊1 {{ Lit 1⊏⊑1⊏t.In "queen" }}
+    Test ⇐ {𝕊 ·: Create assert._shouldFailWith_ {{ t.message }} {{ Lit 1⊏⊑1⊏t.In "queen" }}}
 {% else %}
-{{ t.long }} ! {{ Lit 1⊏⊑1⊏t.In "queen" }} ≡ Create {{ Lit 1⊏⊑1⊏t.In "queen" }}
+    Test ⇐ {𝕊 ·: {{ Lit 1⊏⊑1⊏t.In "queen" }} assert.ShouldEqual Create {{ Lit 1⊏⊑1⊏t.In "queen" }}}
 {% end %}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

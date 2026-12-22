@@ -1,18 +1,61 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Encode, Decode⟩ ← •Import "atbash_cipher.bqn"
 
-"encode: encode yes"                  ! "bvh" ≡ Encode "yes"
-"encode: encode no"                   ! "ml" ≡ Encode "no"
-"encode: encode OMG"                  ! "lnt" ≡ Encode "OMG"
-"encode: encode spaces"               ! "lnt" ≡ Encode "O M G"
-"encode: encode mindblowingly"        ! "nrmwy oldrm tob" ≡ Encode "mindblowingly"
-"encode: encode numbers"              ! "gvhgr mt123 gvhgr mt" ≡ Encode "Testing,1 2 3, testing."
-"encode: encode deep thought"         ! "gifgs rhurx grlm" ≡ Encode "Truth is fiction."
-"encode: encode all the letters"      ! "gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt" ≡ Encode "The quick brown fox jumps over the lazy dog."
-"decode: decode exercism"             ! "exercism" ≡ Decode "vcvix rhn"
-"decode: decode a sentence"           ! "anobstacleisoftenasteppingstone" ≡ Decode "zmlyh gzxov rhlug vmzhg vkkrm thglm v"
-"decode: decode numbers"              ! "testing123testing" ≡ Decode "gvhgr mt123 gvhgr mt"
-"decode: decode all the letters"      ! "thequickbrownfoxjumpsoverthelazydog" ≡ Decode "gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt"
-"decode: decode with too many spaces" ! "exercism" ≡ Decode "vc vix    r hn"
-"decode: decode with no spaces"       ! "anobstacleisoftenasteppingstone" ≡ Decode "zmlyhgzxovrhlugvmzhgvkkrmthglmv"
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "encode: encode yes"
+    Test ⇐ {𝕊 ·: "bvh" assert.ShouldEqual Encode "yes"}
+  }
+  {
+    description ⇐ "encode: encode no"
+    Test ⇐ {𝕊 ·: "ml" assert.ShouldEqual Encode "no"}
+  }
+  {
+    description ⇐ "encode: encode OMG"
+    Test ⇐ {𝕊 ·: "lnt" assert.ShouldEqual Encode "OMG"}
+  }
+  {
+    description ⇐ "encode: encode spaces"
+    Test ⇐ {𝕊 ·: "lnt" assert.ShouldEqual Encode "O M G"}
+  }
+  {
+    description ⇐ "encode: encode mindblowingly"
+    Test ⇐ {𝕊 ·: "nrmwy oldrm tob" assert.ShouldEqual Encode "mindblowingly"}
+  }
+  {
+    description ⇐ "encode: encode numbers"
+    Test ⇐ {𝕊 ·: "gvhgr mt123 gvhgr mt" assert.ShouldEqual Encode "Testing,1 2 3, testing."}
+  }
+  {
+    description ⇐ "encode: encode deep thought"
+    Test ⇐ {𝕊 ·: "gifgs rhurx grlm" assert.ShouldEqual Encode "Truth is fiction."}
+  }
+  {
+    description ⇐ "encode: encode all the letters"
+    Test ⇐ {𝕊 ·: "gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt" assert.ShouldEqual Encode "The quick brown fox jumps over the lazy dog."}
+  }
+  {
+    description ⇐ "decode: decode exercism"
+    Test ⇐ {𝕊 ·: "exercism" assert.ShouldEqual Decode "vcvix rhn"}
+  }
+  {
+    description ⇐ "decode: decode a sentence"
+    Test ⇐ {𝕊 ·: "anobstacleisoftenasteppingstone" assert.ShouldEqual Decode "zmlyh gzxov rhlug vmzhg vkkrm thglm v"}
+  }
+  {
+    description ⇐ "decode: decode numbers"
+    Test ⇐ {𝕊 ·: "testing123testing" assert.ShouldEqual Decode "gvhgr mt123 gvhgr mt"}
+  }
+  {
+    description ⇐ "decode: decode all the letters"
+    Test ⇐ {𝕊 ·: "thequickbrownfoxjumpsoverthelazydog" assert.ShouldEqual Decode "gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt"}
+  }
+  {
+    description ⇐ "decode: decode with too many spaces"
+    Test ⇐ {𝕊 ·: "exercism" assert.ShouldEqual Decode "vc vix    r hn"}
+  }
+  {
+    description ⇐ "decode: decode with no spaces"
+    Test ⇐ {𝕊 ·: "anobstacleisoftenasteppingstone" assert.ShouldEqual Decode "zmlyhgzxovrhlugvmzhgvkkrmthglmv"}
+  }
+⟩

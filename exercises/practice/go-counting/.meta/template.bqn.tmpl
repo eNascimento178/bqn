@@ -1,15 +1,19 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Territory, Territories⟩ ← •Import "go_counting.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.property≡"territories" %}
-{{ t.desc }} ! {{ Lit ∧¨t.Out¨"territoryBlack"‿"territoryWhite"‿"territoryNone" }} ≡ Territories {{ Lit t.In "board" }}
+    Test ⇐ {𝕊 ·: {{ Lit ∧¨t.Out¨"territoryBlack"‿"territoryWhite"‿"territoryNone" }} assert.ShouldEqual Territories {{ Lit t.In "board" }}}
 {% else %}
 {% if t.error %}
-{{ t.desc }} ! {{ Lit (t.In "x")‿(t.In "y") }} 0∘Territory⎊1 {{ Lit t.In "board" }}
+    Test ⇐ {𝕊 ·: {{ Lit (t.In "x")‿(t.In "y") }} Territory assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "board" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit ⟨t.Out "owner", ∧t.Out "territory"⟩ }} ≡ {{ Lit (t.In "x")‿(t.In "y") }} Territory {{ Lit t.In "board" }}
+    Test ⇐ {𝕊 ·: {{ Lit ⟨t.Out "owner", ∧t.Out "territory"⟩ }} assert.ShouldEqual {{ Lit (t.In "x")‿(t.In "y") }} Territory {{ Lit t.In "board" }}}
 {% end %}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

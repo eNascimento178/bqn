@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Slices⟩ ← •Import "series.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! {{ Lit t.In "series" }} 0∘Slices⎊1 {{ Lit t.In "sliceLength" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.In "series" }} Slices assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "sliceLength" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "series" }} Slices {{ Lit t.In "sliceLength" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "series" }} Slices {{ Lit t.In "sliceLength" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Row, Column⟩ ← •Import "matrix.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "string" }} {{ Name t.property }} {{ Lit t.In "index" }}
+  {
+    description ⇐ {{ t.long }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "string" }} {{ Name t.property }} {{ Lit t.In "index" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

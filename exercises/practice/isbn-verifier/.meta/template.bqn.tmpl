@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Is_valid⟩ ← •Import "isbn_verifier.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Is_valid {{ Lit t.In "isbn" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Is_valid {{ Lit t.In "isbn" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

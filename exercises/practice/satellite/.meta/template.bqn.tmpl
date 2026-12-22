@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Tree_from_traversals⟩ ← •Import "satellite.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! {{ Lit ∾⟨""⟩∾t.In "preorder" }} 0∘Tree_from_traversals⎊1 {{ Lit ∾⟨""⟩∾t.In "inorder" }}
+    Test ⇐ {𝕊 ·: {{ Lit ∾⟨""⟩∾t.In "preorder" }} Tree_from_traversals assert._shouldFailWith_ {{ t.message }} {{ Lit ∾⟨""⟩∾t.In "inorder" }}}
 {% else %}
-{{ t.desc }} ! {{ {0=≠⊏𝕩 ? "⟨⟩" ; v‿l‿r ← 1⊏𝕩 ⋄ ∾⟨"⟨", Lit ⊑v, ", ", 𝕊 l, ", ", 𝕊 r, "⟩"⟩} t.expected }} ≡ {{ Lit ∾⟨""⟩∾t.In "preorder" }} Tree_from_traversals {{ Lit ∾⟨""⟩∾t.In "inorder" }}
+    Test ⇐ {𝕊 ·: {{ {0=≠⊏𝕩 ? "⟨⟩" ; v‿l‿r ← 1⊏𝕩 ⋄ ∾⟨"⟨", Lit ⊑v, ", ", 𝕊 l, ", ", 𝕊 r, "⟩"⟩} t.expected }} assert.ShouldEqual {{ Lit ∾⟨""⟩∾t.In "preorder" }} Tree_from_traversals {{ Lit ∾⟨""⟩∾t.In "inorder" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Answer⟩ ← •Import "wordy.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! 0∘Answer⎊1 {{ Lit t.In "question" }}
+    Test ⇐ {𝕊 ·: Answer assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "question" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Answer {{ Lit t.In "question" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Answer {{ Lit t.In "question" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

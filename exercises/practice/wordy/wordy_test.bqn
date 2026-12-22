@@ -1,31 +1,113 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Answer⟩ ← •Import "wordy.bqn"
 
-"just a number"                                ! 5 ≡ Answer "What is 5?"
-"just a zero"                                  ! 0 ≡ Answer "What is 0?"
-"just a negative number"                       ! ¯123 ≡ Answer "What is -123?"
-"addition"                                     ! 2 ≡ Answer "What is 1 plus 1?"
-"addition with a left hand zero"               ! 2 ≡ Answer "What is 0 plus 2?"
-"addition with a right hand zero"              ! 3 ≡ Answer "What is 3 plus 0?"
-"more addition"                                ! 55 ≡ Answer "What is 53 plus 2?"
-"addition with negative numbers"               ! ¯11 ≡ Answer "What is -1 plus -10?"
-"large addition"                               ! 45801 ≡ Answer "What is 123 plus 45678?"
-"subtraction"                                  ! 16 ≡ Answer "What is 4 minus -12?"
-"multiplication"                               ! ¯75 ≡ Answer "What is -3 multiplied by 25?"
-"division"                                     ! ¯11 ≡ Answer "What is 33 divided by -3?"
-"multiple additions"                           ! 3 ≡ Answer "What is 1 plus 1 plus 1?"
-"addition and subtraction"                     ! 8 ≡ Answer "What is 1 plus 5 minus -2?"
-"multiple subtraction"                         ! 3 ≡ Answer "What is 20 minus 4 minus 13?"
-"subtraction then addition"                    ! 14 ≡ Answer "What is 17 minus 6 plus 3?"
-"multiple multiplication"                      ! ¯12 ≡ Answer "What is 2 multiplied by -2 multiplied by 3?"
-"addition and multiplication"                  ! ¯8 ≡ Answer "What is -3 plus 7 multiplied by -2?"
-"multiple division"                            ! 2 ≡ Answer "What is -12 divided by 2 divided by -3?"
-"unknown operation"                            ! 0∘Answer⎊1 "What is 52 cubed?"
-"Non math question"                            ! 0∘Answer⎊1 "Who is the President of the United States?"
-"reject problem missing an operand"            ! 0∘Answer⎊1 "What is 1 plus?"
-"reject problem with no operands or operators" ! 0∘Answer⎊1 "What is?"
-"reject two operations in a row"               ! 0∘Answer⎊1 "What is 1 plus plus 2?"
-"reject two numbers in a row"                  ! 0∘Answer⎊1 "What is 1 plus 2 1?"
-"reject postfix notation"                      ! 0∘Answer⎊1 "What is 1 2 plus?"
-"reject prefix notation"                       ! 0∘Answer⎊1 "What is plus 1 2?"
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "just a number"
+    Test ⇐ {𝕊 ·: 5 assert.ShouldEqual Answer "What is 5?"}
+  }
+  {
+    description ⇐ "just a zero"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Answer "What is 0?"}
+  }
+  {
+    description ⇐ "just a negative number"
+    Test ⇐ {𝕊 ·: ¯123 assert.ShouldEqual Answer "What is -123?"}
+  }
+  {
+    description ⇐ "addition"
+    Test ⇐ {𝕊 ·: 2 assert.ShouldEqual Answer "What is 1 plus 1?"}
+  }
+  {
+    description ⇐ "addition with a left hand zero"
+    Test ⇐ {𝕊 ·: 2 assert.ShouldEqual Answer "What is 0 plus 2?"}
+  }
+  {
+    description ⇐ "addition with a right hand zero"
+    Test ⇐ {𝕊 ·: 3 assert.ShouldEqual Answer "What is 3 plus 0?"}
+  }
+  {
+    description ⇐ "more addition"
+    Test ⇐ {𝕊 ·: 55 assert.ShouldEqual Answer "What is 53 plus 2?"}
+  }
+  {
+    description ⇐ "addition with negative numbers"
+    Test ⇐ {𝕊 ·: ¯11 assert.ShouldEqual Answer "What is -1 plus -10?"}
+  }
+  {
+    description ⇐ "large addition"
+    Test ⇐ {𝕊 ·: 45801 assert.ShouldEqual Answer "What is 123 plus 45678?"}
+  }
+  {
+    description ⇐ "subtraction"
+    Test ⇐ {𝕊 ·: 16 assert.ShouldEqual Answer "What is 4 minus -12?"}
+  }
+  {
+    description ⇐ "multiplication"
+    Test ⇐ {𝕊 ·: ¯75 assert.ShouldEqual Answer "What is -3 multiplied by 25?"}
+  }
+  {
+    description ⇐ "division"
+    Test ⇐ {𝕊 ·: ¯11 assert.ShouldEqual Answer "What is 33 divided by -3?"}
+  }
+  {
+    description ⇐ "multiple additions"
+    Test ⇐ {𝕊 ·: 3 assert.ShouldEqual Answer "What is 1 plus 1 plus 1?"}
+  }
+  {
+    description ⇐ "addition and subtraction"
+    Test ⇐ {𝕊 ·: 8 assert.ShouldEqual Answer "What is 1 plus 5 minus -2?"}
+  }
+  {
+    description ⇐ "multiple subtraction"
+    Test ⇐ {𝕊 ·: 3 assert.ShouldEqual Answer "What is 20 minus 4 minus 13?"}
+  }
+  {
+    description ⇐ "subtraction then addition"
+    Test ⇐ {𝕊 ·: 14 assert.ShouldEqual Answer "What is 17 minus 6 plus 3?"}
+  }
+  {
+    description ⇐ "multiple multiplication"
+    Test ⇐ {𝕊 ·: ¯12 assert.ShouldEqual Answer "What is 2 multiplied by -2 multiplied by 3?"}
+  }
+  {
+    description ⇐ "addition and multiplication"
+    Test ⇐ {𝕊 ·: ¯8 assert.ShouldEqual Answer "What is -3 plus 7 multiplied by -2?"}
+  }
+  {
+    description ⇐ "multiple division"
+    Test ⇐ {𝕊 ·: 2 assert.ShouldEqual Answer "What is -12 divided by 2 divided by -3?"}
+  }
+  {
+    description ⇐ "unknown operation"
+    Test ⇐ {𝕊 ·: Answer assert._shouldFailWith_ "unknown operation" "What is 52 cubed?"}
+  }
+  {
+    description ⇐ "Non math question"
+    Test ⇐ {𝕊 ·: Answer assert._shouldFailWith_ "unknown operation" "Who is the President of the United States?"}
+  }
+  {
+    description ⇐ "reject problem missing an operand"
+    Test ⇐ {𝕊 ·: Answer assert._shouldFailWith_ "syntax error" "What is 1 plus?"}
+  }
+  {
+    description ⇐ "reject problem with no operands or operators"
+    Test ⇐ {𝕊 ·: Answer assert._shouldFailWith_ "syntax error" "What is?"}
+  }
+  {
+    description ⇐ "reject two operations in a row"
+    Test ⇐ {𝕊 ·: Answer assert._shouldFailWith_ "syntax error" "What is 1 plus plus 2?"}
+  }
+  {
+    description ⇐ "reject two numbers in a row"
+    Test ⇐ {𝕊 ·: Answer assert._shouldFailWith_ "syntax error" "What is 1 plus 2 1?"}
+  }
+  {
+    description ⇐ "reject postfix notation"
+    Test ⇐ {𝕊 ·: Answer assert._shouldFailWith_ "syntax error" "What is 1 2 plus?"}
+  }
+  {
+    description ⇐ "reject prefix notation"
+    Test ⇐ {𝕊 ·: Answer assert._shouldFailWith_ "syntax error" "What is plus 1 2?"}
+  }
+⟩

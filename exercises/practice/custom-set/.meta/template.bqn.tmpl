@@ -1,15 +1,19 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Empty, Contains, Subset, Disjoint, Equal, Add, Intersection, Difference, Union⟩ ← •Import "custom_set.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.long }}
 {% if t.property≡"empty" %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ Empty {{ Lit t.In "set" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Empty {{ Lit t.In "set" }}}
 {% else %}
 {% if ⊑(<t.property)∊"add"‿"intersection"‿"difference"‿"union" %}
-{{ t.long }} ! {{ Lit ∧t.expected }} ≡ ∧ {{ Lit ⊑t.inputs }} {{ Name t.property }} {{ Lit 1⊑t.inputs }}
+    Test ⇐ {𝕊 ·: {{ Lit ∧t.expected }} assert.ShouldEqual ∧ {{ Lit ⊑t.inputs }} {{ Name t.property }} {{ Lit 1⊑t.inputs }}}
 {% else %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit ⊑t.inputs }} {{ Name t.property }} {{ Lit 1⊑t.inputs }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit ⊑t.inputs }} {{ Name t.property }} {{ Lit 1⊑t.inputs }}}
 {% end %}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

@@ -1,15 +1,19 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Add, Sub, Mul, Div, Abs, Exprational, Expreal, Reduce⟩ ← •Import "rational_numbers.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.long }}
 {% if t.property≡"expreal" %}
-{{ t.long }} ! 1e¯9 > | {{ Lit t.expected }} - {{ Lit ⊑t.inputs }} Expreal {{ Lit 1⊑t.inputs }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} 1e¯9 assert._shouldEqualWithin {{ Lit ⊑t.inputs }} Expreal {{ Lit 1⊑t.inputs }}}
 {% else %}
 {% if 1=≠t.inputs %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} {{ Lit ⊑t.inputs }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Name t.property }} {{ Lit ⊑t.inputs }}}
 {% else %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit ⊑t.inputs }} {{ Name t.property }} {{ Lit 1⊑t.inputs }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit ⊑t.inputs }} {{ Name t.property }} {{ Lit 1⊑t.inputs }}}
 {% end %}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Gamestate⟩ ← •Import "state_of_tic_tac_toe.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! 0∘Gamestate⎊1 {{ Lit t.In "board" }}
+    Test ⇐ {𝕊 ·: Gamestate assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "board" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Gamestate {{ Lit t.In "board" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Gamestate {{ Lit t.In "board" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

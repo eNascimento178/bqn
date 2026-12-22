@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Translate⟩ ← •Import "pig_latin.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Translate {{ Lit t.In "phrase" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Translate {{ Lit t.In "phrase" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

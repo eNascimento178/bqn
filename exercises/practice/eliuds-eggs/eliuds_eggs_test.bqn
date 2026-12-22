@@ -1,8 +1,21 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Egg_count⟩ ← •Import "eliuds_eggs.bqn"
 
-"0 eggs"  ! 0 ≡ Egg_count 0
-"1 egg"   ! 1 ≡ Egg_count 16
-"4 eggs"  ! 4 ≡ Egg_count 89
-"13 eggs" ! 13 ≡ Egg_count 2000000000
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "0 eggs"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Egg_count 0}
+  }
+  {
+    description ⇐ "1 egg"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Egg_count 16}
+  }
+  {
+    description ⇐ "4 eggs"
+    Test ⇐ {𝕊 ·: 4 assert.ShouldEqual Egg_count 89}
+  }
+  {
+    description ⇐ "13 eggs"
+    Test ⇐ {𝕊 ·: 13 assert.ShouldEqual Egg_count 2000000000}
+  }
+⟩

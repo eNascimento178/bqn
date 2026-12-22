@@ -38,19 +38,21 @@ Included ← {
 Long ← {∾⟨"property" Get 𝕩, ": ", "description" Get 𝕩⟩}
 
 # Object → a namespace with the fields a template can use
-Test ← {n‿width‿longwidth 𝕊 case:
+Test ← {n 𝕊 case:
   description ⇐ "description" Get case
   property ⇐ "property" Get case
   uuid ⇐ "uuid" Get case
   expected ⇐ "expected" Get case
   input ← "input" Get case
-  order‿desc ⇐ n‿(width↑Quote description)
-  long ⇐ longwidth↑Quote Long case         # for when descriptions repeat
+  order ⇐ n
+  desc ⇐ Quote description
+  long ⇐ Quote Long case                   # for when descriptions repeat
   inputs ⇐ {2==𝕩 ? 1⊏𝕩 ; ⟨⟩} input
   names ⇐ {2==𝕩 ? ⊏𝕩 ; ⟨⟩} input
   In ⇐ {𝕩 Get input}
   Out ⇐ {𝕩 Get expected}
   error ⇐ {2==𝕩 ? "error" Key 𝕩 ; 0} expected
+  message ⇐ {𝕊 e: error ? Quote "error" Get e ; ""} expected
 }
 
 # The names a template sees: slug, tests, and the helpers
@@ -59,14 +61,44 @@ Context ← {𝕊 slug:
   toml ← root∾"exercises/practice/"∾slug∾"/.meta/tests.toml"
   cases ← (("uuid"⊸Get¨)⊸(∊⟜(Included toml)⊣))⊸/ Cases data
   (slug∾": tests.toml includes no tests") ! 0<≠cases
-  width ← ⌈´≠∘Quote∘("description"⊸Get)¨cases
-  longwidth ← ⌈´≠∘Quote∘Long¨cases
-  ⟨slug, (1+↕≠cases) {⟨𝕨,width,longwidth⟩ Test 𝕩}¨ cases⟩
+  ⟨slug, (1+↕≠cases) Test¨ cases⟩
+}
+
+# ---- Layout ----
+
+# The test runner takes the code of each test from the text of the test file
+# (see the runner's bin/run.bqn), so the file must have this layout:
+#   - each test is between a line "  {" and a line "  }", two spaces before the bracket;
+#   - inside, every line that is not empty has at least four spaces before it;
+#   - one test for each case, in order, with the description of its case.
+# Lines of the test file, and the tests → the file, or an error that says what is wrong
+lf ← @+10
+Lines ← {t←𝕩∾(lf≠¯1⊑lf∾𝕩)/⋈lf ⋄ ¯1↓¨(+`»t=lf)⊔t}
+Starts ← {𝕨≡(≠𝕨)↑𝕩}
+Layout ← {slug‿tests 𝕊 text:
+  Need ← {msg 𝕊 ok: (slug∾": "∾msg) ! ok}
+  lines ← Lines text
+  opens ← lines≡¨<"  {"
+  closes ← lines≡¨<"  }"
+  depth ← +`opens-closes
+  "a line ""  {"" or ""  }"" is out of place" Need ∧´depth∊0‿1
+  "a test has no line ""  }""" Need 0=¯1⊑0∾depth
+  (∾⟨•Fmt +´opens," tests in the file, ",•Fmt ≠tests," cases in tests.toml"⟩) Need (≠tests)=+´opens
+  blocks ← (¯1+((depth=1)∧¬opens)×+`opens)⊔lines
+  "a line in a test has fewer than four spaces before it" Need ∧´{(0=≠𝕩)∨"    "Starts 𝕩}¨∾blocks
+  Field ← {name 𝕊 block: ("    "∾name∾" ⇐ ")⊸Starts¨⊸/block}
+  tests {t 𝕊 block:
+    d ← "description" Field block
+    ("a test has to have one description: "∾t.desc) Need 1=≠d
+    ("the description is not the one of its case: "∾⊑d) Need ∨´(⊑d)⊸≡¨("    description ⇐ "∾⊢)¨t.desc‿t.long
+    ("a test has to have one Test: "∾t.desc) Need 1=≠"Test" Field block
+  }¨ blocks
+  text
 }
 
 Generate ← {𝕊 slug:
   name‿tests ← Context slug
   template ← •FChars root∾"exercises/practice/"∾slug∾"/.meta/template.bqn.tmpl"
-  names ← "slug"‿"tests"‿"⟨Lit,Quote,Rows,Name,True⟩"
-  names‿⟨name,tests,h⟩‿str Render template
+  names ← "slug"‿"tests"‿"⟨Lit,Quote,Rows,Table,Name,True⟩"
+  slug‿tests Layout names‿⟨name,tests,h⟩‿str Render template
 }

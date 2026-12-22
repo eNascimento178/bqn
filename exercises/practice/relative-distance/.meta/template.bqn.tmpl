@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Degree_of_separation⟩ ← •Import "relative_distance.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit {(⊏𝕩)⋈¨1⊏𝕩} t.In "familyTree" }} Degree_of_separation {{ Lit (t.In "personA")‿(t.In "personB") }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit {(⊏𝕩)⋈¨1⊏𝕩} t.In "familyTree" }} Degree_of_separation {{ Lit (t.In "personA")‿(t.In "personB") }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

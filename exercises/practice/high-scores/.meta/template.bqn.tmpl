@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Scores, Latest, Personal_best, Personal_top_three⟩ ← •Import "high_scores.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} {{ Lit t.In "scores" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Name t.property }} {{ Lit t.In "scores" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

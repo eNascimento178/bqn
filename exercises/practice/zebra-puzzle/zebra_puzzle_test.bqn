@@ -1,6 +1,13 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Drinks_water, Owns_zebra⟩ ← •Import "zebra_puzzle.bqn"
 
-"resident who drinks water" ! "Norwegian" ≡ Drinks_water @
-"resident who owns zebra"   ! "Japanese" ≡ Owns_zebra @
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "resident who drinks water"
+    Test ⇐ {𝕊 ·: "Norwegian" assert.ShouldEqual Drinks_water @}
+  }
+  {
+    description ⇐ "resident who owns zebra"
+    Test ⇐ {𝕊 ·: "Japanese" assert.ShouldEqual Owns_zebra @}
+  }
+⟩

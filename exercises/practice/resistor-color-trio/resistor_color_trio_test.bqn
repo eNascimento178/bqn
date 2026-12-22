@@ -1,14 +1,45 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Label⟩ ← •Import "resistor_color_trio.bqn"
 
-"Orange and orange and black"                   ! ⟨33, "ohms"⟩ ≡ Label ⟨"orange", "orange", "black"⟩
-"Blue and grey and brown"                       ! ⟨680, "ohms"⟩ ≡ Label ⟨"blue", "grey", "brown"⟩
-"Red and black and red"                         ! ⟨2, "kiloohms"⟩ ≡ Label ⟨"red", "black", "red"⟩
-"Green and brown and orange"                    ! ⟨51, "kiloohms"⟩ ≡ Label ⟨"green", "brown", "orange"⟩
-"Yellow and violet and yellow"                  ! ⟨470, "kiloohms"⟩ ≡ Label ⟨"yellow", "violet", "yellow"⟩
-"Blue and violet and blue"                      ! ⟨67, "megaohms"⟩ ≡ Label ⟨"blue", "violet", "blue"⟩
-"Minimum possible value"                        ! ⟨0, "ohms"⟩ ≡ Label ⟨"black", "black", "black"⟩
-"Maximum possible value"                        ! ⟨99, "gigaohms"⟩ ≡ Label ⟨"white", "white", "white"⟩
-"First two colors make an invalid octal number" ! ⟨8, "ohms"⟩ ≡ Label ⟨"black", "grey", "black"⟩
-"Ignore extra colors"                           ! ⟨650, "kiloohms"⟩ ≡ Label ⟨"blue", "green", "yellow", "orange"⟩
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "Orange and orange and black"
+    Test ⇐ {𝕊 ·: ⟨33, "ohms"⟩ assert.ShouldEqual Label ⟨"orange", "orange", "black"⟩}
+  }
+  {
+    description ⇐ "Blue and grey and brown"
+    Test ⇐ {𝕊 ·: ⟨680, "ohms"⟩ assert.ShouldEqual Label ⟨"blue", "grey", "brown"⟩}
+  }
+  {
+    description ⇐ "Red and black and red"
+    Test ⇐ {𝕊 ·: ⟨2, "kiloohms"⟩ assert.ShouldEqual Label ⟨"red", "black", "red"⟩}
+  }
+  {
+    description ⇐ "Green and brown and orange"
+    Test ⇐ {𝕊 ·: ⟨51, "kiloohms"⟩ assert.ShouldEqual Label ⟨"green", "brown", "orange"⟩}
+  }
+  {
+    description ⇐ "Yellow and violet and yellow"
+    Test ⇐ {𝕊 ·: ⟨470, "kiloohms"⟩ assert.ShouldEqual Label ⟨"yellow", "violet", "yellow"⟩}
+  }
+  {
+    description ⇐ "Blue and violet and blue"
+    Test ⇐ {𝕊 ·: ⟨67, "megaohms"⟩ assert.ShouldEqual Label ⟨"blue", "violet", "blue"⟩}
+  }
+  {
+    description ⇐ "Minimum possible value"
+    Test ⇐ {𝕊 ·: ⟨0, "ohms"⟩ assert.ShouldEqual Label ⟨"black", "black", "black"⟩}
+  }
+  {
+    description ⇐ "Maximum possible value"
+    Test ⇐ {𝕊 ·: ⟨99, "gigaohms"⟩ assert.ShouldEqual Label ⟨"white", "white", "white"⟩}
+  }
+  {
+    description ⇐ "First two colors make an invalid octal number"
+    Test ⇐ {𝕊 ·: ⟨8, "ohms"⟩ assert.ShouldEqual Label ⟨"black", "grey", "black"⟩}
+  }
+  {
+    description ⇐ "Ignore extra colors"
+    Test ⇐ {𝕊 ·: ⟨650, "kiloohms"⟩ assert.ShouldEqual Label ⟨"blue", "green", "yellow", "orange"⟩}
+  }
+⟩

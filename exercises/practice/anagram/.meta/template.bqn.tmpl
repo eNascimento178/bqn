@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Find_anagrams⟩ ← •Import "anagram.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "subject" }} Find_anagrams {{ Lit t.In "candidates" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "subject" }} Find_anagrams {{ Lit t.In "candidates" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

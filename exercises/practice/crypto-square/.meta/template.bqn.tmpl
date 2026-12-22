@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Ciphertext⟩ ← •Import "crypto_square.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Ciphertext {{ Lit t.In "plaintext" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Ciphertext {{ Lit t.In "plaintext" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

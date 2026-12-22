@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Encode, Decode⟩ ← •Import "affine_cipher.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.long }}
 {% if t.error %}
-{{ t.long }} ! {{ Lit 1⊏t.In "key" }} 0∘{{ Name t.property }}⎊1 {{ Lit t.In "phrase" }}
+    Test ⇐ {𝕊 ·: {{ Lit 1⊏t.In "key" }} {{ Name t.property }} assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "phrase" }}}
 {% else %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit 1⊏t.In "key" }} {{ Name t.property }} {{ Lit t.In "phrase" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit 1⊏t.In "key" }} {{ Name t.property }} {{ Lit t.In "phrase" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

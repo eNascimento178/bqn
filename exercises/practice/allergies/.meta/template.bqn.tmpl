@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Allergic_to, List⟩ ← •Import "allergies.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.long }}
 {% if t.property≡"list" %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ List {{ Lit t.In "score" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual List {{ Lit t.In "score" }}}
 {% else %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "score" }} Allergic_to {{ Lit t.In "item" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "score" }} Allergic_to {{ Lit t.In "item" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

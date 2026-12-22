@@ -1,8 +1,21 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Color_code, Colors⟩ ← •Import "resistor_color.bqn"
 
-"Black"  ! 0 ≡ Color_code "black"
-"White"  ! 9 ≡ Color_code "white"
-"Orange" ! 3 ≡ Color_code "orange"
-"Colors" ! ⟨"black", "brown", "red", "orange", "yellow", "green", "blue", "violet", "grey", "white"⟩ ≡ Colors @
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "Black"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Color_code "black"}
+  }
+  {
+    description ⇐ "White"
+    Test ⇐ {𝕊 ·: 9 assert.ShouldEqual Color_code "white"}
+  }
+  {
+    description ⇐ "Orange"
+    Test ⇐ {𝕊 ·: 3 assert.ShouldEqual Color_code "orange"}
+  }
+  {
+    description ⇐ "Colors"
+    Test ⇐ {𝕊 ·: ⟨"black", "brown", "red", "orange", "yellow", "green", "blue", "violet", "grey", "white"⟩ assert.ShouldEqual Colors @}
+  }
+⟩

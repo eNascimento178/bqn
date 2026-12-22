@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Flatten⟩ ← •Import "flatten_array.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Flatten {{ Lit t.In "array" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Flatten {{ Lit t.In "array" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

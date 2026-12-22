@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Encode, Decode⟩ ← •Import "run_length_encoding.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.long }}
 {% if t.property≡"consistency" %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ Decode Encode {{ Lit t.In "string" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Decode Encode {{ Lit t.In "string" }}}
 {% else %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} {{ Lit t.In "string" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Name t.property }} {{ Lit t.In "string" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

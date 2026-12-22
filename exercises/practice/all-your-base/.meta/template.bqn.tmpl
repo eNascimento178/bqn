@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Rebase⟩ ← •Import "all_your_base.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! 0∘Rebase⎊1 ⟨{{ Lit t.In "inputBase" }}, {{ Lit t.In "digits" }}, {{ Lit t.In "outputBase" }}⟩
+    Test ⇐ {𝕊 ·: Rebase assert._shouldFailWith_ {{ t.message }} ⟨{{ Lit t.In "inputBase" }}, {{ Lit t.In "digits" }}, {{ Lit t.In "outputBase" }}⟩}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Rebase ⟨{{ Lit t.In "inputBase" }}, {{ Lit t.In "digits" }}, {{ Lit t.In "outputBase" }}⟩
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Rebase ⟨{{ Lit t.In "inputBase" }}, {{ Lit t.In "digits" }}, {{ Lit t.In "outputBase" }}⟩}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

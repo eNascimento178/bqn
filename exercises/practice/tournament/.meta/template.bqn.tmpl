@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Tally⟩ ← •Import "tournament.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Tally {{ Lit t.In "rows" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Tally {{ Lit t.In "rows" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

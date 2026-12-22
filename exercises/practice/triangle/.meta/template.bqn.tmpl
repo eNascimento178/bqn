@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Equilateral, Isosceles, Scalene⟩ ← •Import "triangle.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} {{ Lit t.In "sides" }}
+  {
+    description ⇐ {{ t.long }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Name t.property }} {{ Lit t.In "sides" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

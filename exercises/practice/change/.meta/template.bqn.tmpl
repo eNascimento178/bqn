@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Find_fewest_coins⟩ ← •Import "change.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! {{ Lit t.In "coins" }} 0∘Find_fewest_coins⎊1 {{ Lit t.In "target" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.In "coins" }} Find_fewest_coins assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "target" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "coins" }} Find_fewest_coins {{ Lit t.In "target" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "coins" }} Find_fewest_coins {{ Lit t.In "target" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

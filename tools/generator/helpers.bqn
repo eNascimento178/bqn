@@ -1,5 +1,5 @@
 # Functions every template can call: they write BQN values as source text.
-⟨Str, Lit, Quote, Rows, Name, True⟩⇐
+⟨Str, Lit, Quote, Rows, Table, Name, True⟩⇐
 
 IsStr ← {1=•Type 𝕩 ? 0 ; 1≠=𝕩 ? 0 ; ∧´2=•Type¨1⊸↑⎊⋈⍟(0=≠)𝕩}⎊0
 Join ← {1↓∾𝕨⊸∾¨𝕩}
@@ -36,6 +36,11 @@ Lit ← {
 
 # A list of equal-length rows as a table: >⟨1‿0, 0‿1⟩
 Rows ← {0=≠𝕩 ? "0‿0⥊0" ; ∾⟨">",Lit 𝕩⟩}
+
+# A list of equal-length rows as a table on several lines, for a field of a test:
+# "[", then each row on its own line with six spaces before it, then "]" with four.
+# An empty list is 0‿0⥊0
+Table ← {0=≠𝕩 ? "0‿0⥊0" ; ∾⟨"[",∾{∾⟨@+10,"      ",Lit 𝕩⟩}¨𝕩,@+10,"    ]"⟩}
 
 # leapYear → Leap_year
 Name ← {𝕊 p: upper ← (p≥'A')∧p≤'Z' ⋄ Up ← -⟜32 ⋄ Up⌾⊑ ∾upper {𝕨 ? "_"∾⋈𝕩+32 ; ⋈𝕩}¨ p}

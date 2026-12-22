@@ -6,7 +6,9 @@ Clean ⇐ {
   "must not be greater than 11 digits" ! 11≥≠d
   "11 digits must start with 1" ! (10=≠d)∨'1'=⊑d
   d ↩ ¯10↑d
-  "area code cannot start with zero or one" ! '1'<⊑d
-  "exchange code cannot start with zero or one" ! '1'<3⊑d
+  "area code cannot start with zero" ! '0'≠⊑d
+  "area code cannot start with one" ! '1'≠⊑d
+  "exchange code cannot start with zero" ! '0'≠3⊑d
+  "exchange code cannot start with one" ! '1'≠3⊑d
   d
 }

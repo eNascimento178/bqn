@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Plants⟩ ← •Import "kindergarten_garden.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "diagram" }} Plants {{ Lit t.In "student" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "diagram" }} Plants {{ Lit t.In "student" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

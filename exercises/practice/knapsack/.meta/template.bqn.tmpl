@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Maximum_value⟩ ← •Import "knapsack.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "maximumWeight" }} Maximum_value {{ Lit 1⊸⊏¨t.In "items" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "maximumWeight" }} Maximum_value {{ Lit 1⊸⊏¨t.In "items" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

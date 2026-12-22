@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Transform⟩ ← •Import "etl.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit {(⍋⊏𝕩)⊏⎉1 𝕩} t.expected }} ≡ Transform {{ Lit {(•ParseFloat¨⊏𝕩)⋈¨1⊏𝕩} t.In "legacy" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit {(⍋⊏𝕩)⊏⎉1 𝕩} t.expected }} assert.ShouldEqual Transform {{ Lit {(•ParseFloat¨⊏𝕩)⋈¨1⊏𝕩} t.In "legacy" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

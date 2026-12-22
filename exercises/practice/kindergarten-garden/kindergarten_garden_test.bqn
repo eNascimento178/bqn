@@ -1,21 +1,73 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Plants⟩ ← •Import "kindergarten_garden.bqn"
 
-"garden with single student"                   ! ⟨"radishes", "clover", "grass", "grass"⟩ ≡ ("RC"∾(@+⟨10⟩)∾"GG") Plants "Alice"
-"different garden with single student"         ! ⟨"violets", "clover", "radishes", "clover"⟩ ≡ ("VC"∾(@+⟨10⟩)∾"RC") Plants "Alice"
-"garden with two students"                     ! ⟨"clover", "grass", "radishes", "clover"⟩ ≡ ("VVCG"∾(@+⟨10⟩)∾"VVRC") Plants "Bob"
-"second student's garden"                      ! ⟨"clover", "clover", "clover", "clover"⟩ ≡ ("VVCCGG"∾(@+⟨10⟩)∾"VVCCGG") Plants "Bob"
-"third student's garden"                       ! ⟨"grass", "grass", "grass", "grass"⟩ ≡ ("VVCCGG"∾(@+⟨10⟩)∾"VVCCGG") Plants "Charlie"
-"for Alice, first student's garden"            ! ⟨"violets", "radishes", "violets", "radishes"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Alice"
-"for Bob, second student's garden"             ! ⟨"clover", "grass", "clover", "clover"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Bob"
-"for Charlie"                                  ! ⟨"violets", "violets", "clover", "grass"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Charlie"
-"for David"                                    ! ⟨"radishes", "violets", "clover", "radishes"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "David"
-"for Eve"                                      ! ⟨"clover", "grass", "radishes", "grass"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Eve"
-"for Fred"                                     ! ⟨"grass", "clover", "violets", "clover"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Fred"
-"for Ginny"                                    ! ⟨"clover", "grass", "grass", "clover"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Ginny"
-"for Harriet"                                  ! ⟨"violets", "radishes", "radishes", "violets"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Harriet"
-"for Ileana"                                   ! ⟨"grass", "clover", "violets", "clover"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Ileana"
-"for Joseph"                                   ! ⟨"violets", "clover", "violets", "grass"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Joseph"
-"for Kincaid, second to last student's garden" ! ⟨"grass", "clover", "clover", "grass"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Kincaid"
-"for Larry, last student's garden"             ! ⟨"grass", "violets", "clover", "violets"⟩ ≡ ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Larry"
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "garden with single student"
+    Test ⇐ {𝕊 ·: ⟨"radishes", "clover", "grass", "grass"⟩ assert.ShouldEqual ("RC"∾(@+⟨10⟩)∾"GG") Plants "Alice"}
+  }
+  {
+    description ⇐ "different garden with single student"
+    Test ⇐ {𝕊 ·: ⟨"violets", "clover", "radishes", "clover"⟩ assert.ShouldEqual ("VC"∾(@+⟨10⟩)∾"RC") Plants "Alice"}
+  }
+  {
+    description ⇐ "garden with two students"
+    Test ⇐ {𝕊 ·: ⟨"clover", "grass", "radishes", "clover"⟩ assert.ShouldEqual ("VVCG"∾(@+⟨10⟩)∾"VVRC") Plants "Bob"}
+  }
+  {
+    description ⇐ "second student's garden"
+    Test ⇐ {𝕊 ·: ⟨"clover", "clover", "clover", "clover"⟩ assert.ShouldEqual ("VVCCGG"∾(@+⟨10⟩)∾"VVCCGG") Plants "Bob"}
+  }
+  {
+    description ⇐ "third student's garden"
+    Test ⇐ {𝕊 ·: ⟨"grass", "grass", "grass", "grass"⟩ assert.ShouldEqual ("VVCCGG"∾(@+⟨10⟩)∾"VVCCGG") Plants "Charlie"}
+  }
+  {
+    description ⇐ "for Alice, first student's garden"
+    Test ⇐ {𝕊 ·: ⟨"violets", "radishes", "violets", "radishes"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Alice"}
+  }
+  {
+    description ⇐ "for Bob, second student's garden"
+    Test ⇐ {𝕊 ·: ⟨"clover", "grass", "clover", "clover"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Bob"}
+  }
+  {
+    description ⇐ "for Charlie"
+    Test ⇐ {𝕊 ·: ⟨"violets", "violets", "clover", "grass"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Charlie"}
+  }
+  {
+    description ⇐ "for David"
+    Test ⇐ {𝕊 ·: ⟨"radishes", "violets", "clover", "radishes"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "David"}
+  }
+  {
+    description ⇐ "for Eve"
+    Test ⇐ {𝕊 ·: ⟨"clover", "grass", "radishes", "grass"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Eve"}
+  }
+  {
+    description ⇐ "for Fred"
+    Test ⇐ {𝕊 ·: ⟨"grass", "clover", "violets", "clover"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Fred"}
+  }
+  {
+    description ⇐ "for Ginny"
+    Test ⇐ {𝕊 ·: ⟨"clover", "grass", "grass", "clover"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Ginny"}
+  }
+  {
+    description ⇐ "for Harriet"
+    Test ⇐ {𝕊 ·: ⟨"violets", "radishes", "radishes", "violets"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Harriet"}
+  }
+  {
+    description ⇐ "for Ileana"
+    Test ⇐ {𝕊 ·: ⟨"grass", "clover", "violets", "clover"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Ileana"}
+  }
+  {
+    description ⇐ "for Joseph"
+    Test ⇐ {𝕊 ·: ⟨"violets", "clover", "violets", "grass"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Joseph"}
+  }
+  {
+    description ⇐ "for Kincaid, second to last student's garden"
+    Test ⇐ {𝕊 ·: ⟨"grass", "clover", "clover", "grass"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Kincaid"}
+  }
+  {
+    description ⇐ "for Larry, last student's garden"
+    Test ⇐ {𝕊 ·: ⟨"grass", "violets", "clover", "violets"⟩ assert.ShouldEqual ("VRCGVVRVCGGCCGVRGCVCGCGV"∾(@+⟨10⟩)∾"VRCCCGCRRGVCGCRVVCVGCGCV") Plants "Larry"}
+  }
+⟩

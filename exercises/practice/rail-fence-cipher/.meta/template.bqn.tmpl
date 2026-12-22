@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Encode, Decode⟩ ← •Import "rail_fence_cipher.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "msg" }} {{ Name t.property }} {{ Lit t.In "rails" }}
+  {
+    description ⇐ {{ t.long }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "msg" }} {{ Name t.property }} {{ Lit t.In "rails" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

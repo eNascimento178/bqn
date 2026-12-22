@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Rectangles⟩ ← •Import "rectangles.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Rectangles {{ Lit t.In "strings" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Rectangles {{ Lit t.In "strings" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

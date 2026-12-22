@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Score⟩ ← •Import "yacht.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "dice" }} Score {{ Lit t.In "category" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "dice" }} Score {{ Lit t.In "category" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

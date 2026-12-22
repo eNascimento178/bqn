@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Prime⟩ ← •Import "nth_prime.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! 0∘Prime⎊1 {{ Lit t.In "number" }}
+    Test ⇐ {𝕊 ·: Prime assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "number" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Prime {{ Lit t.In "number" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Prime {{ Lit t.In "number" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

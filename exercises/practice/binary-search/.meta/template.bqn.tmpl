@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Find⟩ ← •Import "binary_search.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! {{ Lit t.In "array" }} 0∘Find⎊1 {{ Lit t.In "value" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.In "array" }} Find assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "value" }}}
 {% else %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "array" }} Find {{ Lit t.In "value" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "array" }} Find {{ Lit t.In "value" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

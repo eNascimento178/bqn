@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Egg_count⟩ ← •Import "eliuds_eggs.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Egg_count {{ Lit t.In "number" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Egg_count {{ Lit t.In "number" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

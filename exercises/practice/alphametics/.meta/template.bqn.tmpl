@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Solve⟩ ← •Import "alphametics.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit {(<"null")≡𝕩 ? ⟨⟩ ; (⍋⊏𝕩)⊏⎉1 𝕩} t.expected }} ≡ Solve {{ Lit t.In "puzzle" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit {(<"null")≡𝕩 ? ⟨⟩ ; (⍋⊏𝕩)⊏⎉1 𝕩} t.expected }} assert.ShouldEqual Solve {{ Lit t.In "puzzle" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

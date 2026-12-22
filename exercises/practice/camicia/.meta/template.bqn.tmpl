@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Simulate_game⟩ ← •Import "camicia.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit 1⊏t.expected }} ≡ {{ Lit t.In "playerA" }} Simulate_game {{ Lit t.In "playerB" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit 1⊏t.expected }} assert.ShouldEqual {{ Lit t.In "playerA" }} Simulate_game {{ Lit t.In "playerB" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

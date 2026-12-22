@@ -1,25 +1,89 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Equilateral, Isosceles, Scalene⟩ ← •Import "triangle.bqn"
 
-"equilateral: all sides are equal"                    ! 1 ≡ Equilateral 2‿2‿2
-"equilateral: any side is unequal"                    ! 0 ≡ Equilateral 2‿3‿2
-"equilateral: no sides are equal"                     ! 0 ≡ Equilateral 5‿4‿6
-"equilateral: all zero sides is not a triangle"       ! 0 ≡ Equilateral 0‿0‿0
-"equilateral: sides may be floats"                    ! 1 ≡ Equilateral 0.5‿0.5‿0.5
-"isosceles: last two sides are equal"                 ! 1 ≡ Isosceles 3‿4‿4
-"isosceles: first two sides are equal"                ! 1 ≡ Isosceles 4‿4‿3
-"isosceles: first and last sides are equal"           ! 1 ≡ Isosceles 4‿3‿4
-"isosceles: equilateral triangles are also isosceles" ! 1 ≡ Isosceles 4‿4‿4
-"isosceles: no sides are equal"                       ! 0 ≡ Isosceles 2‿3‿4
-"isosceles: first triangle inequality violation"      ! 0 ≡ Isosceles 1‿1‿3
-"isosceles: second triangle inequality violation"     ! 0 ≡ Isosceles 1‿3‿1
-"isosceles: third triangle inequality violation"      ! 0 ≡ Isosceles 3‿1‿1
-"isosceles: sides may be floats"                      ! 1 ≡ Isosceles 0.5‿0.4‿0.5
-"scalene: no sides are equal"                         ! 1 ≡ Scalene 5‿4‿6
-"scalene: all sides are equal"                        ! 0 ≡ Scalene 4‿4‿4
-"scalene: first and second sides are equal"           ! 0 ≡ Scalene 4‿4‿3
-"scalene: first and third sides are equal"            ! 0 ≡ Scalene 3‿4‿3
-"scalene: second and third sides are equal"           ! 0 ≡ Scalene 4‿3‿3
-"scalene: may not violate triangle inequality"        ! 0 ≡ Scalene 7‿3‿2
-"scalene: sides may be floats"                        ! 1 ≡ Scalene 0.5‿0.4‿0.6
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "equilateral: all sides are equal"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Equilateral 2‿2‿2}
+  }
+  {
+    description ⇐ "equilateral: any side is unequal"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Equilateral 2‿3‿2}
+  }
+  {
+    description ⇐ "equilateral: no sides are equal"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Equilateral 5‿4‿6}
+  }
+  {
+    description ⇐ "equilateral: all zero sides is not a triangle"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Equilateral 0‿0‿0}
+  }
+  {
+    description ⇐ "equilateral: sides may be floats"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Equilateral 0.5‿0.5‿0.5}
+  }
+  {
+    description ⇐ "isosceles: last two sides are equal"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Isosceles 3‿4‿4}
+  }
+  {
+    description ⇐ "isosceles: first two sides are equal"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Isosceles 4‿4‿3}
+  }
+  {
+    description ⇐ "isosceles: first and last sides are equal"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Isosceles 4‿3‿4}
+  }
+  {
+    description ⇐ "isosceles: equilateral triangles are also isosceles"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Isosceles 4‿4‿4}
+  }
+  {
+    description ⇐ "isosceles: no sides are equal"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Isosceles 2‿3‿4}
+  }
+  {
+    description ⇐ "isosceles: first triangle inequality violation"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Isosceles 1‿1‿3}
+  }
+  {
+    description ⇐ "isosceles: second triangle inequality violation"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Isosceles 1‿3‿1}
+  }
+  {
+    description ⇐ "isosceles: third triangle inequality violation"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Isosceles 3‿1‿1}
+  }
+  {
+    description ⇐ "isosceles: sides may be floats"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Isosceles 0.5‿0.4‿0.5}
+  }
+  {
+    description ⇐ "scalene: no sides are equal"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Scalene 5‿4‿6}
+  }
+  {
+    description ⇐ "scalene: all sides are equal"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Scalene 4‿4‿4}
+  }
+  {
+    description ⇐ "scalene: first and second sides are equal"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Scalene 4‿4‿3}
+  }
+  {
+    description ⇐ "scalene: first and third sides are equal"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Scalene 3‿4‿3}
+  }
+  {
+    description ⇐ "scalene: second and third sides are equal"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Scalene 4‿3‿3}
+  }
+  {
+    description ⇐ "scalene: may not violate triangle inequality"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Scalene 7‿3‿2}
+  }
+  {
+    description ⇐ "scalene: sides may be floats"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Scalene 0.5‿0.4‿0.6}
+  }
+⟩

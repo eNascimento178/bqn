@@ -1,7 +1,11 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Sublist⟩ ← •Import "sublist.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "listOne" }} Sublist {{ Lit t.In "listTwo" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "listOne" }} Sublist {{ Lit t.In "listTwo" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩

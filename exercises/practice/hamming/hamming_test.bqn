@@ -1,13 +1,43 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Distance⟩ ← •Import "hamming.bqn"
 
-"empty strands"                   ! 0 ≡ "" Distance ""
-"single letter identical strands" ! 0 ≡ "A" Distance "A"
-"single letter different strands" ! 1 ≡ "G" Distance "T"
-"long identical strands"          ! 0 ≡ "GGACTGAAATCTG" Distance "GGACTGAAATCTG"
-"long different strands"          ! 9 ≡ "GGACGGATTCTG" Distance "AGGACGGATTCT"
-"disallow first strand longer"    ! "AATG" 0∘Distance⎊1 "AAA"
-"disallow second strand longer"   ! "ATA" 0∘Distance⎊1 "AGTG"
-"disallow empty first strand"     ! "" 0∘Distance⎊1 "G"
-"disallow empty second strand"    ! "G" 0∘Distance⎊1 ""
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "empty strands"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual "" Distance ""}
+  }
+  {
+    description ⇐ "single letter identical strands"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual "A" Distance "A"}
+  }
+  {
+    description ⇐ "single letter different strands"
+    Test ⇐ {𝕊 ·: 1 assert.ShouldEqual "G" Distance "T"}
+  }
+  {
+    description ⇐ "long identical strands"
+    args ⇐ {strand1 ⇐ "GGACTGAAATCTG", strand2 ⇐ "GGACTGAAATCTG"}
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual args.strand1 Distance args.strand2}
+  }
+  {
+    description ⇐ "long different strands"
+    args ⇐ {strand1 ⇐ "GGACGGATTCTG", strand2 ⇐ "AGGACGGATTCT"}
+    Test ⇐ {𝕊 ·: 9 assert.ShouldEqual args.strand1 Distance args.strand2}
+  }
+  {
+    description ⇐ "disallow first strand longer"
+    Test ⇐ {𝕊 ·: "AATG" Distance assert._shouldFailWith_ "strands must be of equal length" "AAA"}
+  }
+  {
+    description ⇐ "disallow second strand longer"
+    Test ⇐ {𝕊 ·: "ATA" Distance assert._shouldFailWith_ "strands must be of equal length" "AGTG"}
+  }
+  {
+    description ⇐ "disallow empty first strand"
+    Test ⇐ {𝕊 ·: "" Distance assert._shouldFailWith_ "strands must be of equal length" "G"}
+  }
+  {
+    description ⇐ "disallow empty second strand"
+    Test ⇐ {𝕊 ·: "G" Distance assert._shouldFailWith_ "strands must be of equal length" ""}
+  }
+⟩

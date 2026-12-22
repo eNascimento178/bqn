@@ -1,11 +1,15 @@
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Age⟩ ← •Import "space_age.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
 {% if t.error %}
-{{ t.desc }} ! {{ Lit t.In "planet" }} 0∘Age⎊1 {{ Lit t.In "seconds" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.In "planet" }} Age assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "seconds" }}}
 {% else %}
-{{ t.desc }} ! 0.01 > | {{ Lit t.expected }} - {{ Lit t.In "planet" }} Age {{ Lit t.In "seconds" }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} 0.01 assert._shouldEqualWithin {{ Lit t.In "planet" }} Age {{ Lit t.In "seconds" }}}
 {% end %}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩
