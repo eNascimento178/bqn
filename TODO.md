@@ -11,6 +11,7 @@ Made by Claude Code on 15 December 2026, for review, and extended on 22 December
 | 113 practice exercises | every example solution passes its tests, and every stub fails them |
 | 15 concepts | documents only, as in the J track: there are no concept exercises |
 | Test generator | writes all the test files; `leap` comes out identical to the hand-written one |
+| Test format | the suites of [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism), as the [test runner](https://github.com/exercism/bqn-test-runner) expects them (see "Test files") |
 
 The first commit of the branch is a copy of the uncommitted work that was on `main`: `leap`, the test format, `bin/test` and this file.
 `main` itself was not changed.
@@ -18,9 +19,9 @@ The first commit of the branch is a copy of the uncommitted work that was on `ma
 ### How to check it
 
 ```
-./bin/test                                  # all exercises: example solutions against the tests
+./bin/test                                  # all exercises: stubs fail every test, example solutions pass them all
 ./bin/test luhn                             # one exercise
-bqn exercises/practice/luhn/luhn_test.bqn   # the stub, as a student sees it
+cd exercises/practice/luhn && bqn ../../unittest.bqn luhn_test.bqn   # the stub, as a student sees it
 bqn bin/test_generator.bqn --check          # are the test files what the generator writes?
 bqn tools/generator/template_test.bqn       # the template engine
 ```
@@ -45,7 +46,7 @@ Each one has a stub, an example solution, a template, the generated tests and an
 | [Darts](exercises/practice/darts) | 2 | `x Score y` | booleans | numbers, folds |  |
 | [ETL](exercises/practice/etl) | 2 | `Transform legacy` | mapping | characters | No maps: both formats are lists of pairs, and the result is sorted by letter. |
 | [Grains](exercises/practice/grains) | 2 | `Square n`, `Total @` | numbers, errors | folds | Error cases. The total is rounded to 2⋆64, because numbers are doubles. |
-| [Hamming](exercises/practice/hamming) | 2 | `strand1 Distance strand2` | booleans, folds | characters | Error cases. No check is needed: `≠` fails on different lengths. |
+| [Hamming](exercises/practice/hamming) | 2 | `strand1 Distance strand2` | booleans, folds | characters | Error cases. The tests check the message, so the example checks the lengths with `!`. |
 | [Isogram](exercises/practice/isogram) | 2 | `Is_isogram phrase` | searching, selection | characters, folds | Monadic `∊`. |
 | [Line Up](exercises/practice/line-up) | 2 | `name Format number` | characters | numbers |  |
 | [Nucleotide Count](exercises/practice/nucleotide-count) | 2 | `Nucleotide_counts strand` | cells, errors | characters, mapping | Returns the four counts as a list in the order A, C, G, T, not a map. Error case. |
@@ -68,7 +69,7 @@ Each one has a stub, an example solution, a template, the generated tests and an
 | [Clock](exercises/practice/clock) | 3 | `Create hour‿minute`, `hour‿minute Add value`, `hour‿minute Subtract value`, `clock1 Equal clock2` | numbers | characters | No objects: a clock is `hour‿minute`. |
 | [Collatz Conjecture](exercises/practice/collatz-conjecture) | 3 | `Steps n` | conditionals, errors | blocks | Recursion with a case header. Error cases. |
 | [Custom Set](exercises/practice/custom-set) | 3 | `Empty set`, `set Contains element`, `set1 Subset set2`, `set1 Disjoint set2`, `set1 Equal set2`, `set Add element`, `set1 Intersection set2`, `set1 Difference set2`, `set1 Union set2` | searching, trains |  | A set is a list; the results that are sets are compared sorted. |
-| [D&D Character](exercises/practice/dnd-character) | 3 | `Modifier score`, `Ability @`, `Character @` | numbers | folds | Random results are checked by their properties. Two cases are left out: BQN values can't change. |
+| [D&D Character](exercises/practice/dnd-character) | 3 | `Modifier score`, `Ability @`, `Character @` | numbers | folds | Random results are checked by their properties. `Character` returns a namespace, as in the test runner's example. Two cases are left out: BQN values can't change. |
 | [Diamond](exercises/practice/diamond) | 3 | `Rows letter` | mapping | characters |  |
 | [Flatten Array](exercises/practice/flatten-array) | 3 | `Flatten array` | blocks, arrays |  | A null value is `@`. |
 | [Grade School](exercises/practice/grade-school) | 3 | `Add students`, `Roster students`, `students Grade desiredGrade` | grouping | searching | No school object: each function takes all the `name‿grade` pairs added, in order. One case is left out: its expected value is neither the roster nor a grade. |
@@ -142,7 +143,7 @@ Each one has a stub, an example solution, a template, the generated tests and an
 | [Word Search](exercises/practice/word-search) | 6 | `grid Search wordsToSearchFor` | mapping | selection | Positions are `row‿column` from 1; `⟨⟩` when a word is not found. |
 | [Forth](exercises/practice/forth) | 7 | `Evaluate instructions` |  | blocks, errors | User-defined words are kept in a list of pairs while the program runs. Error cases. |
 | [Poker](exercises/practice/poker) | 7 | `Best_hands hands` | grouping, trains |  |  |
-| [POV](exercises/practice/pov) | 7 | `tree From_pov from`, `tree Path_to from‿to` |  | blocks, conditionals | A tree is `label‿children`. The tests sort the children, so their order doesn't matter. Error cases. |
+| [POV](exercises/practice/pov) | 7 | `tree From_pov from`, `tree Path_to from‿to` |  | blocks, conditionals | A tree is `label‿children`. The tests sort the children, so their order doesn't matter. Error cases: the canonical data has no messages, so the tests use those of other tracks, "Tree could not be reoriented" and "No path found". |
 | [Zebra Puzzle](exercises/practice/zebra-puzzle) | 7 | `Drinks_water @`, `Owns_zebra @` | mapping | selection | Both functions ignore their argument; the answer must be searched, not written by hand. |
 | [Alphametics](exercises/practice/alphametics) | 8 | `Solve puzzle` |  | searching, conditionals | No maps: a list of `letter‿digit` pairs sorted by letter, or `⟨⟩` when there is no solution. |
 
@@ -216,15 +217,16 @@ Differences from the J generator:
 
 - `for`, `if`, `else` and `end` are tags of the template language, because BQN has no such statements.
 - It can write all exercises at once, and `--check` can be used in CI.
-- Error cases become `0∘F⎊1` lines, as described under "Test files".
+- Error cases check the canonical message with `assert._shouldFailWith_`, as described under "Test files".
+- It checks that the file has the layout the test runner reads the code of each test from (see "Test files").
 - The JSON parser is a copy of bqn-libs' `json.bqn`.
-- `Quote` writes control characters as `@+n` (`("a"∾(@+⟨10⟩)∾"b")`), so that every test stays on one line.
+- `Quote` writes control characters as `@+n` (`("a"∾(@+⟨10⟩)∾"b")`), so that a string stays on one line.
 
 ### To decide
 
 - [ ] Names that follow the property literally are sometimes poor (`Convert`, `Valid`, `Score`). Keep the rule, or choose better names?
 - [ ] `nucleotide-count` returns four numbers instead of the `key‿value` pairs of the mapping table below.
-- [ ] Long boards make long lines in `game-of-life`. The "one test per line" rule is kept for the test runner.
+- [x] Long boards made long lines in `game-of-life`. With the suite format, the boards are fields of the test, one row per line, as in the test runner's example.
 - [x] `authors`: `eNascimento178` stays in the concepts, because this branch won't be merged into the final track.
 - [ ] Concept exercises: none were written. They are needed before the concepts can unlock anything.
 
@@ -232,13 +234,14 @@ Differences from the J generator:
 
 - **Track repo:** the setup is from Sept 2022, and the last real change was in Jan 2023 (razetime). Since then only bots and Exercism staff have committed.
 - **Exercises:** `hello-world` (fixed), `leap` and the 113 listed above, all in the format below.
+- **Test runner** ([bqn-test-runner](https://github.com/exercism/bqn-test-runner)): the local version runs suites of BQN-unittest and writes version 2 results, with the `test_code` of each test. Every exercise of this branch was run through it (example: pass, stub: fail).
 - **Test runner** ([exercism/bqn-test-runner](https://github.com/exercism/bqn-test-runner)): still the template, apart from a Dockerfile. In Sept 2026 Exercism turned off its automated dependency updates because the repo is inactive.
 - **Contributions are paused** (`pause-community-contributions.yml`). Talk to Exercism on the forum before starting work.
 
 ## Track repo
 
 - [x] **Fix the example solution.** [`.meta/example.bqn`](exercises/practice/hello-world/.meta/example.bqn) assigned a string to the function name `Hello_world`, so CBQN stopped at its first line with "Role of the two sides in assignment must match". It was never updated when the stub became a function. Now `Hello_world ⇐ {𝕊: "Hello, World!"}`.
-- [x] **Delete `unit.bqn`.** Nothing uses it, the tests use plain `!` lines instead (see below), and it doesn't parse (CBQN: "Double subjects"):
+- [x] **Delete `unit.bqn`.** Nothing uses it (the tests now use BQN-unittest, see below), and it doesn't parse (CBQN: "Double subjects"):
   - In `_assert_eq_`, `"Got: "(•Repr fr)∾…` puts two subjects side by side.
   - In `_must_fail`, `{•Show "Test passed", p↩1}` is an immediate block. It runs while the operands are evaluated, before `𝔽` is called, so it always prints "Test passed" and sets `p` to 1.
   - The header `w 𝔽 _𝕣 x:` only accepts calls with a left argument, and `𝔽⎊… 𝕩` drops `w` anyway.
@@ -280,32 +283,46 @@ exercises/practice/<slug>/
 | three or more inputs, or no natural order | a list in `𝕩`, unpacked in the header (`𝕊 a‿b‿c:`), with the order written in `instructions.append.md` |
 | strings | always `"…"`, even for one character (`'A'` is a character atom) |
 | booleans | `0` and `1` |
-| `{"error": …}` | the solution raises with `!`; the test checks only that the call fails |
+| `{"error": …}` | the solution raises with `!` and the canonical message; the test checks the message |
 | unordered results | the test sorts with `∧` before comparing; maps become a list of `key‿value` pairs |
 | objects or state | the function returns a namespace |
 
 ### Test files
 
-Plain `!` lines, no helper library. Each test is one line, `"description" ! expected ≡ call`:
+The tests use [`exercises/unittest.bqn`](exercises/unittest.bqn), an unchanged copy of the test runner's `bin/unittest.bqn`, itself an unchanged copy of [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) at commit `8c9b760`.
+A test file imports it as `"../../unittest.bqn"`: from `exercises/practice/<slug>/` that is `exercises/unittest.bqn`, and the test runner puts its copy two folders above the solution in the same way.
+It exports its tests as `suite ⇐ ⟨…⟩`, one namespace for each test:
 
 ```bqn
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Distance⟩ ← •Import "hamming.bqn"
 
-"empty strands"                 ! 0 ≡ "" Distance ""
-"long different strands"        ! 9 ≡ "GGACGGATTCTG" Distance "AGGACGGATTCT"
-"disallow first strand longer"  ! "AATG" 0∘Distance⎊1 "AAT"
-
-•Out "All tests passed"
+suite ⇐ ⟨
+  {
+    description ⇐ "empty strands"
+    Test ⇐ {𝕊 ·: 0 assert.ShouldEqual "" Distance ""}
+  }
+  {
+    description ⇐ "disallow first strand longer"
+    Test ⇐ {𝕊 ·: "AATG" Distance assert._shouldFailWith_ "strands must be of equal length" "AAA"}
+  }
+⟩
 ```
 
-- **Description:** the left argument of `!`, taken from `tests.toml`. Leave out cases with `include = false`.
-- **Order:** expected on the left, call on the right.
-- **Error cases:** `F 0∘Fn⎊1 x` returns 1 if the call fails. It works with one or two arguments.
-- **Floats:** compare with a tolerance: `"desc" ! 1e¯9 > | 2.5 - Fn x`.
-- **One failure at a time:** the first failing `!` stops the run and CBQN exits with 1. That replaces skipped tests.
-- **Immediate blocks:** a block with no `𝕩`, `𝕨` or `𝕊` runs at once. Any block passed to `⎊` or used as a function needs a header or `𝕩`. Put this in `exercises/shared/.docs/tests.md`.
-- **The actual value isn't shown** on failure. Students can paste the call into the REPL. The runner adds it by rewriting the test file (see "Show the actual value" under the test runner).
-- **One ` ≡ ` per test line, with spaces around it**, so the runner can split expected from call.
+Run it from the exercise's folder with `bqn ../../unittest.bqn hamming_test.bqn`: it runs every test, prints a report and exits with 1 if one fails or gives an error.
+
+- **Layout:** each test is between a line `  {` and a line `  }`, with exactly two spaces, and its fields have four. The test runner takes each test's `test_code` from the text between them, because BQN can't show the source of a function. The generator checks this layout for every file it writes.
+- **Description:** from the canonical data, as listed in `tests.toml`. Leave out cases with `include = false`.
+- **Order:** expected on the left of the check, call on the right.
+- **Error cases:** `w F assert._shouldFailWith_ message x` (or without `w`) checks that the call fails with the canonical message. The example solutions raise it with `!`, and each exercise's `instructions.append.md` lists the messages.
+- **Floats:** `expected tolerance assert._shouldEqualWithin F x`.
+- **Random results and properties:** `1 assert.ShouldEqual <property>`, as in `dnd-character` and `simple-cipher`.
+- **Long values:** a test can have more fields than `description` and `Test`, such as the boards of `game-of-life` (`cells ⇐ [ … ]`, one row per line) or `args ⇐ {…}` in `hamming`. A `Test` can also take several lines, ending with `    }`.
+- **Immediate blocks:** a block with no `𝕩`, `𝕨` or `𝕊` runs at once, so `Test` has the header `𝕊 ·:`.
+- **Students** need `unittest.bqn` two folders above the exercise, which is the Exercism workspace for the CLI. [docs/TESTS.md](docs/TESTS.md) and `exercises/shared/.docs/tests.md` say how to get it.
+- [ ] Decide whether students should download `unittest.bqn` by hand (the docs link to the BQN-unittest commit), or whether the CLI can provide it. `files.editor` puts files next to the solution, not two folders above.
+
+The earlier format, before December 22, 2026, was one `"description" ! expected ≡ call` line for each test, stopping at the first failure. The notes below about stopping and about the runner were written for it.
 
 ### Stopping at the first failure in other tracks
 
@@ -338,13 +355,16 @@ Neither existing library is usable as it stands:
 | [razetime/bqn-unit](https://github.com/razetime/bqn-unit) (Jan 2023) | A sketch that can't load. `assert←0` and `Assert←{…}` are the same name, because names ignore case and underscores. `Assert` is missing a `;` between its cases. `_describe_` never pops its stack. It has no reporting and no exit code. |
 | [codereport/bqn-test](https://github.com/codereport/bqn-test) (Feb 2025) | Works for its author, but rewrites source text line by line by looking for `UnitTest`. It has no `⎊`, so one error aborts the file. It always exits with code 0, prints colour codes, and writes `_temp` into the working directory. |
 
-- [ ] Write a small harness of about 40 lines in bqn-libs' style (bare `!`, `_fails ← {0∘𝔽⎊1}`):
+- [x] Use [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) (`exercises/unittest.bqn`), which the test runner uses too. The plan was:
+  a small harness of about 40 lines in bqn-libs' style (bare `!`, `_fails ← {0∘𝔽⎊1}`):
   - a list of `name‿test` pairs, each run under `⎊` with `•CurrentError`;
   - print the actual value on failure (borrowed from bqn-test's "currently:");
   - a way to skip a test, and a check that a call fails;
   - `•Exit 1` if any test fails.
 
 ## Test runner (exercism/bqn-test-runner)
+
+Written for the old `!` format. The local `bqn-test-runner` now runs BQN-unittest suites (`bin/run.sh`, `bin/run.bqn`), so several items below are done there; see its own TODO.md.
 
 - [ ] **Fix the Dockerfile:**
   - Pin a CBQN tag (the latest is v0.12.0, from June 2026) instead of building HEAD.

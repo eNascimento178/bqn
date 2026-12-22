@@ -6,8 +6,18 @@ Exercism exercises in [BQN](https://mlochbaum.github.io/BQN/doc/index.html).
 
 ## Testing
 
-To test the exercises, run `./bin/test`.
-This command will iterate over all exercises and check to see if their exemplar/example implementation passes all the tests.
+To test the exercises, run `./bin/test` (it needs `bqn` and `jq`).
+This command will iterate over all exercises and check that the stub fails every test and that the exemplar/example implementation passes all the tests.
+
+The tests use the test framework [`exercises/unittest.bqn`](exercises/unittest.bqn), an unchanged copy of the [test runner](https://github.com/exercism/bqn-test-runner)'s `bin/unittest.bqn`, from [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) at commit `8c9b760`.
+A test file imports it as `"../../unittest.bqn"`, so one exercise's tests run with:
+
+```shell
+$ cd exercises/practice/leap
+$ bqn ../../unittest.bqn leap_test.bqn
+```
+
+See [docs/TESTS.md](docs/TESTS.md) for the format.
 
 ### Generating tests
 

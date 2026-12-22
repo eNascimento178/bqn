@@ -25,14 +25,29 @@ Only the cases listed in the exercise's `.meta/tests.toml` are used, without tho
 The template of an exercise is `.meta/template.bqn.tmpl`. This is the one of `leap`:
 
 ```
+⟨assert⟩ ← •Import "../../unittest.bqn"
 ⟨Leap_year⟩ ← •Import "leap.bqn"
 
+suite ⇐ ⟨
 {% for t in tests %}
-{{ t.desc }} ! {{ Lit t.expected }} ≡ Leap_year {{ Lit t.In "year" }}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Leap_year {{ Lit t.In "year" }}}
+  }
 {% end %}
-
-•Out "All tests passed"
+⟩
 ```
+
+The test file is a suite of [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) (`exercises/unittest.bqn`), as the test runner runs it.
+Error cases use `w F assert._shouldFailWith_ {{ t.message }} x`, and floats `expected tolerance assert._shouldEqualWithin F x`.
+
+### Layout
+
+The test runner takes the code of each test from the text of the file, so the generator refuses to write a file, with an error that names the exercise, unless:
+
+- each test is between a line `  {` and a line `  }`, with exactly two spaces before the bracket;
+- every line inside a test that is not empty has at least four spaces before it;
+- there is one test for each case in `tests.toml`, in order, and each has one `    description ⇐ ` line, with the description of its case (`t.desc` or `t.long`), and one `    Test ⇐ ` line.
 
 | Tag | Does |
 |---|---|
@@ -63,7 +78,7 @@ As in Jinja:
 
 | Field | Contains |
 |---|---|
-| `t.desc` | the description as a string literal, padded so that the `!` of all tests line up |
+| `t.desc` | the description as a string literal |
 | `t.long` | the same for `property: description`, for exercises whose descriptions repeat |
 | `t.description`, `t.property`, `t.uuid` | as in the canonical data |
 | `t.In "year"` | the input called `year` |
@@ -71,6 +86,7 @@ As in Jinja:
 | `t.expected` | the expected value |
 | `t.Out "A"` | one key of the expected value, when it is an object |
 | `t.error` | 1 if the test expects an error |
+| `t.message` | the error message as a string literal, `""` if there is none |
 | `t.order` | the number of the test, from 1 |
 
 ### Helpers
@@ -79,7 +95,8 @@ As in Jinja:
 |---|---|---|
 | `Lit` | the literal of a value | `Lit -3` writes `¯3`; `true` becomes `1`, `null` becomes `@` |
 | `Rows` | the literal of a list of rows, as a table | `>⟨1‿2, 4‿3⟩`, or `0‿0⥊0` when it is empty |
-| `Quote` | a string as a literal; control characters, such as tab and newline, become `@+n`, so a test stays on one line | `"say ""hi"""`, `("a"∾(@+⟨10⟩)∾"b")` |
+| `Table` | the same as a `[…]` table on several lines, for a field of a test: one row per line, six spaces in | `cells ⇐ {{ Table t.In "matrix" }}` |
+| `Quote` | a string as a literal; control characters, such as tab and newline, become `@+n`, so a string stays on one line | `"say ""hi"""`, `("a"∾(@+⟨10⟩)∾"b")` |
 | `Name` | a property as a function name | `isPangram` becomes `Is_pangram` |
 | `True` | 1 if a value is JSON's `true` | `{% if True t.expected %}` |
 
@@ -88,7 +105,7 @@ As in Jinja:
 | File | Role |
 |---|---|
 | `bin/test_generator.bqn` | the command line |
-| `generate.bqn` | reads the canonical data and `tests.toml`, and builds what a template sees |
+| `generate.bqn` | reads the canonical data and `tests.toml`, and builds what a template sees, and checks the layout of the file |
 | `helpers.bqn` | the helpers |
 | `template.bqn` | the template engine; it knows nothing about Exercism |
 | `template_test.bqn` | tests of the engine |
