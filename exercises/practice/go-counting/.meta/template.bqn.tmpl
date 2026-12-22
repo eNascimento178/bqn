@@ -1,0 +1,15 @@
+⟨Territory, Territories⟩ ← •Import "go_counting.bqn"
+
+{% for t in tests %}
+{% if t.property≡"territories" %}
+{{ t.desc }} ! {{ Lit ∧¨t.Out¨"territoryBlack"‿"territoryWhite"‿"territoryNone" }} ≡ Territories {{ Lit t.In "board" }}
+{% else %}
+{% if t.error %}
+{{ t.desc }} ! {{ Lit (t.In "x")‿(t.In "y") }} 0∘Territory⎊1 {{ Lit t.In "board" }}
+{% else %}
+{{ t.desc }} ! {{ Lit ⟨t.Out "owner", ∧t.Out "territory"⟩ }} ≡ {{ Lit (t.In "x")‿(t.In "y") }} Territory {{ Lit t.In "board" }}
+{% end %}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

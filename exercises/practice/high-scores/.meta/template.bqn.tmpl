@@ -1,0 +1,7 @@
+⟨Scores, Latest, Personal_best, Personal_top_three⟩ ← •Import "high_scores.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} {{ Lit t.In "scores" }}
+{% end %}
+
+•Out "All tests passed"

@@ -1,0 +1,11 @@
+⟨Add, Roster, Grade⟩ ← •Import "grade_school.bqn"
+
+{% for t in tests %}
+{% if t.property≡"grade" %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "students" }} Grade {{ Lit t.In "desiredGrade" }}
+{% else %}
+{{ t.long }} ! {{ Lit t.expected }} ≡ {{ Name t.property }} {{ Lit t.In "students" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"

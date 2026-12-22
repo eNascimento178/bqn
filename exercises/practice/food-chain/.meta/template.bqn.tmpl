@@ -1,0 +1,7 @@
+⟨Recite⟩ ← •Import "food_chain.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ {{ Lit t.In "startVerse" }} Recite {{ Lit t.In "endVerse" }}
+{% end %}
+
+•Out "All tests passed"

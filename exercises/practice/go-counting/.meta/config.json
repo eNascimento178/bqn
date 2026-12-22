@@ -1,0 +1,15 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "go_counting.bqn"
+    ],
+    "test": [
+      "go_counting_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ]
+  },
+  "blurb": "Count the scored points on a Go board."
+}

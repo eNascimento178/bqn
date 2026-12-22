@@ -1,0 +1,15 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "hangman.bqn"
+    ],
+    "test": [
+      "hangman_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ]
+  },
+  "blurb": "Implement the logic of the hangman game using functional reactive programming."
+}

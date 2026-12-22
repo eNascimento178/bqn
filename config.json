@@ -93,6 +93,28 @@
         "difficulty": 1
       },
       {
+        "slug": "eliuds-eggs",
+        "name": "Eliud's Eggs",
+        "uuid": "09c10907-f5fb-4035-bc00-a66e55e28f97",
+        "practices": [
+          "numbers",
+          "folds"
+        ],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "high-scores",
+        "name": "High Scores",
+        "uuid": "8d377002-8e8e-4ab4-9591-d2410db310d9",
+        "practices": [
+          "folds",
+          "grouping"
+        ],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
         "slug": "darts",
         "name": "Darts",
         "uuid": "e821bee4-bd38-4b78-9b42-adf5a5c149ea",
@@ -183,6 +205,17 @@
         "practices": [
           "searching",
           "booleans"
+        ],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "etl",
+        "name": "ETL",
+        "uuid": "2c0f4d70-1216-4193-aa35-249ef5483a18",
+        "practices": [
+          "mapping",
+          "characters"
         ],
         "prerequisites": [],
         "difficulty": 2
@@ -330,6 +363,39 @@
         "difficulty": 3
       },
       {
+        "slug": "flatten-array",
+        "name": "Flatten Array",
+        "uuid": "781c8341-903f-4ad9-a73f-47cb871f5e12",
+        "practices": [
+          "blocks",
+          "arrays"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "grade-school",
+        "name": "Grade School",
+        "uuid": "bc0c1010-d027-4fd3-87c8-8b278e594784",
+        "practices": [
+          "grouping",
+          "searching"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "house",
+        "name": "House",
+        "uuid": "1eef8b65-9187-4beb-b640-320769c71ac9",
+        "practices": [
+          "characters",
+          "arrays"
+        ],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
         "slug": "luhn",
         "name": "Luhn",
         "uuid": "3e5678f0-2424-458a-a7d0-556cb81c4c72",
@@ -400,6 +466,39 @@
         "practices": [
           "arrays",
           "cells"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "flower-field",
+        "name": "Flower Field",
+        "uuid": "4f4c9e47-72fe-4bc1-b4dc-9c3b339a81a1",
+        "practices": [
+          "cells",
+          "characters"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "food-chain",
+        "name": "Food Chain",
+        "uuid": "7869f090-bacf-461c-93fe-cf52eb3a2e6d",
+        "practices": [
+          "characters",
+          "conditionals"
+        ],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "hangman",
+        "name": "Hangman",
+        "uuid": "3ab423b8-5667-4ded-8fa2-f5cec9cb9e33",
+        "practices": [
+          "folds",
+          "conditionals"
         ],
         "prerequisites": [],
         "difficulty": 4
@@ -500,6 +599,28 @@
         ],
         "prerequisites": [],
         "difficulty": 6
+      },
+      {
+        "slug": "go-counting",
+        "name": "Go Counting",
+        "uuid": "3a1100ed-657e-495e-995b-10478e9dd1e1",
+        "practices": [
+          "cells",
+          "booleans"
+        ],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "forth",
+        "name": "Forth",
+        "uuid": "8d3f1c9d-4793-42b7-bb79-8103840eeada",
+        "practices": [
+          "blocks",
+          "errors"
+        ],
+        "prerequisites": [],
+        "difficulty": 7
       }
     ]
   },

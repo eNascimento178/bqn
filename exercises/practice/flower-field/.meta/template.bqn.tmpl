@@ -1,0 +1,7 @@
+⟨Annotate⟩ ← •Import "flower_field.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Annotate {{ Lit t.In "garden" }}
+{% end %}
+
+•Out "All tests passed"

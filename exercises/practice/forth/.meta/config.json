@@ -1,0 +1,15 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "forth.bqn"
+    ],
+    "test": [
+      "forth_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ]
+  },
+  "blurb": "Implement an evaluator for a very simple subset of Forth."
+}

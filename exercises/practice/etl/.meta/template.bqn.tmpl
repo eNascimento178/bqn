@@ -1,0 +1,7 @@
+⟨Transform⟩ ← •Import "etl.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit {(⍋⊏𝕩)⊏⎉1 𝕩} t.expected }} ≡ Transform {{ Lit {(•ParseFloat¨⊏𝕩)⋈¨1⊏𝕩} t.In "legacy" }}
+{% end %}
+
+•Out "All tests passed"

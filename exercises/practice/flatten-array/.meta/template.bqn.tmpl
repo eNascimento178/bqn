@@ -1,0 +1,7 @@
+⟨Flatten⟩ ← •Import "flatten_array.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Flatten {{ Lit t.In "array" }}
+{% end %}
+
+•Out "All tests passed"

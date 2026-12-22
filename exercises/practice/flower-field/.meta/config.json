@@ -1,0 +1,15 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "flower_field.bqn"
+    ],
+    "test": [
+      "flower_field_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ]
+  },
+  "blurb": "Mark all the flowers in a garden."
+}

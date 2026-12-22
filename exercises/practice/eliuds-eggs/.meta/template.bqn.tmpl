@@ -1,0 +1,7 @@
+⟨Egg_count⟩ ← •Import "eliuds_eggs.bqn"
+
+{% for t in tests %}
+{{ t.desc }} ! {{ Lit t.expected }} ≡ Egg_count {{ Lit t.In "number" }}
+{% end %}
+
+•Out "All tests passed"

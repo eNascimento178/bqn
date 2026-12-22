@@ -1,0 +1,11 @@
+⟨Guess⟩ ← •Import "hangman.bqn"
+
+{% for t in tests %}
+{% if t.error %}
+{{ t.desc }} ! {{ Lit t.In "word" }} 0∘Guess⎊1 {{ Lit {0=≠𝕩 ? "" ; ∾𝕩} t.In "guesses" }}
+{% else %}
+{{ t.desc }} ! {{ Lit 1⊏t.expected }} ≡ {{ Lit t.In "word" }} Guess {{ Lit {0=≠𝕩 ? "" ; ∾𝕩} t.In "guesses" }}
+{% end %}
+{% end %}
+
+•Out "All tests passed"
