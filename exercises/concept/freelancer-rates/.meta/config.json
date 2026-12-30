@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "freelancer_rates.bqn"
+    ],
+    "test": [
+      "freelancer_rates_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "elixir/freelancer-rates"
+  ],
+  "blurb": "Learn about blocks by calculating the rates of a freelancer."
+}

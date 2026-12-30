@@ -68,3 +68,12 @@ Inside it, `𝕩` is the right argument and `𝕨` is the left argument.
    1 AddTwice 10
 21
 ```
+
+## Exporting names
+
+In the file of an exercise, the names are defined with `⇐` instead of `←`.
+It does the same, and the tests can also use the name.
+
+```bqn
+Double ⇐ {2 × 𝕩}
+```

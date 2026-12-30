@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "cars_assemble.bqn"
+    ],
+    "test": [
+      "cars_assemble_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "go/cars-assemble"
+  ],
+  "blurb": "Learn about conditionals by analyzing an assembly line."
+}

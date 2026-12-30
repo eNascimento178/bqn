@@ -30,7 +30,335 @@
     ]
   },
   "exercises": {
-    "concept": [],
+    "concept": [
+      {
+        "slug": "lasagna",
+        "name": "Lasagna",
+        "uuid": "f62e8f77-f127-4f89-91a4-09b9c00151db",
+        "concepts": [
+          "basics"
+        ],
+        "prerequisites": [],
+        "status": "wip"
+      },
+      {
+        "slug": "elyses-enchantments",
+        "name": "Elyse's Enchantments",
+        "uuid": "5b29f053-5e93-4f50-9726-03839e0d04d0",
+        "concepts": [
+          "arrays"
+        ],
+        "prerequisites": [
+          "basics"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "currency-exchange",
+        "name": "Currency Exchange",
+        "uuid": "984d8e65-b277-43f6-887d-fc9a2993712d",
+        "concepts": [
+          "numbers"
+        ],
+        "prerequisites": [
+          "arrays"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "log-levels",
+        "name": "Log Levels",
+        "uuid": "aa9d523e-7717-4841-b2fa-f2a17a428715",
+        "concepts": [
+          "characters"
+        ],
+        "prerequisites": [
+          "arrays"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "bird-watcher",
+        "name": "Bird Watcher",
+        "uuid": "93c58b72-c06e-40fd-9cea-d74574f5da3e",
+        "concepts": [
+          "folds"
+        ],
+        "prerequisites": [
+          "numbers"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "annalyns-infiltration",
+        "name": "Annalyn's Infiltration",
+        "uuid": "6a0f5e95-b9d4-479e-982b-17bfd1faff0c",
+        "concepts": [
+          "booleans"
+        ],
+        "prerequisites": [
+          "folds"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "freelancer-rates",
+        "name": "Freelancer Rates",
+        "uuid": "744a2d70-c41f-43f9-a016-129d63d73acf",
+        "concepts": [
+          "blocks"
+        ],
+        "prerequisites": [
+          "folds"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "little-sisters-vocab",
+        "name": "Little Sister's Vocabulary",
+        "uuid": "0c779c16-0553-4e5e-b4a7-691626651a02",
+        "concepts": [
+          "mapping"
+        ],
+        "prerequisites": [
+          "blocks",
+          "characters"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "elyses-analytic-enchantments",
+        "name": "Elyse's Analytic Enchantments",
+        "uuid": "a391c115-2758-4484-9310-b17bd1ed32af",
+        "concepts": [
+          "selection"
+        ],
+        "prerequisites": [
+          "booleans",
+          "characters"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "cars-assemble",
+        "name": "Cars, Assemble!",
+        "uuid": "b6a46d33-0772-493b-b97a-501375fd88bd",
+        "concepts": [
+          "conditionals"
+        ],
+        "prerequisites": [
+          "blocks",
+          "booleans"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "library-shelf",
+        "name": "Library Shelf",
+        "uuid": "e06710bf-44f4-4f55-b35a-95e6b8a2dc79",
+        "concepts": [
+          "searching"
+        ],
+        "prerequisites": [
+          "selection"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "factory-sensors",
+        "name": "Factory Sensors",
+        "uuid": "a9d9216c-6484-4b37-9a22-eb68f14e8e5b",
+        "concepts": [
+          "errors"
+        ],
+        "prerequisites": [
+          "blocks",
+          "selection"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "kitchen-calculator",
+        "name": "Kitchen Calculator",
+        "uuid": "776bae1b-d849-4c7d-a327-9f951bd73737",
+        "concepts": [
+          "trains"
+        ],
+        "prerequisites": [
+          "selection"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "inventory-management",
+        "name": "Inventory Management",
+        "uuid": "03f5f47d-0ed0-44e6-88b4-293d7765414e",
+        "concepts": [
+          "grouping"
+        ],
+        "prerequisites": [
+          "searching",
+          "mapping"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "weekly-sales",
+        "name": "Weekly Sales",
+        "uuid": "48e6f369-58cb-48ec-9a22-c27c52877ead",
+        "concepts": [
+          "cells"
+        ],
+        "prerequisites": [
+          "mapping"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "magician-in-training",
+        "name": "Magician in Training",
+        "uuid": "a1b2c9f1-a8c3-42af-8deb-82a3cd4b1cba",
+        "concepts": [
+          "under"
+        ],
+        "prerequisites": [
+          "selection",
+          "mapping"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "marathon-results",
+        "name": "Marathon Results",
+        "uuid": "732a0212-8f37-4240-b089-8c4077f41671",
+        "concepts": [
+          "sorting"
+        ],
+        "prerequisites": [
+          "selection",
+          "mapping"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "ozans-playlist",
+        "name": "Ozan's Playlist",
+        "uuid": "1ec5b802-1fc3-4a94-b441-d18ea8a71906",
+        "concepts": [
+          "sets"
+        ],
+        "prerequisites": [
+          "searching"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "control-panel",
+        "name": "Control Panel",
+        "uuid": "61e2b6c6-37a5-43e2-ae77-35e5b4978315",
+        "concepts": [
+          "bases"
+        ],
+        "prerequisites": [
+          "conditionals",
+          "mapping",
+          "selection"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "party-robot",
+        "name": "Party Robot",
+        "uuid": "bb30adb6-046a-45c4-abd4-50c85c25efab",
+        "concepts": [
+          "formatting"
+        ],
+        "prerequisites": [
+          "mapping",
+          "searching"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "captains-log",
+        "name": "Captain's Log",
+        "uuid": "928dd081-742b-4610-bd63-3fce1eec2ad0",
+        "concepts": [
+          "random"
+        ],
+        "prerequisites": [
+          "mapping",
+          "searching"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "pipers-pie",
+        "name": "Piper's Pie",
+        "uuid": "00c1990c-7834-442f-80cc-7c179d171139",
+        "concepts": [
+          "recursion"
+        ],
+        "prerequisites": [
+          "conditionals",
+          "mapping"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "bacteria-growth",
+        "name": "Bacteria Growth",
+        "uuid": "7fd4a917-dd73-4eea-a96b-8347449c7fef",
+        "concepts": [
+          "loops"
+        ],
+        "prerequisites": [
+          "conditionals",
+          "searching"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "coordinate-transformation",
+        "name": "Coordinate Transformation",
+        "uuid": "863486b6-47d5-4b85-8e81-5db6622033d9",
+        "concepts": [
+          "modifiers"
+        ],
+        "prerequisites": [
+          "trains",
+          "mapping"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "high-school-sweetheart",
+        "name": "High School Sweetheart",
+        "uuid": "52d714f3-202c-4fb2-b7d3-4d317b0853aa",
+        "concepts": [
+          "text"
+        ],
+        "prerequisites": [
+          "grouping",
+          "formatting",
+          "under"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "theater-seats",
+        "name": "Theater Seats",
+        "uuid": "1b6d880a-afb8-44f3-9f8d-45e886fb2385",
+        "concepts": [
+          "tables"
+        ],
+        "prerequisites": [
+          "cells",
+          "selection"
+        ],
+        "status": "wip"
+      }
+    ],
     "practice": [
       {
         "slug": "hello-world",
@@ -49,7 +377,9 @@
         "practices": [
           "folds"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "folds"
+        ],
         "difficulty": 1
       },
       {
@@ -60,7 +390,9 @@
           "numbers",
           "booleans"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "booleans"
+        ],
         "difficulty": 1
       },
       {
@@ -70,7 +402,9 @@
         "practices": [
           "searching"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "searching"
+        ],
         "difficulty": 1
       },
       {
@@ -80,7 +414,9 @@
         "practices": [
           "arrays"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "characters"
+        ],
         "difficulty": 1
       },
       {
@@ -91,7 +427,9 @@
           "characters",
           "blocks"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "blocks"
+        ],
         "difficulty": 1
       },
       {
@@ -101,7 +439,9 @@
         "practices": [
           "bases"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "bases"
+        ],
         "difficulty": 1
       },
       {
@@ -112,7 +452,10 @@
           "sorting",
           "folds"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sorting",
+          "grouping"
+        ],
         "difficulty": 1
       },
       {
@@ -122,7 +465,9 @@
         "practices": [
           "arrays"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "characters"
+        ],
         "difficulty": 1
       },
       {
@@ -132,7 +477,9 @@
         "practices": [
           "searching"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "searching"
+        ],
         "difficulty": 1
       },
       {
@@ -143,7 +490,9 @@
           "searching",
           "bases"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "bases"
+        ],
         "difficulty": 1
       },
       {
@@ -153,7 +502,9 @@
         "practices": [
           "booleans"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "booleans"
+        ],
         "difficulty": 2
       },
       {
@@ -164,7 +515,9 @@
           "numbers",
           "errors"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "errors"
+        ],
         "difficulty": 2
       },
       {
@@ -175,7 +528,10 @@
           "booleans",
           "folds"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "booleans",
+          "characters"
+        ],
         "difficulty": 2
       },
       {
@@ -187,7 +543,9 @@
           "selection",
           "sets"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sets"
+        ],
         "difficulty": 2
       },
       {
@@ -198,7 +556,9 @@
           "cells",
           "errors"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "cells"
+        ],
         "difficulty": 2
       },
       {
@@ -208,7 +568,9 @@
         "practices": [
           "searching"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "searching"
+        ],
         "difficulty": 2
       },
       {
@@ -218,7 +580,9 @@
         "practices": [
           "selection"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "formatting"
+        ],
         "difficulty": 2
       },
       {
@@ -228,7 +592,9 @@
         "practices": [
           "trains"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "trains"
+        ],
         "difficulty": 2
       },
       {
@@ -239,7 +605,9 @@
           "booleans",
           "characters"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "searching"
+        ],
         "difficulty": 2
       },
       {
@@ -250,7 +618,9 @@
           "mapping",
           "sorting"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sorting"
+        ],
         "difficulty": 2
       },
       {
@@ -260,7 +630,9 @@
         "practices": [
           "formatting"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "formatting"
+        ],
         "difficulty": 2
       },
       {
@@ -271,7 +643,9 @@
           "cells",
           "text"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "text"
+        ],
         "difficulty": 2
       },
       {
@@ -282,7 +656,9 @@
           "searching",
           "numbers"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "searching"
+        ],
         "difficulty": 2
       },
       {
@@ -293,7 +669,9 @@
           "characters",
           "under"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "under"
+        ],
         "difficulty": 2
       },
       {
@@ -304,7 +682,9 @@
           "numbers",
           "errors"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "errors"
+        ],
         "difficulty": 2
       },
       {
@@ -315,7 +695,9 @@
           "loops",
           "numbers"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "loops"
+        ],
         "difficulty": 2
       },
       {
@@ -326,7 +708,9 @@
           "sets",
           "numbers"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sets"
+        ],
         "difficulty": 2
       },
       {
@@ -337,7 +721,9 @@
           "folds",
           "formatting"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "formatting"
+        ],
         "difficulty": 3
       },
       {
@@ -348,7 +734,9 @@
           "conditionals",
           "errors"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "errors"
+        ],
         "difficulty": 3
       },
       {
@@ -359,7 +747,9 @@
           "searching",
           "selection"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "searching"
+        ],
         "difficulty": 3
       },
       {
@@ -370,7 +760,9 @@
           "bases",
           "selection"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "bases"
+        ],
         "difficulty": 3
       },
       {
@@ -381,7 +773,10 @@
           "sorting",
           "mapping"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sorting",
+          "grouping"
+        ],
         "difficulty": 3
       },
       {
@@ -392,7 +787,10 @@
           "characters",
           "under"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "under",
+          "grouping"
+        ],
         "difficulty": 3
       },
       {
@@ -403,7 +801,9 @@
           "blocks",
           "conditionals"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "conditionals"
+        ],
         "difficulty": 3
       },
       {
@@ -414,7 +814,9 @@
           "conditionals",
           "characters"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "under"
+        ],
         "difficulty": 3
       },
       {
@@ -424,7 +826,9 @@
         "practices": [
           "text"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "text"
+        ],
         "difficulty": 3
       },
       {
@@ -435,7 +839,9 @@
           "numbers",
           "modifiers"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "modifiers"
+        ],
         "difficulty": 3
       },
       {
@@ -446,7 +852,9 @@
           "sets",
           "trains"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sets"
+        ],
         "difficulty": 3
       },
       {
@@ -457,7 +865,9 @@
           "mapping",
           "tables"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "tables"
+        ],
         "difficulty": 3
       },
       {
@@ -467,7 +877,9 @@
         "practices": [
           "random"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "random"
+        ],
         "difficulty": 3
       },
       {
@@ -478,7 +890,9 @@
           "blocks",
           "arrays"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "blocks"
+        ],
         "difficulty": 3
       },
       {
@@ -489,7 +903,10 @@
           "sets",
           "sorting"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sets",
+          "grouping"
+        ],
         "difficulty": 3
       },
       {
@@ -500,7 +917,9 @@
           "text",
           "arrays"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "text"
+        ],
         "difficulty": 3
       },
       {
@@ -510,7 +929,9 @@
         "practices": [
           "characters"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "folds"
+        ],
         "difficulty": 3
       },
       {
@@ -521,7 +942,9 @@
           "searching",
           "selection"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "searching"
+        ],
         "difficulty": 3
       },
       {
@@ -532,7 +955,9 @@
           "cells",
           "errors"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "cells"
+        ],
         "difficulty": 3
       },
       {
@@ -543,7 +968,9 @@
           "folds",
           "conditionals"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "conditionals"
+        ],
         "difficulty": 3
       },
       {
@@ -554,7 +981,9 @@
           "tables",
           "formatting"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "tables"
+        ],
         "difficulty": 3
       },
       {
@@ -565,7 +994,10 @@
           "loops",
           "booleans"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "loops",
+          "under"
+        ],
         "difficulty": 3
       },
       {
@@ -576,7 +1008,9 @@
           "numbers",
           "sets"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sets"
+        ],
         "difficulty": 3
       },
       {
@@ -586,7 +1020,9 @@
         "practices": [
           "errors"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "errors"
+        ],
         "difficulty": 3
       },
       {
@@ -597,7 +1033,9 @@
           "loops",
           "numbers"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "loops"
+        ],
         "difficulty": 3
       },
       {
@@ -608,7 +1046,10 @@
           "errors",
           "recursion"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "recursion",
+          "searching"
+        ],
         "difficulty": 3
       },
       {
@@ -619,7 +1060,9 @@
           "errors",
           "booleans"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "errors"
+        ],
         "difficulty": 3
       },
       {
@@ -629,7 +1072,10 @@
         "practices": [
           "recursion"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "recursion",
+          "searching"
+        ],
         "difficulty": 3
       },
       {
@@ -640,7 +1086,9 @@
           "bases",
           "selection"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "bases"
+        ],
         "difficulty": 3
       },
       {
@@ -651,7 +1099,9 @@
           "cells",
           "errors"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "cells"
+        ],
         "difficulty": 3
       },
       {
@@ -662,7 +1112,9 @@
           "loops",
           "under"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "loops"
+        ],
         "difficulty": 3
       },
       {
@@ -673,7 +1125,9 @@
           "modifiers",
           "selection"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "modifiers"
+        ],
         "difficulty": 3
       },
       {
@@ -684,7 +1138,9 @@
           "sets",
           "conditionals"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sets"
+        ],
         "difficulty": 3
       },
       {
@@ -695,7 +1151,9 @@
           "text",
           "under"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "text"
+        ],
         "difficulty": 3
       },
       {
@@ -705,7 +1163,10 @@
         "practices": [
           "conditionals"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "conditionals",
+          "selection"
+        ],
         "difficulty": 4
       },
       {
@@ -715,7 +1176,10 @@
         "practices": [
           "trains"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "trains",
+          "conditionals"
+        ],
         "difficulty": 4
       },
       {
@@ -726,7 +1190,9 @@
           "under",
           "modifiers"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "modifiers"
+        ],
         "difficulty": 4
       },
       {
@@ -737,7 +1203,10 @@
           "bases",
           "recursion"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "recursion",
+          "errors"
+        ],
         "difficulty": 4
       },
       {
@@ -748,7 +1217,9 @@
           "recursion",
           "blocks"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "recursion"
+        ],
         "difficulty": 4
       },
       {
@@ -759,7 +1230,9 @@
           "trains",
           "modifiers"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "modifiers"
+        ],
         "difficulty": 4
       },
       {
@@ -770,7 +1243,9 @@
           "tables",
           "text"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "tables"
+        ],
         "difficulty": 4
       },
       {
@@ -780,7 +1255,9 @@
         "practices": [
           "cells"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "cells"
+        ],
         "difficulty": 4
       },
       {
@@ -790,7 +1267,10 @@
         "practices": [
           "text"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "text",
+          "conditionals"
+        ],
         "difficulty": 4
       },
       {
@@ -801,7 +1281,10 @@
           "folds",
           "under"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "under",
+          "conditionals"
+        ],
         "difficulty": 4
       },
       {
@@ -812,7 +1295,9 @@
           "bases",
           "grouping"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "bases"
+        ],
         "difficulty": 4
       },
       {
@@ -823,7 +1308,9 @@
           "bases",
           "mapping"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "bases"
+        ],
         "difficulty": 4
       },
       {
@@ -834,7 +1321,9 @@
           "modifiers",
           "recursion"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "modifiers"
+        ],
         "difficulty": 4
       },
       {
@@ -844,7 +1333,9 @@
         "practices": [
           "text"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "text"
+        ],
         "difficulty": 4
       },
       {
@@ -855,7 +1346,9 @@
           "selection",
           "mapping"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "selection"
+        ],
         "difficulty": 4
       },
       {
@@ -865,7 +1358,10 @@
         "practices": [
           "sorting"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sorting",
+          "grouping"
+        ],
         "difficulty": 4
       },
       {
@@ -876,7 +1372,9 @@
           "numbers",
           "blocks"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "blocks"
+        ],
         "difficulty": 4
       },
       {
@@ -886,7 +1384,9 @@
         "practices": [
           "folds"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "conditionals"
+        ],
         "difficulty": 4
       },
       {
@@ -897,7 +1397,9 @@
           "cells",
           "tables"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "tables"
+        ],
         "difficulty": 4
       },
       {
@@ -908,7 +1410,9 @@
           "random",
           "characters"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "random"
+        ],
         "difficulty": 4
       },
       {
@@ -919,7 +1423,10 @@
           "grouping",
           "sets"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sets",
+          "under"
+        ],
         "difficulty": 4
       },
       {
@@ -929,7 +1436,9 @@
         "practices": [
           "conditionals"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "grouping"
+        ],
         "difficulty": 4
       },
       {
@@ -941,7 +1450,9 @@
           "formatting",
           "sets"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "random"
+        ],
         "difficulty": 4
       },
       {
@@ -951,7 +1462,10 @@
         "practices": [
           "cells"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "cells",
+          "booleans"
+        ],
         "difficulty": 5
       },
       {
@@ -962,7 +1476,10 @@
           "grouping",
           "formatting"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "formatting",
+          "conditionals"
+        ],
         "difficulty": 5
       },
       {
@@ -973,7 +1490,9 @@
           "folds",
           "grouping"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "grouping"
+        ],
         "difficulty": 5
       },
       {
@@ -983,7 +1502,10 @@
         "practices": [
           "sorting"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sorting",
+          "grouping"
+        ],
         "difficulty": 5
       },
       {
@@ -994,7 +1516,9 @@
           "conditionals",
           "blocks"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "conditionals"
+        ],
         "difficulty": 5
       },
       {
@@ -1005,7 +1529,9 @@
           "folds",
           "arrays"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "folds"
+        ],
         "difficulty": 5
       },
       {
@@ -1016,7 +1542,10 @@
           "tables",
           "cells"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "tables",
+          "searching"
+        ],
         "difficulty": 5
       },
       {
@@ -1027,7 +1556,10 @@
           "booleans",
           "tables"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "tables",
+          "conditionals"
+        ],
         "difficulty": 5
       },
       {
@@ -1038,7 +1570,9 @@
           "text",
           "bases"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "text"
+        ],
         "difficulty": 5
       },
       {
@@ -1049,7 +1583,10 @@
           "booleans",
           "cells"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "cells",
+          "errors"
+        ],
         "difficulty": 5
       },
       {
@@ -1061,7 +1598,9 @@
           "sorting",
           "text"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "text"
+        ],
         "difficulty": 5
       },
       {
@@ -1072,7 +1611,9 @@
           "arrays",
           "tables"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "tables"
+        ],
         "difficulty": 5
       },
       {
@@ -1083,7 +1624,10 @@
           "bases",
           "recursion"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "recursion",
+          "grouping"
+        ],
         "difficulty": 5
       },
       {
@@ -1094,7 +1638,10 @@
           "text",
           "formatting"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "text",
+          "errors"
+        ],
         "difficulty": 5
       },
       {
@@ -1105,7 +1652,9 @@
           "conditionals",
           "blocks"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "errors"
+        ],
         "difficulty": 6
       },
       {
@@ -1115,7 +1664,10 @@
         "practices": [
           "loops"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "loops",
+          "under"
+        ],
         "difficulty": 6
       },
       {
@@ -1126,7 +1678,9 @@
           "cells",
           "loops"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "loops"
+        ],
         "difficulty": 6
       },
       {
@@ -1136,7 +1690,9 @@
         "practices": [
           "recursion"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "recursion"
+        ],
         "difficulty": 6
       },
       {
@@ -1147,7 +1703,9 @@
           "tables",
           "loops"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "tables"
+        ],
         "difficulty": 6
       },
       {
@@ -1158,7 +1716,9 @@
           "formatting",
           "loops"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "loops"
+        ],
         "difficulty": 6
       },
       {
@@ -1168,7 +1728,9 @@
         "practices": [
           "loops"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "loops"
+        ],
         "difficulty": 6
       },
       {
@@ -1179,7 +1741,9 @@
           "tables",
           "mapping"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "tables"
+        ],
         "difficulty": 6
       },
       {
@@ -1189,7 +1753,10 @@
         "practices": [
           "recursion"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "recursion",
+          "searching"
+        ],
         "difficulty": 6
       },
       {
@@ -1200,7 +1767,9 @@
           "loops",
           "sets"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "loops"
+        ],
         "difficulty": 6
       },
       {
@@ -1211,7 +1780,9 @@
           "mapping",
           "tables"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "tables"
+        ],
         "difficulty": 6
       },
       {
@@ -1222,7 +1793,10 @@
           "blocks",
           "conditionals"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "formatting",
+          "errors"
+        ],
         "difficulty": 7
       },
       {
@@ -1233,7 +1807,10 @@
           "sorting",
           "trains"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sorting",
+          "grouping"
+        ],
         "difficulty": 7
       },
       {
@@ -1244,7 +1821,9 @@
           "recursion",
           "errors"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "recursion"
+        ],
         "difficulty": 7
       },
       {
@@ -1255,7 +1834,9 @@
           "mapping",
           "sets"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "sets"
+        ],
         "difficulty": 7
       },
       {
@@ -1265,7 +1846,10 @@
         "practices": [
           "recursion"
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          "loops",
+          "under"
+        ],
         "difficulty": 8
       }
     ]

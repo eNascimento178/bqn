@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "kitchen_calculator.bqn"
+    ],
+    "test": [
+      "kitchen_calculator_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "elixir/kitchen-calculator"
+  ],
+  "blurb": "Learn about trains by measuring the ingredients of recipes."
+}

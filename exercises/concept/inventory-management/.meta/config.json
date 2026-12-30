@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "inventory_management.bqn"
+    ],
+    "test": [
+      "inventory_management_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "python/inventory-management"
+  ],
+  "blurb": "Learn about grouping by packing the things of a game."
+}

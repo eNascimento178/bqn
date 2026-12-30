@@ -1,0 +1,18 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "weekly_sales.bqn"
+    ],
+    "test": [
+      "weekly_sales_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "blurb": "Learn about cells and windows by adding up the sales of ice cream stands."
+}

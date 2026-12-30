@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "factory_sensors.bqn"
+    ],
+    "test": [
+      "factory_sensors_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "julia/factory-sensors"
+  ],
+  "blurb": "Learn about errors by watching the machines of a factory."
+}

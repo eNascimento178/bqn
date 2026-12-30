@@ -1,0 +1,18 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "library_shelf.bqn"
+    ],
+    "test": [
+      "library_shelf_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "blurb": "Learn about searching by looking for books on a shelf."
+}

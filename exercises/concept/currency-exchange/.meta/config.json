@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "currency_exchange.bqn"
+    ],
+    "test": [
+      "currency_exchange_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "python/currency-exchange"
+  ],
+  "blurb": "Learn about numbers by exchanging money for a trip."
+}

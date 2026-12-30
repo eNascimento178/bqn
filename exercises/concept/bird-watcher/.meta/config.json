@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "bird_watcher.bqn"
+    ],
+    "test": [
+      "bird_watcher_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "csharp/bird-watcher"
+  ],
+  "blurb": "Learn about folds and scans by counting the birds in your garden."
+}

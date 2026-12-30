@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "ozans_playlist.bqn"
+    ],
+    "test": [
+      "ozans_playlist_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "javascript/ozans-playlist"
+  ],
+  "blurb": "Learn about sets by cleaning up a playlist."
+}

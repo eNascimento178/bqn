@@ -1,0 +1,18 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "theater_seats.bqn"
+    ],
+    "test": [
+      "theater_seats_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "blurb": "Learn about tables by numbering the seats of a theater."
+}

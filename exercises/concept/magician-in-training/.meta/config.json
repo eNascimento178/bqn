@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "magician_in_training.bqn"
+    ],
+    "test": [
+      "magician_in_training_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "elm/magician-in-training"
+  ],
+  "blurb": "Learn about under by changing cards of a deck."
+}

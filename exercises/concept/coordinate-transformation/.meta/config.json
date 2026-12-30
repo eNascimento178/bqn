@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "coordinate_transformation.bqn"
+    ],
+    "test": [
+      "coordinate_transformation_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "javascript/coordinate-transformation"
+  ],
+  "blurb": "Learn about modifiers by moving the points of a drawing."
+}

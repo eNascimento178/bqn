@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "captains_log.bqn"
+    ],
+    "test": [
+      "captains_log_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "elixir/captains-log"
+  ],
+  "blurb": "Learn about random numbers by writing the log of a starship."
+}

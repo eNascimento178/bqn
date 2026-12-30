@@ -1,0 +1,18 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "bacteria_growth.bqn"
+    ],
+    "test": [
+      "bacteria_growth_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "blurb": "Learn about loops by following the growth of bacteria."
+}

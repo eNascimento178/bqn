@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "elyses_enchantments.bqn"
+    ],
+    "test": [
+      "elyses_enchantments_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "javascript/elyses-enchantments"
+  ],
+  "blurb": "Learn about arrays by helping Elyse with her card tricks."
+}

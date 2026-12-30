@@ -77,37 +77,38 @@ flowchart TD
 
 ## Concepts
 
+Each concept has its own concept exercise.
 This is one order that respects all the arrows.
 Only the direct connections are listed: a concept also needs everything before the ones that it names.
 
-| # | Concept | Needs | Because | Leads to |
-|---|---|---|---|---|
-| 1 | [Basics](concepts/basics/about.md) | – | the start | Arrays |
-| 2 | [Arrays](concepts/arrays/about.md) | Basics | calling functions from right to left | Numbers, Characters and strings |
-| 3 | [Numbers](concepts/numbers/about.md) | Arrays | arithmetic works on whole lists | Folds and scans |
-| 4 | [Characters and strings](concepts/characters/about.md) | Arrays | a string is a list of characters | Mapping, Selection |
-| 5 | [Folds and scans](concepts/folds/about.md) | Numbers | the examples fold `+`, `×` and `⌈` over lists | Booleans, Blocks |
-| 6 | [Booleans](concepts/booleans/about.md) | Folds and scans | counting, "all" and "any" are folds over the results of a comparison | Selection, Conditionals |
-| 7 | [Blocks](concepts/blocks/about.md) | Folds and scans | the examples combine several steps, such as an average with `+´` | Mapping, Conditionals, Errors |
-| 8 | [Mapping](concepts/mapping/about.md) | Blocks<br>Characters and strings | `¨` can apply a block to every element<br>the examples use lists of strings | Grouping, Cells and windows, Under, Sorting, Number bases, Formatting and parsing, Random numbers, Recursion, Modifiers |
-| 9 | [Selection](concepts/selection/about.md) | Booleans<br>Characters and strings | `/` keeps the elements where a condition is 1<br>the examples select from strings | Searching, Errors, Trains, Under, Sorting, Number bases, Tables |
-| 10 | [Conditionals](concepts/conditionals/about.md) | Blocks<br>Booleans | a predicate with `?` is part of a block<br>conditions are 1 and 0 | Number bases, Recursion, Loops |
-| 11 | [Searching](concepts/searching/about.md) | Selection | the positions that `⊐` finds are used with `⊏` | Grouping, Sets, Formatting and parsing, Random numbers, Loops |
-| 12 | [Errors](concepts/errors/about.md) | Blocks<br>Selection | a check is the first statement of a block<br>the examples show how `⊑` fails | – |
-| 13 | [Trains](concepts/trains/about.md) | Selection | the examples combine `⊑` with sorting and folds | Modifiers |
-| 14 | [Grouping](concepts/grouping/about.md) | Searching<br>Mapping | `⊐` gives the groups<br>`¨` works on each group | Text |
-| 15 | [Cells and windows](concepts/cells/about.md) | Mapping | `˘` is to the rows of a table what `¨` is to elements | Tables |
-| 16 | [Under](concepts/under/about.md) | Selection<br>Mapping | `⌾(mask⊸/)` changes the elements that `/` selects<br>`¨` with a constant replaces each of them | Text |
-| 17 | [Sorting](concepts/sorting/about.md) | Selection<br>Mapping | a grade is used with `⊏`<br>keys are computed with `¨` | – |
-| 18 | [Sets](concepts/sets/about.md) | Searching | `∊` and `⍷` are the search functions, used on whole sets | – |
-| 19 | [Number bases](concepts/bases/about.md) | Conditionals<br>Mapping<br>Selection | digits of any length come from a recursion with `?`<br>`÷⌜` gives every subset<br>bits select with `/` | – |
-| 20 | [Formatting and parsing](concepts/formatting/about.md) | Mapping<br>Searching | `•ParseFloat¨` reads many numbers<br>`∊` checks the characters before parsing | Text |
-| 21 | [Random numbers](concepts/random/about.md) | Mapping<br>Searching | `Roll¨` calls a function once for each element<br>the results are checked with `∊` and `⍷` | – |
-| 22 | [Recursion](concepts/recursion/about.md) | Conditionals<br>Mapping | a predicate or a case header ends the recursion<br>a function calls itself on each branch with `¨` | – |
-| 23 | [Loops](concepts/loops/about.md) | Conditionals<br>Searching | `⍟` with a condition repeats until nothing changes<br>a search keeps the states that are not `∊` the ones seen | – |
-| 24 | [Modifiers](concepts/modifiers/about.md) | Trains<br>Mapping | `⊸` and `⟜` combine functions as hooks do<br>a modifier applies its operand with `¨` | – |
-| 25 | [Text](concepts/text/about.md) | Grouping<br>Formatting and parsing<br>Under | `⊔` splits text into words<br>numbers in text come from `•Fmt`<br>`⌾⊑` makes a capital letter | – |
-| 26 | [Tables](concepts/tables/about.md) | Cells and windows<br>Selection | `<˘` splits a table into rows<br>`/` keeps the positions where a condition holds | – |
+| # | Concept | Exercise | Needs | Because | Leads to |
+|---|---|---|---|---|---|
+| 1 | [Basics](concepts/basics/about.md) | [Lasagna](exercises/concept/lasagna) | – | the start | Arrays |
+| 2 | [Arrays](concepts/arrays/about.md) | [Elyse's Enchantments](exercises/concept/elyses-enchantments) | Basics | calling functions from right to left | Numbers, Characters and strings |
+| 3 | [Numbers](concepts/numbers/about.md) | [Currency Exchange](exercises/concept/currency-exchange) | Arrays | arithmetic works on whole lists | Folds and scans |
+| 4 | [Characters and strings](concepts/characters/about.md) | [Log Levels](exercises/concept/log-levels) | Arrays | a string is a list of characters | Mapping, Selection |
+| 5 | [Folds and scans](concepts/folds/about.md) | [Bird Watcher](exercises/concept/bird-watcher) | Numbers | the examples fold `+`, `×` and `⌈` over lists | Booleans, Blocks |
+| 6 | [Booleans](concepts/booleans/about.md) | [Annalyn's Infiltration](exercises/concept/annalyns-infiltration) | Folds and scans | counting, "all" and "any" are folds over the results of a comparison | Selection, Conditionals |
+| 7 | [Blocks](concepts/blocks/about.md) | [Freelancer Rates](exercises/concept/freelancer-rates) | Folds and scans | the examples combine several steps, such as an average with `+´` | Mapping, Conditionals, Errors |
+| 8 | [Mapping](concepts/mapping/about.md) | [Little Sister's Vocabulary](exercises/concept/little-sisters-vocab) | Blocks<br>Characters and strings | `¨` can apply a block to every element<br>the examples use lists of strings | Grouping, Cells and windows, Under, Sorting, Number bases, Formatting and parsing, Random numbers, Recursion, Modifiers |
+| 9 | [Selection](concepts/selection/about.md) | [Elyse's Analytic Enchantments](exercises/concept/elyses-analytic-enchantments) | Booleans<br>Characters and strings | `/` keeps the elements where a condition is 1<br>the examples select from strings | Searching, Errors, Trains, Under, Sorting, Number bases, Tables |
+| 10 | [Conditionals](concepts/conditionals/about.md) | [Cars, Assemble!](exercises/concept/cars-assemble) | Blocks<br>Booleans | a predicate with `?` is part of a block<br>conditions are 1 and 0 | Number bases, Recursion, Loops |
+| 11 | [Searching](concepts/searching/about.md) | [Library Shelf](exercises/concept/library-shelf) | Selection | the positions that `⊐` finds are used with `⊏` | Grouping, Sets, Formatting and parsing, Random numbers, Loops |
+| 12 | [Errors](concepts/errors/about.md) | [Factory Sensors](exercises/concept/factory-sensors) | Blocks<br>Selection | a check is the first statement of a block<br>the examples show how `⊑` fails | – |
+| 13 | [Trains](concepts/trains/about.md) | [Kitchen Calculator](exercises/concept/kitchen-calculator) | Selection | the examples combine `⊑` with sorting and folds | Modifiers |
+| 14 | [Grouping](concepts/grouping/about.md) | [Inventory Management](exercises/concept/inventory-management) | Searching<br>Mapping | `⊐` gives the groups<br>`¨` works on each group | Text |
+| 15 | [Cells and windows](concepts/cells/about.md) | [Weekly Sales](exercises/concept/weekly-sales) | Mapping | `˘` is to the rows of a table what `¨` is to elements | Tables |
+| 16 | [Under](concepts/under/about.md) | [Magician in Training](exercises/concept/magician-in-training) | Selection<br>Mapping | `⌾(mask⊸/)` changes the elements that `/` selects<br>`¨` with a constant replaces each of them | Text |
+| 17 | [Sorting](concepts/sorting/about.md) | [Marathon Results](exercises/concept/marathon-results) | Selection<br>Mapping | a grade is used with `⊏`<br>keys are computed with `¨` | – |
+| 18 | [Sets](concepts/sets/about.md) | [Ozan's Playlist](exercises/concept/ozans-playlist) | Searching | `∊` and `⍷` are the search functions, used on whole sets | – |
+| 19 | [Number bases](concepts/bases/about.md) | [Control Panel](exercises/concept/control-panel) | Conditionals<br>Mapping<br>Selection | digits of any length come from a recursion with `?`<br>`÷⌜` gives every subset<br>bits select with `/` | – |
+| 20 | [Formatting and parsing](concepts/formatting/about.md) | [Party Robot](exercises/concept/party-robot) | Mapping<br>Searching | `•ParseFloat¨` reads many numbers<br>`∊` checks the characters before parsing | Text |
+| 21 | [Random numbers](concepts/random/about.md) | [Captain's Log](exercises/concept/captains-log) | Mapping<br>Searching | `Roll¨` calls a function once for each element<br>the results are checked with `∊` and `⍷` | – |
+| 22 | [Recursion](concepts/recursion/about.md) | [Piper's Pie](exercises/concept/pipers-pie) | Conditionals<br>Mapping | a predicate or a case header ends the recursion<br>a function calls itself on each branch with `¨` | – |
+| 23 | [Loops](concepts/loops/about.md) | [Bacteria Growth](exercises/concept/bacteria-growth) | Conditionals<br>Searching | `⍟` with a condition repeats until nothing changes<br>a search keeps the states that are not `∊` the ones seen | – |
+| 24 | [Modifiers](concepts/modifiers/about.md) | [Coordinate Transformation](exercises/concept/coordinate-transformation) | Trains<br>Mapping | `⊸` and `⟜` combine functions as hooks do<br>a modifier applies its operand with `¨` | – |
+| 25 | [Text](concepts/text/about.md) | [High School Sweetheart](exercises/concept/high-school-sweetheart) | Grouping<br>Formatting and parsing<br>Under | `⊔` splits text into words<br>numbers in text come from `•Fmt`<br>`⌾⊑` makes a capital letter | – |
+| 26 | [Tables](concepts/tables/about.md) | [Theater Seats](exercises/concept/theater-seats) | Cells and windows<br>Selection | `<˘` splits a table into rows<br>`/` keeps the positions where a condition holds | – |
 
 ## Practice exercises
 
@@ -235,6 +236,7 @@ Each exercise is listed under the last concept that its example solution needs, 
 
 ## In `config.json`
 
-The `concepts` are in the order of the table.
-Exercism reads the connections from the `prerequisites` of concept exercises.
-This track has none yet, so for now they are only here: when a concept exercise is written, the "Needs" column gives its prerequisites.
+The `concepts` and the concept exercises are in the order of the table.
+The `prerequisites` of a concept exercise are the "Needs" column.
+The `prerequisites` of a practice exercise are the concepts of the "After" and "Also needs" columns.
+All the concept exercises have the status `wip`, so the website doesn't show them yet.

@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "annalyns_infiltration.bqn"
+    ],
+    "test": [
+      "annalyns_infiltration_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "javascript/annalyns-infiltration"
+  ],
+  "blurb": "Learn about booleans by writing the rules of a video game."
+}

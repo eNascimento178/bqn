@@ -9,7 +9,7 @@ Made by Claude Code on 15 December 2026, for review, and extended on 22 December
 | Part | State |
 |---|---|
 | 113 practice exercises | every example solution passes its tests, and every stub fails them |
-| 26 concepts | documents only, as in the J track: there are no concept exercises |
+| 26 concepts | each with a concept exercise, with status `wip`: every exemplar passes its tests, and every stub fails them |
 | Test generator | writes all the test files; `leap` comes out identical to the hand-written one |
 | Test format | the suites of [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism), as the [test runner](https://github.com/exercism/bqn-test-runner) expects them (see "Test files") |
 
@@ -153,7 +153,7 @@ Each one has a stub, an example solution, a template, the generated tests and an
 
 `config.json` has the "practices" column: one to three concepts that the example solution is mostly about.
 `configlet lint` warns when a concept is in more than 10 `practices` arrays, so each of the 26 concepts is practised by at most 10 exercises, and every exercise practises at least one (`hello-world` practises basics, and `leap` numbers and booleans).
-The "would need first" column has the other concepts that the example solution uses. It is only here, and the `prerequisites` in `config.json` stay empty: `configlet lint` warns about prerequisites that no concept exercise teaches, and there are no concept exercises yet.
+The "would need first" column has the other concepts that the example solution uses. The `prerequisites` in `config.json` come from [`SYLLABUS.md`](SYLLABUS.md). `configlet lint` warns that no concept exercise teaches them, until the status of the concept exercises is no longer `wip`.
 [`SYLLABUS.md`](SYLLABUS.md) lists the exercises again, under the last concept they need.
 
 Where problem-specifications uses objects or maps, the exercises use lists: pairs instead of maps, and plain values instead of objects whose state changes (the game is the list of rolls in `bowling`, for example).
@@ -248,7 +248,8 @@ Differences from the J generator:
 - [ ] `nucleotide-count` returns four numbers instead of the `key‿value` pairs of the mapping table below.
 - [x] Long boards made long lines in `game-of-life`. With the suite format, the boards are fields of the test, one row per line, as in the test runner's example.
 - [x] `authors`: `eNascimento178` stays in the concepts, because this branch won't be merged into the final track.
-- [ ] Concept exercises: none were written. They are needed before the concepts can unlock anything.
+- [x] Concept exercises: one for each concept, written on 30 December 2026. Most of them tell stories of other tracks in new words, with smaller tasks. For those, `forked_from` in `.meta/config.json` names the original.
+- [ ] Review the concept exercises, then change their status from `wip` to `beta`, and choose their `authors`.
 
 ## Where things stand
 
@@ -344,7 +345,9 @@ Run it from the exercise's folder with `bqn unittest.bqn hamming_test.bqn`: it r
 - **Immediate blocks:** a block with no `𝕩`, `𝕨` or `𝕊` runs at once, so `Test` has the header `𝕊 ·:`.
 - **Students** get `unittest.bqn` with each exercise, so they only need CBQN.
 - [x] Decide how students get `unittest.bqn`: a copy in each exercise, in `files.editor`.
-- [ ] Change the test runner to match: its README and golden tests still import `"../../unittest.bqn"`. Its `run.sh` still works with the new test files, because it copies the whole solution folder, `unittest.bqn` included; its own copy two folders above is then unused, but `run.bqn` still runs the suite with its own `bin/unittest.bqn`, so it should stay the same version as the track's.
+- [x] Change the test runner to match: it now imports `"unittest.bqn"`, and always uses its own copy of the framework.
+- **Tasks:** a test of a concept exercise has a field `task ⇐ 1`, the number of its task in `instructions.md`. The framework ignores it, and the test runner writes it as `task_id`.
+- **Check:** `bin/test` checks the layout too, so it also covers the tests that the generator does not write.
 - [ ] Fill in `.github/workflows/test.yml`, which is still the template: the CBQN step of `update-unittest.yml` can be reused.
 
 The earlier format, before December 22, 2026, was one `"description" ! expected ≡ call` line for each test, stopping at the first failure. The notes below about stopping and about the runner were written for it.

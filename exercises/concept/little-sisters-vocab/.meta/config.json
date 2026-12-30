@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "little_sisters_vocab.bqn"
+    ],
+    "test": [
+      "little_sisters_vocab_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "python/little-sisters-vocab"
+  ],
+  "blurb": "Learn about mapping by helping your sister with her homework."
+}

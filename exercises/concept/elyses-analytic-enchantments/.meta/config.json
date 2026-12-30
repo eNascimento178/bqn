@@ -1,0 +1,21 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "elyses_analytic_enchantments.bqn"
+    ],
+    "test": [
+      "elyses_analytic_enchantments_test.bqn"
+    ],
+    "exemplar": [
+      ".meta/exemplar.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "forked_from": [
+    "javascript/elyses-analytic-enchantments"
+  ],
+  "blurb": "Learn about selection by helping Elyse to choose cards."
+}
