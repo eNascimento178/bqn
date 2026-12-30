@@ -18,7 +18,7 @@ The first commit of the draft is a copy of the uncommitted work that was on `mai
 
 The earlier drafts of a test framework, in `tools/unittest`, were removed on 30 December 2026: [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) replaces them. They are still in the git history (commit `c22c1dc`).
 
-- [x] Sync 11 exercises with the newer canonical data, on 30 December 2026. Only `hello-world` still differs from problem-specifications: its instructions, blurb and source link.
+- [x] Sync 11 exercises with the newer canonical data, on 30 December 2026. The docs and metadata of `hello-world` too, so every practice exercise matches problem-specifications.
 
 ### How to check it
 
