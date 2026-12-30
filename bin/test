@@ -14,6 +14,10 @@
 # its files are replaced with the example/exemplar files listed in
 # .meta/config.json.
 #
+# The test runner takes the code of each test from the text of the test file, so
+# each test must be between a line "  {" and a line "  }", with a line that starts
+# with "    Test ⇐ {𝕊 ·:".
+#
 # Requires: bqn (CBQN) and jq on the PATH.
 #
 # Example:
@@ -38,6 +42,15 @@ checked=0
 
 # Every exercise has the same copy of the test framework
 framework="${repo_dir}/exercises/practice/hello-world/unittest.bqn"
+
+# $1: test file, $2: the last line of the report, with the number of tests
+has_layout() {
+    local total=0 number line
+    for number in $(grep -oE '[0-9]+' <<< "$2"); do total=$((total + number)); done
+    for line in '^  \{$' '^  \}$' '^    Test ⇐ \{𝕊 ·:( .*\})?$'; do
+        [[ "$(grep -cE "${line}" "$1")" -eq "${total}" ]] || return 1
+    done
+}
 
 # $1: exercise dir, $2: jq key holding the reference solution (example or exemplar)
 check_exercise() {
@@ -80,6 +93,11 @@ check_exercise() {
         if ! grep -q '^0 pass, ' <<< "${output}"; then
             echo "${output}"
             echo "  ${slug}: the stub has to fail every test of ${test_file}" >&2
+            failed+=("${slug}")
+            return
+        fi
+        if ! has_layout "${work_dir}/${test_file}" "${output##*$'\n'}"; then
+            echo "  ${slug}: ${test_file} doesn't have the layout that the test runner needs" >&2
             failed+=("${slug}")
             return
         fi
