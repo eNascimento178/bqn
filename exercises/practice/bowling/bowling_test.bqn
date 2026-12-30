@@ -87,7 +87,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 26 assert.ShouldEqual Score 0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿10‿10‿6}
   }
   {
-    description ⇐ "the second bonus rolls after a strike in the last frame cannot be a strike if the first one is not a strike"
+    description ⇐ "the second bonus roll after a strike in the last frame cannot be a strike if the first one is not a strike"
     Test ⇐ {𝕊 ·: 0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿0‿10‿6 Roll assert._shouldFailWith_ "Pin count exceeds pins on the lane" 10}
   }
   {

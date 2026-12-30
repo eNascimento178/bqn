@@ -3,15 +3,15 @@
 
 suite ⇐ ⟨
   {
-    description ⇐ "year not divisible by 4 in common year"
+    description ⇐ "year not divisible by 4 is not a leap year"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Leap_year 2015}
   }
   {
-    description ⇐ "year divisible by 2, not divisible by 4 in common year"
+    description ⇐ "year divisible by 2, not divisible by 4 is not a leap year"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Leap_year 1970}
   }
   {
-    description ⇐ "year divisible by 4, not divisible by 100 in leap year"
+    description ⇐ "year divisible by 4, not divisible by 100 is a leap year"
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Leap_year 1996}
   }
   {
@@ -19,7 +19,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Leap_year 1960}
   }
   {
-    description ⇐ "year divisible by 100, not divisible by 400 in common year"
+    description ⇐ "year divisible by 100, not divisible by 400 is not a leap year"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Leap_year 2100}
   }
   {
@@ -27,7 +27,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Leap_year 1900}
   }
   {
-    description ⇐ "year divisible by 400 is leap year"
+    description ⇐ "year divisible by 400 is a leap year"
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Leap_year 2000}
   }
   {
@@ -35,7 +35,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Leap_year 2400}
   }
   {
-    description ⇐ "year divisible by 200, not divisible by 400 in common year"
+    description ⇐ "year divisible by 200, not divisible by 400 is not a leap year"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Leap_year 1800}
   }
 ⟩

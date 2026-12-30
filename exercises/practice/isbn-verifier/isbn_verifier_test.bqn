@@ -3,15 +3,15 @@
 
 suite ⇐ ⟨
   {
-    description ⇐ "valid isbn"
+    description ⇐ "valid ISBN"
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Is_valid "3-598-21508-8"}
   }
   {
-    description ⇐ "invalid isbn check digit"
+    description ⇐ "invalid ISBN check digit"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "3-598-21508-9"}
   }
   {
-    description ⇐ "valid isbn with a check digit of 10"
+    description ⇐ "valid ISBN with a check digit of 10"
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Is_valid "3-598-21507-X"}
   }
   {
@@ -19,11 +19,11 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "3-598-21507-A"}
   }
   {
-    description ⇐ "invalid check digit in isbn is not treated as zero"
+    description ⇐ "invalid check digit in ISBN is not treated as zero"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "4-598-21507-B"}
   }
   {
-    description ⇐ "invalid character in isbn is not treated as zero"
+    description ⇐ "invalid character in ISBN is not treated as zero"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "3-598-P1581-X"}
   }
   {
@@ -39,27 +39,27 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "3-598-2X507-5"}
   }
   {
-    description ⇐ "valid isbn without separating dashes"
+    description ⇐ "valid ISBN without separating dashes"
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Is_valid "3598215088"}
   }
   {
-    description ⇐ "isbn without separating dashes and X as check digit"
+    description ⇐ "ISBN without separating dashes and X as check digit"
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual Is_valid "359821507X"}
   }
   {
-    description ⇐ "isbn without check digit and dashes"
+    description ⇐ "ISBN without check digit and dashes"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "359821507"}
   }
   {
-    description ⇐ "too long isbn and no dashes"
+    description ⇐ "too long ISBN and no dashes"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "3598215078X"}
   }
   {
-    description ⇐ "too short isbn"
+    description ⇐ "too short ISBN"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "00"}
   }
   {
-    description ⇐ "isbn without check digit"
+    description ⇐ "ISBN without check digit"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "3-598-21507"}
   }
   {
@@ -67,7 +67,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "3-598-21515-X"}
   }
   {
-    description ⇐ "empty isbn"
+    description ⇐ "empty ISBN"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid ""}
   }
   {
@@ -83,7 +83,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "3598P215088"}
   }
   {
-    description ⇐ "input is too long but contains a valid isbn"
+    description ⇐ "input is too long but contains a valid ISBN"
     Test ⇐ {𝕊 ·: 0 assert.ShouldEqual Is_valid "98245726788"}
   }
 ⟩

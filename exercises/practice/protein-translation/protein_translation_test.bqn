@@ -111,7 +111,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: ⟨"Methionine", "Methionine"⟩ assert.ShouldEqual Proteins "AUGAUG"}
   }
   {
-    description ⇐ "Unknown amino acids, not part of a codon, can't translate"
+    description ⇐ "Unknown nucleotides, not part of a codon, can't translate"
     Test ⇐ {𝕊 ·: Proteins assert._shouldFailWith_ "Invalid codon" "XYZ"}
   }
   {

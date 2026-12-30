@@ -110,4 +110,12 @@ suite ⇐ ⟨
     description ⇐ "Invalid board: players kept playing after a win"
     Test ⇐ {𝕊 ·: Gamestate assert._shouldFailWith_ "Impossible board: game should have ended after the game was won" ⟨"XXX", "OOO", "XOX"⟩}
   }
+  {
+    description ⇐ "Invalid board: O kept playing after X wins"
+    Test ⇐ {𝕊 ·: Gamestate assert._shouldFailWith_ "Impossible board: game should have ended after the game was won" ⟨"OO ", "XXX", " O "⟩}
+  }
+  {
+    description ⇐ "Invalid board: X kept playing after O wins"
+    Test ⇐ {𝕊 ·: Gamestate assert._shouldFailWith_ "Impossible board: game should have ended after the game was won" ⟨"XX ", "OOO", " XX"⟩}
+  }
 ⟩

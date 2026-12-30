@@ -23,7 +23,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 0‿2‿2‿3‿8‿100‿4‿50‿¯2 assert.ShouldEqual Flatten ⟨0, 2, ⟨2‿3, 8, 100, 4, ⟨⟨⟨50⟩⟩⟩⟩, ¯2⟩}
   }
   {
-    description ⇐ "6 level nesting"
+    description ⇐ "5 level nesting with multiple nested arrays"
     Test ⇐ {𝕊 ·: 1‿2‿3‿4‿5‿6‿7‿8 assert.ShouldEqual Flatten ⟨1, ⟨2, ⟨⟨3⟩⟩, ⟨4, ⟨⟨5⟩⟩⟩, 6, 7⟩, 8⟩}
   }
   {
@@ -39,7 +39,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 1‿4 assert.ShouldEqual Flatten ⟨1, @, @, 4⟩}
   }
   {
-    description ⇐ "6 level nested array with null values"
+    description ⇐ "4 level nested array with null values"
     Test ⇐ {𝕊 ·: 0‿2‿2‿3‿8‿100‿¯2 assert.ShouldEqual Flatten ⟨0, 2, ⟨2‿3, 8, ⟨⟨100⟩⟩, @, ⟨⟨@⟩⟩⟩, ¯2⟩}
   }
   {

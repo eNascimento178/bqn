@@ -11,7 +11,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual {k ← Key 𝕩 ⋄ "aaaaaaaaaa"≡k Decode 10↑k} @}
   }
   {
-    description ⇐ "decode: Is reversible. I.e., if you apply decode in a encoded result, you must see the same plaintext encode parameter as a result of the decode method"
+    description ⇐ "decode: Is reversible. I.e., if you apply decode to an encoded result, you must see the same plaintext encode parameter as a result of the decode method"
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual {k ← Key 𝕩 ⋄ "abcdefghij"≡k Decode k Encode "abcdefghij"} @}
   }
   {
@@ -27,7 +27,7 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: "aaaaaaaaaa" assert.ShouldEqual "abcdefghij" Decode "abcdefghij"}
   }
   {
-    description ⇐ "decode: Is reversible. I.e., if you apply decode in a encoded result, you must see the same plaintext encode parameter as a result of the decode method"
+    description ⇐ "decode: Is reversible. I.e., if you apply decode to an encoded result, you must see the same plaintext encode parameter as a result of the decode method"
     Test ⇐ {𝕊 ·: "abcdefghij" assert.ShouldEqual "abcdefghij" Decode "abcdefghij" Encode "abcdefghij"}
   }
   {

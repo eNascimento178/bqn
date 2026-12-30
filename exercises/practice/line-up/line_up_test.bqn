@@ -59,11 +59,31 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: "Washi, you are the 21st customer we serve today. Thank you!" assert.ShouldEqual "Washi" Format 21}
   }
   {
+    description ⇐ "format exceptional ordinal numeral 22 ending in nd even though it is a multiple of 11"
+    Test ⇐ {𝕊 ·: "Ingrid, you are the 22nd customer we serve today. Thank you!" assert.ShouldEqual "Ingrid" Format 22}
+  }
+  {
+    description ⇐ "format exceptional ordinal numeral 33 ending in rd even though it is a multiple of 11"
+    Test ⇐ {𝕊 ·: "Mario, you are the 33rd customer we serve today. Thank you!" assert.ShouldEqual "Mario" Format 33}
+  }
+  {
+    description ⇐ "format exceptional ordinal numeral 52 ending in nd even though it is a multiple of 13"
+    Test ⇐ {𝕊 ·: "Quentin, you are the 52nd customer we serve today. Thank you!" assert.ShouldEqual "Quentin" Format 52}
+  }
+  {
     description ⇐ "format exceptional ordinal numeral 62"
     Test ⇐ {𝕊 ·: "Nayra, you are the 62nd customer we serve today. Thank you!" assert.ShouldEqual "Nayra" Format 62}
   }
   {
-    description ⇐ "format exceptional ordinal numeral 100"
+    description ⇐ "format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12"
+    Test ⇐ {𝕊 ·: "Ugo, you are the 72nd customer we serve today. Thank you!" assert.ShouldEqual "Ugo" Format 72}
+  }
+  {
+    description ⇐ "format exceptional ordinal numeral 91 ending in st even though it is a multiple of 13"
+    Test ⇐ {𝕊 ·: "Boris, you are the 91st customer we serve today. Thank you!" assert.ShouldEqual "Boris" Format 91}
+  }
+  {
+    description ⇐ "format non-exceptional ordinal numeral 100"
     Test ⇐ {𝕊 ·: "John, you are the 100th customer we serve today. Thank you!" assert.ShouldEqual "John" Format 100}
   }
   {
@@ -77,5 +97,9 @@ suite ⇐ ⟨
   {
     description ⇐ "format exceptional ordinal numeral 123"
     Test ⇐ {𝕊 ·: "Yma, you are the 123rd customer we serve today. Thank you!" assert.ShouldEqual "Yma" Format 123}
+  }
+  {
+    description ⇐ "format large number 972 ending in nd even though it is a multiple of 12"
+    Test ⇐ {𝕊 ·: "Elias, you are the 972nd customer we serve today. Thank you!" assert.ShouldEqual "Elias" Format 972}
   }
 ⟩

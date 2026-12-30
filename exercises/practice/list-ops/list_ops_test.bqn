@@ -83,8 +83,12 @@ suite ⇐ ⟨
     Test ⇐ {𝕊 ·: ⟨⟩ assert.ShouldEqual Reverse ⟨⟩}
   }
   {
-    description ⇐ "reverse: non-empty list"
+    description ⇐ "reverse: non-empty even-length list"
     Test ⇐ {𝕊 ·: 7‿5‿3‿1 assert.ShouldEqual Reverse 1‿3‿5‿7}
+  }
+  {
+    description ⇐ "reverse: non-empty odd-length list"
+    Test ⇐ {𝕊 ·: 13‿11‿9‿7‿5‿3‿1 assert.ShouldEqual Reverse 1‿3‿5‿7‿9‿11‿13}
   }
   {
     description ⇐ "reverse: list of lists is not flattened"

@@ -90,4 +90,8 @@ suite ⇐ ⟨
     description ⇐ "y as second letter in two letter word"
     Test ⇐ {𝕊 ·: "ymay" assert.ShouldEqual Translate "my"}
   }
+  {
+    description ⇐ "a whole phrase"
+    Test ⇐ {𝕊 ·: "ywhay oday idssquay enjoyay xraysay" assert.ShouldEqual Translate "why do squids enjoy xrays"}
+  }
 ⟩
