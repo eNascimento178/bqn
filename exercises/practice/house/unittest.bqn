@@ -9,7 +9,7 @@
 #   ignore        optional: 1 to skip the test, 0 to run it. Anything else is an error
 
 ⟨assert⟩ ⇐                             # for the test files
-⟨RunSuite, Report⟩ ⇐                   # to run the tests from BQN code
+⟨RunSuite, Report, Describe⟩ ⇐         # to run the tests from BQN code
 ⟨RunTest⟩ ⇐                            # for tests/unittest_test.bqn
 
 # ---- Helpers ----
