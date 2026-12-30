@@ -2,7 +2,7 @@
 
 Review from December 2026. The findings first came from reading the code against the [BQN spec](https://mlochbaum.github.io/BQN/spec/index.html). The track-repo ones were later checked with CBQN (in WSL); the test runner was not.
 
-## What the `experiments-20-exercises` branch adds
+## What this draft adds
 
 Made by Claude Code on 15 December 2026, for review, and extended on 22 December 2026 with 93 more practice exercises: every one in problem-specifications that fits BQN (see "Exercises left out" for the others). Everything below was run with CBQN in WSL.
 
@@ -13,8 +13,12 @@ Made by Claude Code on 15 December 2026, for review, and extended on 22 December
 | Test generator | writes all the test files; `leap` comes out identical to the hand-written one |
 | Test format | the suites of [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism), as the [test runner](https://github.com/exercism/bqn-test-runner) expects them (see "Test files") |
 
-The first commit of the branch is a copy of the uncommitted work that was on `main`: `leap`, the test format, `bin/test` and this file.
+The first commit of the draft is a copy of the uncommitted work that was on `main`: `leap`, the test format, `bin/test` and this file.
 `main` itself was not changed.
+
+The earlier drafts of a test framework, in `tools/unittest`, were removed on 30 December 2026: [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism) replaces them. They are still in the git history (commit `c22c1dc`).
+
+- [ ] Sync 11 exercises with the newer canonical data, and generate their tests again: bob, bowling, flatten-array, isbn-verifier, leap, line-up, list-ops, pig-latin, protein-translation, simple-cipher and state-of-tic-tac-toe.
 
 ### How to check it
 
