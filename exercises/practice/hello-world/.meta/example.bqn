@@ -1,2 +1,1 @@
-Hello_world ← "Hello, World!"
-
+Hello_world ⇐ {𝕊: "Hello, World!"}

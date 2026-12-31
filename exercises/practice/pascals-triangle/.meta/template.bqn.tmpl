@@ -1,0 +1,11 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Rows⟩ ← •Import "pascals_triangle.bqn"
+
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Rows {{ Lit t.In "count" }}}
+  }
+{% end %}
+⟩

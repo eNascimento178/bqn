@@ -1,0 +1,11 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Score⟩ ← •Import "darts.bqn"
+
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "x" }} Score {{ Lit t.In "y" }}}
+  }
+{% end %}
+⟩

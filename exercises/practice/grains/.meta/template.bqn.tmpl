@@ -1,0 +1,19 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Square, Total⟩ ← •Import "grains.bqn"
+
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+{% if t.error %}
+    Test ⇐ {𝕊 ·: Square assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "square" }}}
+{% else %}
+{% if t.property≡"total" %}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Total @}
+{% else %}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Square {{ Lit t.In "square" }}}
+{% end %}
+{% end %}
+  }
+{% end %}
+⟩

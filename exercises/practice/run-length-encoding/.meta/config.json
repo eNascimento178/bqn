@@ -1,0 +1,20 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "run_length_encoding.bqn"
+    ],
+    "test": [
+      "run_length_encoding_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "blurb": "Implement run-length encoding and decoding.",
+  "source": "Wikipedia",
+  "source_url": "https://en.wikipedia.org/wiki/Run-length_encoding"
+}

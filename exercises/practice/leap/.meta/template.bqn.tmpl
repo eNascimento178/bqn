@@ -1,0 +1,11 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Leap_year⟩ ← •Import "leap.bqn"
+
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Leap_year {{ Lit t.In "year" }}}
+  }
+{% end %}
+⟩

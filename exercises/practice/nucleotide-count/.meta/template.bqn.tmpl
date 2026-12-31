@@ -1,0 +1,15 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Nucleotide_counts⟩ ← •Import "nucleotide_count.bqn"
+
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+{% if t.error %}
+    Test ⇐ {𝕊 ·: Nucleotide_counts assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "strand" }}}
+{% else %}
+    Test ⇐ {𝕊 ·: {{ Lit t.Out¨"A"‿"C"‿"G"‿"T" }} assert.ShouldEqual Nucleotide_counts {{ Lit t.In "strand" }}}
+{% end %}
+  }
+{% end %}
+⟩

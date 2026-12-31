@@ -1,0 +1,21 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Distance⟩ ← •Import "hamming.bqn"
+
+{# long strands go in args, to keep the Test line short #}
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+{% if t.error %}
+    Test ⇐ {𝕊 ·: {{ Lit t.In "strand1" }} Distance assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "strand2" }}}
+{% else %}
+{% if 8<≠t.In "strand1" %}
+    args ⇐ {strand1 ⇐ {{ Lit t.In "strand1" }}, strand2 ⇐ {{ Lit t.In "strand2" }}}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual args.strand1 Distance args.strand2}
+{% else %}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit t.In "strand1" }} Distance {{ Lit t.In "strand2" }}}
+{% end %}
+{% end %}
+  }
+{% end %}
+⟩

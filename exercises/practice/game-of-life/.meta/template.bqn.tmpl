@@ -1,0 +1,13 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Tick⟩ ← •Import "game_of_life.bqn"
+
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+    cells ⇐ {{ Table t.In "matrix" }}
+    expected ⇐ {{ Table t.expected }}
+    Test ⇐ {𝕊 ·: expected assert.ShouldEqual Tick cells}
+  }
+{% end %}
+⟩

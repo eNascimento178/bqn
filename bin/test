@@ -1,35 +1,161 @@
 #!/usr/bin/env bash
 
 # Synopsis:
-# Test the track's exercises.
-# 
-# At a minimum, this file must check if the example/exemplar solution of each 
-# Practice/Concept Exercise passes the exercise's tests.
+# Check every exercise against its tests:
+# - the stub (practice) must fail all its tests: none passes;
+# - the example (practice) or exemplar (concept) solution must pass them all.
 #
-# To check this, you usually have to (temporarily) replace the exercise's solution files
-# with its exemplar/example files.
+# - its unittest.bqn must be the same as the one of hello-world, and be listed
+#   in files.editor of .meta/config.json. bin/update-unittest changes them all.
 #
-# If your track uses skipped tests, make sure to (temporarily) enable these tests
-# before running the tests.
+# Each exercise is copied to a temporary folder, and its tests run there with
+# its own copy of the framework: `bqn unittest.bqn --all <test file>` prints a
+# report and exits with 1 if a test fails or gives an error. For the solution,
+# its files are replaced with the example/exemplar files listed in
+# .meta/config.json.
 #
-# The path to the solution/example/exemplar files can be found in the exercise's
-# .meta/config.json file, or possibly inferred from the exercise's directory name.
-
+# The test runner takes the code of each test from the text of the test file, so
+# each test must be between a line "  {" and a line "  }", with a line that starts
+# with "    Test ⇐ {𝕊 ·:".
+#
+# Requires: bqn (CBQN) and jq on the PATH.
+#
 # Example:
-# ./bin/test
+# ./bin/test           # all exercises
+# ./bin/test leap      # only the exercises named
 
-# Verify the Concept Exercises
-for concept_exercise_dir in ./exercises/concept/*/; do
-    if [ -d $concept_exercise_dir ]; then
-        echo "Checking $(basename "${concept_exercise_dir}") exercise..."
-        # TODO: run command to verify that the exemplar solution passes the tests
+set -uo pipefail
+
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+tmp_dir="$(mktemp -d)"
+trap 'rm -rf "${tmp_dir}"' EXIT
+
+for tool in bqn jq; do
+    if ! command -v "${tool}" > /dev/null; then
+        echo "error: ${tool} is not on the PATH" >&2
+        exit 2
     fi
 done
 
-# Verify the Practice Exercises
-for practice_exercise_dir in ./exercises/practice/*/; do
-    if [ -d $practice_exercise_dir ]; then
-        echo "Checking $(basename "${practice_exercise_dir}") exercise..."
-        # TODO: run command to verify that the example solution passes the tests
+failed=()
+checked=0
+
+# Every exercise has the same copy of the test framework
+framework="${repo_dir}/exercises/practice/hello-world/unittest.bqn"
+
+# $1: test file, $2: the last line of the report, with the number of tests
+has_layout() {
+    local total=0 number line
+    for number in $(grep -oE '[0-9]+' <<< "$2"); do total=$((total + number)); done
+    for line in '^  \{$' '^  \}$' '^    Test ⇐ \{𝕊 ·:( .*\})?$'; do
+        [[ "$(grep -cE "${line}" "$1")" -eq "${total}" ]] || return 1
+    done
+}
+
+# $1: exercise dir, $2: jq key holding the reference solution (example or exemplar)
+check_exercise() {
+    local exercise_dir="$1" key="$2"
+    local slug config work_dir
+    slug="$(basename "${exercise_dir}")"
+    config="${exercise_dir}/.meta/config.json"
+    work_dir="${tmp_dir}/${slug}"
+
+    echo "Checking ${slug} exercise..."
+
+    if ! cmp -s "${exercise_dir}/unittest.bqn" "${framework}"; then
+        echo "  ${slug}: unittest.bqn is missing, or not the one of hello-world" >&2
+        failed+=("${slug}")
+        return
     fi
+    if ! jq -e '.files.editor | index("unittest.bqn")' "${config}" > /dev/null; then
+        echo "  ${slug}: unittest.bqn is not in files.editor of .meta/config.json" >&2
+        failed+=("${slug}")
+        return
+    fi
+
+    cp -r "${exercise_dir}" "${work_dir}"
+
+    local solutions references tests
+    mapfile -t solutions < <(jq -r '.files.solution[]' "${config}")
+    mapfile -t references < <(jq -r ".files.${key}[]" "${config}")
+    mapfile -t tests < <(jq -r '.files.test[]' "${config}")
+
+    if [[ ${#solutions[@]} -ne ${#references[@]} ]]; then
+        echo "  ${slug}: ${#solutions[@]} solution file(s) but ${#references[@]} ${key} file(s)" >&2
+        failed+=("${slug}")
+        return
+    fi
+
+    local test_file output
+    # The stub: no test may pass
+    for test_file in "${tests[@]}"; do
+        output="$(cd "${work_dir}" && bqn unittest.bqn --all "${test_file}" 2>&1)"
+        if ! grep -q '^0 pass, ' <<< "${output}"; then
+            echo "${output}"
+            echo "  ${slug}: the stub has to fail every test of ${test_file}" >&2
+            failed+=("${slug}")
+            return
+        fi
+        if ! has_layout "${work_dir}/${test_file}" "${output##*$'\n'}"; then
+            echo "  ${slug}: ${test_file} doesn't have the layout that the test runner needs" >&2
+            failed+=("${slug}")
+            return
+        fi
+    done
+
+    local i
+    for i in "${!solutions[@]}"; do
+        cp "${exercise_dir}/${references[$i]}" "${work_dir}/${solutions[$i]}"
+    done
+
+    # The solution: every test must pass
+    for test_file in "${tests[@]}"; do
+        if ! output="$(cd "${work_dir}" && bqn unittest.bqn --all "${test_file}" 2>&1)"; then
+            echo "${output}"
+            echo "  ${slug}: the ${key} solution fails ${test_file}" >&2
+            failed+=("${slug}")
+            return
+        fi
+        echo "  $(tail -n 1 <<< "${output}")"
+    done
+
+    checked=$((checked + 1))
+}
+
+# $1: slug; true when no names were given or the slug is one of them
+selected() {
+    [[ ${#only[@]} -eq 0 ]] && return 0
+    local slug="$1" name
+    for name in "${only[@]}"; do
+        [[ "${name}" == "${slug}" ]] && return 0
+    done
+    return 1
+}
+
+only=("$@")
+
+for exercise_dir in "${repo_dir}"/exercises/concept/*/; do
+    [[ -d "${exercise_dir}" ]] || continue
+    exercise_dir="${exercise_dir%/}"
+    selected "$(basename "${exercise_dir}")" || continue
+    check_exercise "${exercise_dir}" exemplar
 done
+
+for exercise_dir in "${repo_dir}"/exercises/practice/*/; do
+    [[ -d "${exercise_dir}" ]] || continue
+    exercise_dir="${exercise_dir%/}"
+    selected "$(basename "${exercise_dir}")" || continue
+    check_exercise "${exercise_dir}" example
+done
+
+if [[ ${#only[@]} -gt 0 && $((checked + ${#failed[@]})) -eq 0 ]]; then
+    echo "error: no exercise named ${only[*]}" >&2
+    exit 2
+fi
+
+echo
+if [[ ${#failed[@]} -gt 0 ]]; then
+    echo "${#failed[@]} exercise(s) failed: ${failed[*]}"
+    exit 1
+fi
+echo "All ${checked} exercise(s) passed"

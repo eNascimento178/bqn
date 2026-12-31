@@ -1,0 +1,11 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Valid⟩ ← •Import "luhn.bqn"
+
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Valid {{ Lit t.In "value" }}}
+  }
+{% end %}
+⟩

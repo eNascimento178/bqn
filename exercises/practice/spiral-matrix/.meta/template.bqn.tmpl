@@ -1,0 +1,11 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Spiral_matrix⟩ ← •Import "spiral_matrix.bqn"
+
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: ({{ Rows t.expected }}) assert.ShouldEqual Spiral_matrix {{ Lit t.In "size" }}}
+  }
+{% end %}
+⟩

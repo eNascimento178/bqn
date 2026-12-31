@@ -1,4 +1,1 @@
-
-⟨Hello_world⟩⇐
-
-Hello_world ← {𝕊: "Goodbye, Mars!"}
+Hello_world ⇐ {𝕊: "Goodbye, Mars!"}

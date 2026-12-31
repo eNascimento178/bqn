@@ -1,0 +1,11 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Is_armstrong_number⟩ ← •Import "armstrong_numbers.bqn"
+
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Is_armstrong_number {{ Lit t.In "number" }}}
+  }
+{% end %}
+⟩

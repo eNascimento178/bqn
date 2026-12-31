@@ -1,0 +1,20 @@
+{
+  "authors": [],
+  "files": {
+    "solution": [
+      "armstrong_numbers.bqn"
+    ],
+    "test": [
+      "armstrong_numbers_test.bqn"
+    ],
+    "example": [
+      ".meta/example.bqn"
+    ],
+    "editor": [
+      "unittest.bqn"
+    ]
+  },
+  "blurb": "Determine if a number is an Armstrong number.",
+  "source": "Wikipedia",
+  "source_url": "https://en.wikipedia.org/wiki/Narcissistic_number"
+}

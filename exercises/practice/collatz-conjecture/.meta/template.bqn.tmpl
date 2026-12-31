@@ -1,0 +1,15 @@
+⟨assert⟩ ← •Import "unittest.bqn"
+⟨Steps⟩ ← •Import "collatz_conjecture.bqn"
+
+suite ⇐ ⟨
+{% for t in tests %}
+  {
+    description ⇐ {{ t.desc }}
+{% if t.error %}
+    Test ⇐ {𝕊 ·: Steps assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "number" }}}
+{% else %}
+    Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Steps {{ Lit t.In "number" }}}
+{% end %}
+  }
+{% end %}
+⟩
