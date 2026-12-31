@@ -1,21 +1,12 @@
 # Help
 
-<!-- TODO: write document
+- The [BQN documentation][bqn-documentation-link] explains every primitive, with examples; the [help pages][help-pages-link] give one short page for each symbol.
+- [BQNcrate][bqncrate-link] collects short solutions to common problems: search it for what you want to do.
+- To try a piece of code, paste it in the REPL (`bqn`) or in the [online REPL][online-repl-link].
+- Ask on the [BQN forums][bqn-forums-link], where BQN programmers chat.
 
-  This document should contain track-specific instructions on how to get help when
-  the student is stuck.
-
-  The instructions should be short and to the point.
-
-  You could link to resources like Gitter channels, forums or mailing lists:
-  whatever can help a student become unstuck.
-
-  This document should **not** link to Exercism-wide (track-agnostic) help resources,
-  as those resources will automatically be included in the HELP.md file.
-
-  The links in this document can overlap with those in docs/LEARNING.md or docs/RESOURCES.md
-
-  When a student downloads an exercise via the CLI, this file's contents are
-  included into the HELP.md file.
-
-  See https://exercism.org/docs/building/tracks/shared-files for more information. -->
+[bqn-documentation-link]: https://mlochbaum.github.io/BQN/doc/index.html
+[help-pages-link]: https://mlochbaum.github.io/BQN/help/index.html
+[bqncrate-link]: https://mlochbaum.github.io/bqncrate/
+[online-repl-link]: https://mlochbaum.github.io/BQN/try.html
+[bqn-forums-link]: https://mlochbaum.github.io/BQN/community/forums.html
