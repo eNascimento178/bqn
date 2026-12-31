@@ -5,7 +5,7 @@
 suite ⇐ ⟨
 {% for t in tests %}
   {
-    description ⇐ {{ t.long }}
+    description ⇐ {{ t.fullDescr }}
 {% if t.error %}
     Test ⇐ {𝕊 ·: {{ Name t.property }} assert._shouldFailWith_ {{ t.message }} {{ Lit {16⊸×⊸+˜´⌽16|"0123456789abcdef"⊐2↓𝕩}¨t.In "message" }}}
 {% else %}

@@ -4,7 +4,7 @@
 suite ⇐ ⟨
 {% for t in tests %}
   {
-    description ⇐ {{ t.long }}
+    description ⇐ {{ t.fullDescr }}
 {% if t.property≡"expreal" %}
     Test ⇐ {𝕊 ·: {{ Lit t.expected }} 1e¯9 assert._shouldEqualWithin {{ Lit ⊑t.inputs }} Expreal {{ Lit 1⊑t.inputs }}}
 {% else %}

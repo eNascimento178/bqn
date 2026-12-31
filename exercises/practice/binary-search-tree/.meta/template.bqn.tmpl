@@ -4,7 +4,7 @@
 suite ⇐ ⟨
 {% for t in tests %}
   {
-    description ⇐ {{ t.long }}
+    description ⇐ {{ t.fullDescr }}
 {% if t.property≡"data" %}
     Test ⇐ {𝕊 ·: {{ {(<"null")≡𝕩 ? "⟨⟩" ; d‿l‿r ← 1⊏𝕩 ⋄ ∾⟨"⟨", Lit •ParseFloat d, ", ", 𝕊 l, ", ", 𝕊 r, "⟩"⟩} t.expected }} assert.ShouldEqual Data {{ Lit •ParseFloat¨t.In "treeData" }}}
 {% else %}

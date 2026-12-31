@@ -4,7 +4,7 @@
 suite ⇐ ⟨
 {% for t in tests %}
   {
-    description ⇐ {{ t.long }}
+    description ⇐ {{ t.fullDescr }}
 {% if t.property≡"canAttack" %}
     Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ Lit 1⊏⊑1⊏t.In "white_queen" }} Can_attack {{ Lit 1⊏⊑1⊏t.In "black_queen" }}}
 {% else %}

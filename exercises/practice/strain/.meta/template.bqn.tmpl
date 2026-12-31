@@ -5,7 +5,7 @@
 suite ⇐ ⟨
 {% for t in tests %}
   {
-    description ⇐ {{ t.long }}
+    description ⇐ {{ t.fullDescr }}
     Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual {{ (⊑"fn(x) -> true"‿"fn(x) -> false"‿"fn(x) -> x % 2 == 1"‿"fn(x) -> x % 2 == 0"‿"fn(x) -> starts_with(x, 'z')"‿"fn(x) -> contains(x, 5)"⊐<t.In "predicate")⊑"{1⊣𝕩}"‿"{0⊣𝕩}"‿"{1=2|𝕩}"‿"{0=2|𝕩}"‿"{'z'=⊑𝕩}"‿"{∨´5=𝕩}" }} _{{ t.property }} {{ Lit t.In "list" }}}
   }
 {% end %}

@@ -4,7 +4,7 @@
 suite ⇐ ⟨
 {% for t in tests %}
   {
-    description ⇐ {{ t.long }}
+    description ⇐ {{ t.fullDescr }}
 {% if t.error %}
     Test ⇐ {𝕊 ·: {{ Lit t.In "min" }} {{ Name t.property }} assert._shouldFailWith_ {{ t.message }} {{ Lit t.In "max" }}}
 {% else %}

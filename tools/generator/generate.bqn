@@ -27,15 +27,15 @@ Key ← {k 𝕊 o: ∨´(⊏o)≡¨<k}
 # Every case, with nested groups flattened
 Cases ← {"cases" Key 𝕩 ? ∾𝕊¨"cases" Get 𝕩 ; ⟨𝕩⟩}
 
+# The top-level groups, each with its cases flattened: a case outside a group is a group of its own
+Groups ← {Cases¨ "cases" Get 𝕩}
+
 # The uuids of tests.toml, without those marked include = false
 Included ← {
   lines ← •FLines 𝕩
   sections ← 1↓(+`'['=⊑∘(∾⟜" ")¨lines)⊔lines
   {1↓¯1↓⊑𝕩}¨ (¬∘(∨´"include = false"⊸≡¨)¨)⊸/ sections
 }
-
-# "property: description"
-Long ← {∾⟨"property" Get 𝕩, ": ", "description" Get 𝕩⟩}
 
 # Object → a namespace with the fields a template can use
 Test ← {n 𝕊 case:
@@ -46,7 +46,7 @@ Test ← {n 𝕊 case:
   input ← "input" Get case
   order ⇐ n
   desc ⇐ Quote description
-  long ⇐ Quote Long case                   # for when descriptions repeat
+  fullDescr ⇐ Quote ∾⟨property,": ",description⟩   # for when descriptions repeat
   inputs ⇐ {2==𝕩 ? 1⊏𝕩 ; ⟨⟩} input
   names ⇐ {2==𝕩 ? ⊏𝕩 ; ⟨⟩} input
   In ⇐ {𝕩 Get input}
@@ -55,13 +55,17 @@ Test ← {n 𝕊 case:
   message ⇐ {𝕊 e: error ? Quote "error" Get e ; ""} expected
 }
 
-# The names a template sees: slug, tests, and the helpers
+# The names a template sees: slug, tests, groups, and the helpers
+# A group emptied by tests.toml is kept, so the others stay at their place
 Context ← {𝕊 slug:
   data ← Parse Read slug
-  toml ← root∾"exercises/practice/"∾slug∾"/.meta/tests.toml"
-  cases ← (("uuid"⊸Get¨)⊸(∊⟜(Included toml)⊣))⊸/ Cases data
-  (slug∾": tests.toml includes no tests") ! 0<≠cases
-  ⟨slug, (1+↕≠cases) Test¨ cases⟩
+  included ← Included root∾"exercises/practice/"∾slug∾"/.meta/tests.toml"
+  Keep ← {(("uuid"⊸Get¨𝕩)∊included)/𝕩}
+  cases ← Keep¨ Groups data
+  n ← ≠¨cases
+  (slug∾": tests.toml includes no tests") ! 0<+´n
+  tests ← (1+↕+´n) Test¨ ∾cases
+  ⟨slug, tests, ((/n)∾≠n)⊔tests⟩
 }
 
 # ---- Layout ----
@@ -90,15 +94,15 @@ Layout ← {slug‿tests 𝕊 text:
   tests {t 𝕊 block:
     d ← "description" Field block
     ("a test has to have one description: "∾t.desc) Need 1=≠d
-    ("the description is not the one of its case: "∾⊑d) Need ∨´(⊑d)⊸≡¨("    description ⇐ "∾⊢)¨t.desc‿t.long
+    ("the description is not the one of its case: "∾⊑d) Need ∨´(⊑d)⊸≡¨("    description ⇐ "∾⊢)¨t.desc‿t.fullDescr
     ("a test has to have one Test: "∾t.desc) Need 1=≠"Test" Field block
   }¨ blocks
   text
 }
 
 Generate ← {𝕊 slug:
-  name‿tests ← Context slug
+  name‿tests‿groups ← Context slug
   template ← •FChars root∾"exercises/practice/"∾slug∾"/.meta/template.bqn.tmpl"
-  names ← "slug"‿"tests"‿"⟨Lit,Quote,Rows,Table,Name,True⟩"
-  slug‿tests Layout names‿⟨name,tests,h⟩‿str Render template
+  names ← "slug"‿"tests"‿"groups"‿"⟨Lit,Quote,Rows,Table,Name,True⟩"
+  slug‿tests Layout names‿⟨name,tests,groups,h⟩‿str Render template
 }

@@ -4,7 +4,7 @@
 suite ⇐ ⟨
 {% for t in tests %}
   {
-    description ⇐ {{ t.long }}
+    description ⇐ {{ t.fullDescr }}
 {% if t.property≡"consistency" %}
     Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Decode Encode {{ Lit t.In "string" }}}
 {% else %}

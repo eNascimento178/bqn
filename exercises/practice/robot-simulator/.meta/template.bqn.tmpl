@@ -4,7 +4,7 @@
 suite ⇐ ⟨
 {% for t in tests %}
   {
-    description ⇐ {{ t.long }}
+    description ⇐ {{ t.fullDescr }}
 {% if t.property≡"create" %}
     Test ⇐ {𝕊 ·: {{ Lit ⟨1⊏t.Out "position", t.Out "direction"⟩ }} assert.ShouldEqual Create {{ Lit ⟨1⊏t.In "position", t.In "direction"⟩ }}}
 {% else %}

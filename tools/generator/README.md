@@ -47,7 +47,7 @@ The test runner takes the code of each test from the text of the file, so the ge
 
 - each test is between a line `  {` and a line `  }`, with exactly two spaces before the bracket;
 - every line inside a test that is not empty has at least four spaces before it;
-- there is one test for each case in `tests.toml`, in order, and each has one `    description ⇐ ` line, with the description of its case (`t.desc` or `t.long`), and one `    Test ⇐ ` line.
+- there is one test for each case in `tests.toml`, in order, and each has one `    description ⇐ ` line, with the description of its case (`t.desc` or `t.fullDescr`), and one `    Test ⇐ ` line.
 
 | Tag | Does |
 |---|---|
@@ -73,13 +73,33 @@ As in Jinja:
 |---|---|
 | `slug` | the exercise's slug |
 | `tests` | the list of tests |
+| `groups` | the tests by top-level group of the canonical data: a list of lists of tests |
+
+### Groups
+
+The canonical data puts its cases in groups, which often have their own kind of check.
+Instead of an `if` on `t.property`, a template can go through each group with its own pattern, as in the J track:
+
+```
+{% for t in 0⊑groups %}
+  …
+{% end %}
+{% for t in 1⊑groups %}
+  …
+{% end %}
+```
+
+- `groups` has one element for each element of the top-level `cases`, in order. Groups nested deeper are flattened into their top-level group, and a case outside any group is a group of its own.
+- A group whose cases are all left out in `tests.toml` is kept as an empty list, so the others keep their index.
+- `t.order` counts across all groups, and the Layout check still wants every case, in order, so go through the groups in order and leave none out unless it is empty.
+- `tests` is all groups joined: use it when one pattern fits every case.
 
 ### Fields of a test `t`
 
 | Field | Contains |
 |---|---|
 | `t.desc` | the description as a string literal |
-| `t.long` | the same for `property: description`, for exercises whose descriptions repeat |
+| `t.fullDescr` | the same for `property: description`, for exercises whose descriptions repeat |
 | `t.description`, `t.property`, `t.uuid` | as in the canonical data |
 | `t.In "year"` | the input called `year` |
 | `t.inputs`, `t.names` | all the input values, and their names |

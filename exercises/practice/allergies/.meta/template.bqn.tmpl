@@ -4,7 +4,7 @@
 suite ⇐ ⟨
 {% for t in tests %}
   {
-    description ⇐ {{ t.long }}
+    description ⇐ {{ t.fullDescr }}
 {% if t.property≡"list" %}
     Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual List {{ Lit t.In "score" }}}
 {% else %}

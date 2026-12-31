@@ -5,22 +5,30 @@ IsScore ← {(3≤𝕩)∧𝕩≤18}
 Abilities ← {𝕊 c: ⟨c.strength, c.dexterity, c.constitution, c.intelligence, c.wisdom, c.charisma⟩}
 
 suite ⇐ ⟨
-{% for t in tests %}
+{# ability modifier #}
+{% for t in 0⊑groups %}
   {
     description ⇐ {{ t.desc }}
-{% if t.property≡"modifier" %}
     Test ⇐ {𝕊 ·: {{ Lit t.expected }} assert.ShouldEqual Modifier {{ Lit t.In "score" }}}
+  }
 {% end %}
-{% if t.property≡"ability" %}
+{# random ability is within range #}
+{% for t in 1⊑groups %}
+  {
+    description ⇐ {{ t.desc }}
     Test ⇐ {𝕊 ·: 1 assert.ShouldEqual IsScore Ability @}
+  }
 {% end %}
-{% if t.property≡"character" %}
+{# random character is valid #}
+{% for t in 2⊑groups %}
+  {
+    description ⇐ {{ t.desc }}
     Test ⇐ {𝕊 ·:
       character ← Character @
       hitpoints ← 10+Modifier character.constitution
       1‿hitpoints assert.ShouldEqual (∧´IsScore Abilities character)‿character.hitpoints
     }
-{% end %}
   }
 {% end %}
+{# groups 3 and 4, each ability is only calculated once, are excluded in tests.toml #}
 ⟩
