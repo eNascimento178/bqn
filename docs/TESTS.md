@@ -1,7 +1,7 @@
 # Tests
 
-The tests use a small test framework, `unittest.bqn`, from [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism).
-You need [CBQN](https://github.com/dzaima/CBQN) to run them: see [Installation](/docs/tracks/bqn/installation).
+The tests use a small test framework, `unittest.bqn`, from [BQN-unittest][bqn-unittest-link].
+You need [CBQN][cbqn-link] to run them: see [Installation][installation-link].
 
 ## The framework comes with each exercise
 
@@ -57,7 +57,7 @@ The expected value is on the left of the check, and the call of your solution on
 |---|---|
 | `expected assert.ShouldEqual F x` | the result matches the expected value, with `≡` |
 | `expected tolerance assert._shouldEqualWithin F x` | the result is a number, or an array of numbers, at most `tolerance` away from the expected one |
-| `w F assert._shouldFailWith_ message x` | the call fails, and the message of the error is `message` |
+| `w F assert._shouldFailWith_ message x` | the call raises an error whose message is `message` |
 
 To see what a call gives, paste it in the REPL, after importing your solution: `⟨Distance⟩ ← •Import "hamming.bqn"`.
 
@@ -70,3 +70,7 @@ When the instructions of an exercise give an error message, the tests check it: 
 ```
 
 An error that a primitive raises has another message, so the test fails.
+
+[bqn-unittest-link]: https://github.com/eNascimento178/BQN-unittest/tree/exercism
+[cbqn-link]: https://github.com/dzaima/CBQN
+[installation-link]: /docs/tracks/bqn/installation

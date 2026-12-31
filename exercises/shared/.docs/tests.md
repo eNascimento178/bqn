@@ -1,15 +1,16 @@
 # Tests
 
-<!-- TODO: write document
+The tests need [CBQN][cbqn-link].
+The test framework, `unittest.bqn`, comes with the exercise, next to the test file.
 
-  This document should contain instructions on how to run the exercise's tests.
+In this exercise's folder, run the tests with the name of the test file, for example:
 
-  The instructions should be short and to the point.
+```sh
+bqn unittest.bqn hamming_test.bqn
+```
 
-  The docs/TESTS.md file can contain a more verbose description on how to run tests.
+Each test prints `pass`, `fail` or `error`, with a message when it does not pass.
+See [Testing on the BQN track][tests-link] for more.
 
-  When a student downloads an exercise via the CLI, this file's contents are
-  included into the HELP.md file.
-
-  See https://exercism.org/docs/building/tracks/shared-files for more information.
--->
+[cbqn-link]: https://github.com/dzaima/CBQN
+[tests-link]: /docs/tracks/bqn/tests
