@@ -310,7 +310,7 @@ exercises/practice/<slug>/
 
 ### Test files
 
-The tests use `unittest.bqn` from [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism), now at commit `8c9b760` with one change that is not committed there yet: it also exports `Describe`, which the test runner uses. Until it is pushed, use `bin/update-unittest --file ../BQN-unittest/unittest.bqn`, because the default gets the version without it. It is the same file as the test runner's `bin/unittest.bqn`.
+The tests use `unittest.bqn` from [BQN-unittest](https://github.com/eNascimento178/BQN-unittest/tree/exercism), now at commit `494cf19`, whose `RunTest` gives `description‿status‿message`. It is the same file as the test runner's `bin/unittest.bqn`.
 As in the REXX track, every exercise has its own copy, next to the test file and listed in `files.editor`, so the CLI downloads it and the test runner gets it with the solution. A test file imports it as `"unittest.bqn"`.
 `bin/test` checks that every copy is the same as the one of `hello-world`, and is in `files.editor`.
 `bin/update-unittest <ref>` copies a version of BQN-unittest into every exercise (or `--file <path>` a local one), and adds it to `files.editor` where it is missing; run it after adding an exercise.
