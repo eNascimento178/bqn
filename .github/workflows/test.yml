@@ -1,19 +1,12 @@
-# This workflow will do a clean install of the dependencies and run tests across different versions
-#
-# Replace <track> with the track name
-# Replace <image-name> with an image to run the jobs on
-# Replace <action to setup tooling> with a github action to setup tooling on the image
-# Replace <install dependencies> with a cli command to install the dependencies
-#
-# Find Github Actions to setup tooling here:
-# - https://github.com/actions/?q=setup&type=&language=
-# - https://github.com/actions/starter-workflows/tree/main/ci
-# - https://github.com/marketplace?type=actions&query=setup
+# Checks every exercise, and that the generated test files are up to date with
+# their templates. It runs on the image and CBQN of the test runner (see its
+# Dockerfile), so the exercises are tested with the BQN that students get.
 #
 # Requires scripts:
 # - bin/test
+# - bin/test_generator.bqn
 
-name: <track> / Test
+name: BQN / Test
 
 on:
   push:
@@ -23,17 +16,24 @@ on:
 
 jobs:
   ci:
-    runs-on: <image-name>
+    runs-on: ubuntu-24.04
+    container: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 
     steps:
+      # Only Alpine's edge branch has CBQN. Everything else comes from the stable release
+      - name: Install CBQN and the tools of the scripts
+        run: |
+          echo "@edge https://dl-cdn.alpinelinux.org/alpine/edge/community" >> /etc/apk/repositories
+          apk add --no-cache bash curl git jq cbqn@edge~0.12
+
       - name: Checkout repository
         uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
 
-      - name: Use <setup tooling>
-        uses: <action to setup tooling>
-
-      - name: Install project dependencies
-        run: <install dependencies>
-
       - name: Run tests for all exercises
         run: bin/test
+
+      - name: Check that the generated test files are up to date
+        run: bqn bin/test_generator.bqn --check
+
+      - name: Run the tests of the template engine
+        run: bqn tools/generator/template_test.bqn
