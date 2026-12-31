@@ -1,5 +1,7 @@
 # Copies a version of BQN-unittest into every exercise, runs the tests, and
 # opens a pull request with the change. Run it by hand from the Actions tab.
+# It runs on the image and CBQN of the test runner (see its Dockerfile), as the
+# test workflow does.
 #
 # Requires scripts:
 # - bin/update-unittest
@@ -22,10 +24,25 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-24.04
+    container: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+    defaults:
+      run:
+        shell: bash
 
     steps:
+      # Only Alpine's edge branch has CBQN. Everything else comes from the stable release
+      - name: Install CBQN and the tools of the scripts
+        shell: sh                          # bash comes with this step
+        run: |
+          echo "@edge https://dl-cdn.alpinelinux.org/alpine/edge/community" >> /etc/apk/repositories
+          apk add --no-cache bash curl git github-cli jq cbqn@edge~0.12
+
       - name: Checkout repository
         uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
+
+      # The container runs as root, and the checkout belongs to the runner's user
+      - name: Let git work in the checkout
+        run: git config --global --add safe.directory "${GITHUB_WORKSPACE}"
 
       - name: Find the commit
         id: source
@@ -39,12 +56,6 @@ jobs:
 
       - name: Copy unittest.bqn into every exercise
         run: bin/update-unittest "${{ steps.source.outputs.sha }}"
-
-      - name: Install CBQN
-        run: |
-          git clone --depth 1 https://github.com/dzaima/CBQN.git "${RUNNER_TEMP}/CBQN"
-          make -C "${RUNNER_TEMP}/CBQN"
-          sudo cp "${RUNNER_TEMP}/CBQN/BQN" /usr/local/bin/bqn
 
       - name: Run tests for all exercises
         run: bin/test
