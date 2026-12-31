@@ -93,9 +93,9 @@ Layout ← {slug‿tests 𝕊 text:
   Field ← {name 𝕊 block: ("    "∾name∾" ⇐ ")⊸Starts¨⊸/block}
   tests {t 𝕊 block:
     d ← "description" Field block
-    ("a test has to have one description: "∾t.desc) Need 1=≠d
+    ("a test must have exactly one description: "∾t.desc) Need 1=≠d
     ("the description is not the one of its case: "∾⊑d) Need ∨´(⊑d)⊸≡¨("    description ⇐ "∾⊢)¨t.desc‿t.fullDescr
-    ("a test has to have one Test: "∾t.desc) Need 1=≠"Test" Field block
+    ("a test must have exactly one Test: "∾t.desc) Need 1=≠"Test" Field block
   }¨ blocks
   text
 }
