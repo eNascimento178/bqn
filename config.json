@@ -203,15 +203,51 @@
     ]
   },
   "concepts": [],
-  "key_features": [],
+  "key_features": [
+    {
+      "title": "Whole arrays at once",
+      "content": "Operations work on entire lists and tables, so you rarely need to write a loop.",
+      "icon": "powerful"
+    },
+    {
+      "title": "Concise",
+      "content": "Built-in functions are single symbols that combine into short lines, which read like formulas.",
+      "icon": "expressive"
+    },
+    {
+      "title": "Functional and tacit",
+      "content": "Functions are values: combine them with modifiers and trains, often without naming arguments.",
+      "icon": "functional"
+    },
+    {
+      "title": "Simple, consistent rules",
+      "content": "No precedence to remember: functions apply right to left, the same way everywhere.",
+      "icon": "easy"
+    },
+    {
+      "title": "Closures and namespaces",
+      "content": "Blocks keep the names they were made with, and namespaces group them, so programs stay tidy.",
+      "icon": "productive"
+    },
+    {
+      "title": "Well documented",
+      "content": "The documentation explains each feature with examples, diagrams and the reasons behind it.",
+      "icon": "documentation"
+    }
+  ],
   "tags": [
     "execution_mode/interpreted",
+    "paradigm/array",
     "paradigm/functional",
     "paradigm/imperative",
     "paradigm/procedural",
+    "platform/linux",
+    "platform/mac",
     "platform/web",
+    "platform/windows",
     "runtime/language_specific",
     "typing/dynamic",
+    "used_for/scientific_calculations",
     "used_for/scripts"
   ]
 }
